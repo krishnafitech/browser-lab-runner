@@ -1,0 +1,6 @@
+{
+  "labs": [
+    {"id": "lab01", "title": "Budget vs actual variance", "file": "lab01_variance.py"},
+    {"id": "lab02", "title": "Three-month moving average forecast", "file": "lab02_moving_average.py"}
+  ]
+}
