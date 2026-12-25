@@ -753,3 +753,73 @@ assert got == {1: (52, 180, 210), 10: (25, 219, 148), 40: (8, 308, 168)}, got
 assert (min(forests), max(forests)) == (99, 126)
 assert cost(lambda r: chance_after(many, r) > LIMIT, final) == cost(lambda r: chance(r) > 0.12, final) == 112
 """)
+
+
+def test_language_data_is_reproducible(tmp_path):
+    from labrunner.company import CAUSE_WORDS, build_comments, write_language_data
+
+    for path in write_language_data(tmp_path):
+        assert path.read_text(encoding="utf-8") == (DATA / "company" / "language" / path.name).read_text(encoding="utf-8")
+    for line in build_comments(300, 9):
+        causes = [CAUSE_WORDS[w] for w in line.split() if w in CAUSE_WORDS]
+        assert causes == ([] if "on plan" in line else [line.split(" is ")[1].split()[0]])
+
+
+def test_engine_agrees_with_the_table_version():
+    _runs("backpropagation-by-hand", 0, """
+dice = random.Random(8)
+for _ in range(20):
+    start = [dice.gauss(0, 1) for _ in range(13)]
+    x = dice.gauss(0, 1)
+    w = [Number(v) for v in start]
+    network(w, x).back()
+    for j in range(4):
+        t = math.tanh(start[2 * j] * x + start[2 * j + 1])
+        assert abs(w[8 + j].slope - t) < 1e-12
+        assert abs(w[2 * j].slope - start[8 + j] * (1 - t * t) * x) < 1e-12
+    assert w[12].slope == 1
+""")
+    _runs("layers-and-depth", 0, """
+for hidden in ([], [5], [6, 7, 8]):
+    net = new_network(hidden, 1)
+    for (w, b), (gw, gb) in zip(net, backward(net, forward(net, X), late)):
+        for table_, g in ((w, gw), (b, gb)):
+            at = tuple(0 for _ in table_.shape)
+            old = table_[at]
+            table_[at] = old + 1e-5; more = loss(net, X, late)
+            table_[at] = old - 1e-5; less = loss(net, X, late)
+            table_[at] = old
+            assert abs((more - less) / 2e-5 - g[at]) < 1e-8
+""")
+
+
+def test_small_gpt_is_causal_and_its_slopes_are_right():
+    _runs("assemble-a-small-gpt", 0, """
+dice = np.random.default_rng(4)
+m = {n: dice.normal(0, 0.3, w.shape) for n, w in new_model().items()}
+x, y = batch(train_text[:6])
+other = x.copy()
+other[:, 7:] = 3
+assert np.abs(forward(m, x)[0][:, :7] - forward(m, other)[0][:, :7]).max() < 1e-12
+assert np.abs(forward(m, x)[0][:, 7:] - forward(m, other)[0][:, 7:]).max() > 1e-3
+_, g = slopes(m, x, y)
+for name, w in m.items():
+    for _ in range(3):
+        at = tuple(dice.integers(0, s) for s in w.shape)
+        old = w[at]
+        w[at] = old + 1e-5; more = loss(m, x, y)
+        w[at] = old - 1e-5; less = loss(m, x, y)
+        w[at] = old
+        assert abs((more - less) / 2e-5 - g[name][at]) < 1e-7, name
+""")
+
+
+def test_trained_model_learns_the_rule_and_stays_above_the_floor():
+    _runs("train-the-small-model", 1, """
+nx, ny = batch(new_text)
+m = train(new_model(), *batch(train_text), 400)
+assert floor(new_text) < loss(m, nx, ny) < 0.55
+dice = np.random.default_rng(2)
+assert share_that_fits([write(m, dice) for _ in range(200)]) > 0.85
+assert share_that_fits([write_by_counting(count_model(2), 2, dice) for _ in range(200)]) < 0.55
+""")

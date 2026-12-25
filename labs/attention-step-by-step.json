@@ -1,0 +1,47 @@
+{
+  "id": "attention-step-by-step",
+  "title": "Attention, step by step",
+  "track": "Engineer and Research",
+  "part": "Transformer models",
+  "topic": "Finance AI & Research",
+  "level": "After lab 33",
+  "minutes": 35,
+  "summary": "Attention lets each word look at the words before it and take what it needs. Build it in ten lines, and fix the three things that go wrong without a sound.",
+  "data": [],
+  "packages": [
+    "numpy"
+  ],
+  "setup": "import math\n\nimport numpy as np\n\n\ndef softmax(a):\n    # Turns scores into shares that add up to 1.\n    e = np.exp(a - a.max(-1, keepdims=True))\n    return e / e.sum(-1, keepdims=True)\n\n\nsentence = \"sales travel is above budget in march because of the\".split()\n\n# Three properties for each word, made by hand: is it a cost line, a direction, a time?\nKEYS = {\"sales\": (1, 0, 0), \"travel\": (1, 0, 0), \"above\": (0, 1, 0), \"below\": (0, 1, 0), \"march\": (0, 0, 1)}\nkeys = np.array([KEYS.get(w, (0, 0, 0)) for w in sentence], float)\n\n# What a word has to say when somebody looks at it: 1 for above, -1 for below, 0 for the rest.\nvalues = np.array([[{\"above\": 1.0, \"below\": -1.0}.get(w, 0.0)] for w in sentence])\n\n\ndef tables(width, seed=0):\n    # Random tables that turn a word into a query, a key and a value. Training would shape them.\n    dice = np.random.default_rng(seed)\n    return [dice.normal(0, 1 / math.sqrt(width), (width, width)) for _ in range(3)]\n\n\ndef words_as_numbers(count, width, seed=1):\n    return np.random.default_rng(seed).normal(0, 1, (count, width))\n",
+  "steps": [
+    {
+      "title": "Look at the right word",
+      "text": "The model wants to write the cause: sales travel is above budget in march because of the ... It depends on a word far back, above or below. The model of lab 24 had forgotten it at this point.\n\nWith attention the last word asks a question, the query. Each word has a key. Where the two fit, the score is high, and the last word takes over the value of that word. Press Run. The query asks for a direction.",
+      "code": "query = np.array([0.0, 4.0, 0.0])   # looks for: a direction\n\nscores = keys @ query\nshares = softmax(scores)\nfor word, share in zip(sentence, shares):\n    print(f\"{word:<9}{share:>5.0%} {'#' * round(share * 20)}\")\nprint()\nprint(f\"What it takes over: {(shares @ values)[0]:.2f}\")\n"
+    },
+    {
+      "title": "Scores grow with the width",
+      "text": "Real words have not three properties but hundreds. A score adds up all of them, so scores get larger with the width. `softmax` then gives nearly everything to one word, and no slope is left for learning.\n\nPress Run. The table has the share of the strongest of ten words, with random numbers. Divide the scores by the square root of the width: replace `1` with `math.sqrt(width)`. Then press Check.",
+      "code": "def strongest(width):\n    dice = np.random.default_rng(0)\n    q = dice.normal(0, 1, (500, width))\n    k = dice.normal(0, 1, (500, 10, width))\n    scores = np.einsum(\"nd,nwd->nw\", q, k) / 1\n    return softmax(scores).max(1).mean()\n\nfor width in (4, 64, 1024):\n    print(f\"width {width:>5}: {strongest(width):.0%}\")\n",
+      "solution": "def strongest(width):\n    dice = np.random.default_rng(0)\n    q = dice.normal(0, 1, (500, width))\n    k = dice.normal(0, 1, (500, 10, width))\n    scores = np.einsum(\"nd,nwd->nw\", q, k) / math.sqrt(width)\n    return softmax(scores).max(1).mean()\n\nfor width in (4, 64, 1024):\n    print(f\"width {width:>5}: {strongest(width):.0%}\")\n",
+      "check": "assert strongest(1024) < 0.5, \"Not yet. With a width of 1024 one word still gets nearly everything.\"\nassert strongest(4) > 0.25 and abs(strongest(64) - strongest(1024)) < 0.05, \"The share should be about the same for each width.\"\n",
+      "hint": "/ math.sqrt(width)"
+    },
+    {
+      "title": "Do not look ahead",
+      "text": "For training, the whole sentence goes through at once. Each word may look only at the words before it. If it can see the next one, it simply copies it. The miss becomes tiny, and the model is useless.\n\nThe code changes the last word and looks whether the output of the earlier words changes. Press Run: it does. Replace `scores` with `np.where(ahead, -1e9, scores)`. Then press Check.",
+      "code": "def attention(x):\n    to_query, to_key, to_value = tables(x.shape[1])\n    q, k, v = x @ to_query, x @ to_key, x @ to_value\n    scores = q @ k.T / math.sqrt(x.shape[1])\n    ahead = np.triu(np.ones(scores.shape, bool), 1)   # True above the diagonal\n    return softmax(scores) @ v\n\nx = words_as_numbers(6, 16)\nother = x.copy()\nother[-1] = 9.0   # another last word\nmoved = np.abs(attention(x) - attention(other)).max(1)\nfor i, m in enumerate(moved):\n    print(f\"word {i + 1}: output moves by {m:.3f}\")\n",
+      "solution": "def attention(x):\n    to_query, to_key, to_value = tables(x.shape[1])\n    q, k, v = x @ to_query, x @ to_key, x @ to_value\n    scores = q @ k.T / math.sqrt(x.shape[1])\n    ahead = np.triu(np.ones(scores.shape, bool), 1)   # True above the diagonal\n    return softmax(np.where(ahead, -1e9, scores)) @ v\n\nx = words_as_numbers(6, 16)\nother = x.copy()\nother[-1] = 9.0   # another last word\nmoved = np.abs(attention(x) - attention(other)).max(1)\nfor i, m in enumerate(moved):\n    print(f\"word {i + 1}: output moves by {m:.3f}\")\n",
+      "check": "assert moved[:-1].max() < 1e-12, \"Not yet. The first five words still see the last one.\"\nassert moved[-1] > 0.1, \"Now the last word does not see itself any more.\"\n",
+      "hint": "softmax(np.where(ahead, -1e9, scores)) @ v"
+    },
+    {
+      "title": "The order of the words",
+      "text": "Attention compares each word with each other word. It does not know which one came first. For attention, a customer owes us and us owes a customer are the same.\n\nPress Run. The first five words are shuffled, and the output of the last word stays the same. The place has to be part of the word. Replace `words` in the line of `x` with `words + places`. Then press Check.",
+      "code": "def last_output(words):\n    places = np.random.default_rng(5).normal(0, 1, words.shape)   # one row for each place\n    x = words\n    to_query, to_key, to_value = tables(x.shape[1])\n    scores = (x[-1] @ to_query) @ (x @ to_key).T / math.sqrt(x.shape[1])\n    return softmax(scores) @ (x @ to_value)\n\nwords = words_as_numbers(6, 16)\nshuffled = words[[3, 0, 4, 1, 2, 5]]\ngap = np.abs(last_output(words) - last_output(shuffled)).max()\nprint(f\"Another order moves the output by {gap:.3f}\")\n",
+      "solution": "def last_output(words):\n    places = np.random.default_rng(5).normal(0, 1, words.shape)   # one row for each place\n    x = words + places\n    to_query, to_key, to_value = tables(x.shape[1])\n    scores = (x[-1] @ to_query) @ (x @ to_key).T / math.sqrt(x.shape[1])\n    return softmax(scores) @ (x @ to_value)\n\nwords = words_as_numbers(6, 16)\nshuffled = words[[3, 0, 4, 1, 2, 5]]\ngap = np.abs(last_output(words) - last_output(shuffled)).max()\nprint(f\"Another order moves the output by {gap:.3f}\")\n",
+      "check": "assert gap > 0.01, \"Not yet. The model still cannot see the order.\"\n",
+      "hint": "x = words + places"
+    }
+  ],
+  "finish": "That is attention: a query, keys and values, shares that add up to 1, and a weighted average. The three repairs are the part that people forget. Without the square root it does not learn. Without the mask it cheats. Without the places it reads a bag of words. None of the three gives an error. In lab 35 you put the parts together to a small GPT."
+}

@@ -18,8 +18,8 @@ from pathlib import Path
 
 # Packages the browser runtime can load. Standard library modules are always allowed.
 BROWSER_PACKAGES = {"numpy", "pandas", "matplotlib", "scipy", "sklearn", "statsmodels"}
-# Standard library modules that the browser downloads apart. A lab names them in "packages".
-SEPARATE_MODULES = {"sqlite3"}
+# Modules that the browser downloads apart. A lab names them in "packages".
+SEPARATE_MODULES = {"sqlite3", "numpy"}
 LANGS = {"python", "sql"}
 REQUIRED_KEYS = {"id", "title", "file"}
 STEP_LAB_KEYS = {"id", "title", "track", "part", "topic", "level", "minutes", "summary", "steps"}

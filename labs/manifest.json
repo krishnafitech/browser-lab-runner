@@ -141,6 +141,30 @@
       "file": "many-small-trees.json"
     },
     {
+      "id": "backpropagation-by-hand",
+      "file": "backpropagation-by-hand.json"
+    },
+    {
+      "id": "layers-and-depth",
+      "file": "layers-and-depth.json"
+    },
+    {
+      "id": "attention-step-by-step",
+      "file": "attention-step-by-step.json"
+    },
+    {
+      "id": "assemble-a-small-gpt",
+      "file": "assemble-a-small-gpt.json"
+    },
+    {
+      "id": "train-the-small-model",
+      "file": "train-the-small-model.json"
+    },
+    {
+      "id": "fine-tune-for-one-job",
+      "file": "fine-tune-for-one-job.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
