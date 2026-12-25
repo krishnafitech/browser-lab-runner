@@ -1,0 +1,501 @@
+line,label,kind,month
+CC100-Salaries,change,cost cut,
+CC100-Contractors,clean,,
+CC100-Travel,clean,,
+CC100-Software,clean,,
+CC100-Marketing,change,new project,
+CC100-Training,error,digits swapped,4
+CC100-Rent,error,line pasted twice,
+CC100-Utilities,clean,,
+CC100-Professional Fees,clean,,
+CC100-Insurance,change,payment moved,12
+CC101-Salaries,change,starts in the year,10
+CC101-Contractors,clean,,
+CC101-Travel,clean,,
+CC101-Software,change,one-time cost,7
+CC101-Marketing,clean,,
+CC101-Training,clean,,
+CC101-Rent,clean,,
+CC101-Utilities,clean,,
+CC101-Professional Fees,clean,,
+CC101-Insurance,change,payment moved,2
+CC102-Salaries,clean,,
+CC102-Contractors,clean,,
+CC102-Travel,clean,,
+CC102-Software,clean,,
+CC102-Marketing,clean,,
+CC102-Training,clean,,
+CC102-Rent,clean,,
+CC102-Utilities,change,starts in the year,5
+CC102-Professional Fees,clean,,
+CC102-Insurance,clean,,
+CC103-Salaries,clean,,
+CC103-Contractors,error,year in one month,4
+CC103-Travel,change,new line,
+CC103-Software,clean,,
+CC103-Marketing,clean,,
+CC103-Training,clean,,
+CC103-Rent,clean,,
+CC103-Utilities,clean,,
+CC103-Professional Fees,clean,,
+CC103-Insurance,clean,,
+CC104-Salaries,clean,,
+CC104-Contractors,clean,,
+CC104-Travel,clean,,
+CC104-Software,clean,,
+CC104-Marketing,error,sign flipped,5
+CC104-Training,clean,,
+CC104-Rent,change,starts in the year,7
+CC104-Utilities,error,year in one month,6
+CC104-Professional Fees,clean,,
+CC104-Insurance,clean,,
+CC105-Salaries,change,price step,10
+CC105-Contractors,error,missing zero,9
+CC105-Travel,clean,,
+CC105-Software,change,price step,3
+CC105-Marketing,clean,,
+CC105-Training,clean,,
+CC105-Rent,error,typed in lakh,
+CC105-Utilities,change,one-time cost,8
+CC105-Professional Fees,change,new project,
+CC105-Insurance,clean,,
+CC106-Salaries,change,new project,
+CC106-Contractors,clean,,
+CC106-Travel,clean,,
+CC106-Software,clean,,
+CC106-Marketing,clean,,
+CC106-Training,clean,,
+CC106-Rent,clean,,
+CC106-Utilities,clean,,
+CC106-Professional Fees,error,extra zero,2
+CC106-Insurance,clean,,
+CC107-Salaries,clean,,
+CC107-Contractors,clean,,
+CC107-Travel,clean,,
+CC107-Software,clean,,
+CC107-Marketing,change,cost cut,
+CC107-Training,clean,,
+CC107-Rent,clean,,
+CC107-Utilities,error,months shifted,
+CC107-Professional Fees,clean,,
+CC107-Insurance,clean,,
+CC108-Salaries,clean,,
+CC108-Contractors,clean,,
+CC108-Travel,error,digits swapped,6
+CC108-Software,change,new project,
+CC108-Marketing,change,ends in the year,5
+CC108-Training,clean,,
+CC108-Rent,clean,,
+CC108-Utilities,clean,,
+CC108-Professional Fees,clean,,
+CC108-Insurance,clean,,
+CC109-Salaries,clean,,
+CC109-Contractors,clean,,
+CC109-Travel,change,price step,3
+CC109-Software,clean,,
+CC109-Marketing,clean,,
+CC109-Training,clean,,
+CC109-Rent,error,extra zero,3
+CC109-Utilities,clean,,
+CC109-Professional Fees,clean,,
+CC109-Insurance,clean,,
+CC110-Salaries,clean,,
+CC110-Contractors,clean,,
+CC110-Travel,clean,,
+CC110-Software,error,digits swapped,9
+CC110-Marketing,clean,,
+CC110-Training,clean,,
+CC110-Rent,clean,,
+CC110-Utilities,clean,,
+CC110-Professional Fees,change,one-time cost,6
+CC110-Insurance,clean,,
+CC111-Salaries,change,starts in the year,10
+CC111-Contractors,error,extra zero,6
+CC111-Travel,clean,,
+CC111-Software,clean,,
+CC111-Marketing,clean,,
+CC111-Training,clean,,
+CC111-Rent,clean,,
+CC111-Utilities,clean,,
+CC111-Professional Fees,change,one-time cost,5
+CC111-Insurance,clean,,
+CC112-Salaries,clean,,
+CC112-Contractors,error,digits swapped,12
+CC112-Travel,clean,,
+CC112-Software,clean,,
+CC112-Marketing,change,new line,
+CC112-Training,clean,,
+CC112-Rent,clean,,
+CC112-Utilities,clean,,
+CC112-Professional Fees,clean,,
+CC112-Insurance,clean,,
+CC113-Salaries,clean,,
+CC113-Contractors,clean,,
+CC113-Travel,clean,,
+CC113-Software,clean,,
+CC113-Marketing,clean,,
+CC113-Training,clean,,
+CC113-Rent,clean,,
+CC113-Utilities,clean,,
+CC113-Professional Fees,clean,,
+CC113-Insurance,clean,,
+CC114-Salaries,change,one-time cost,10
+CC114-Contractors,clean,,
+CC114-Travel,clean,,
+CC114-Software,clean,,
+CC114-Marketing,clean,,
+CC114-Training,change,ends in the year,6
+CC114-Rent,clean,,
+CC114-Utilities,clean,,
+CC114-Professional Fees,clean,,
+CC114-Insurance,change,payment moved,4
+CC115-Salaries,clean,,
+CC115-Contractors,clean,,
+CC115-Travel,clean,,
+CC115-Software,change,new line,
+CC115-Marketing,error,year in one month,8
+CC115-Training,clean,,
+CC115-Rent,clean,,
+CC115-Utilities,clean,,
+CC115-Professional Fees,clean,,
+CC115-Insurance,clean,,
+CC116-Salaries,error,sign flipped,9
+CC116-Contractors,clean,,
+CC116-Travel,clean,,
+CC116-Software,clean,,
+CC116-Marketing,clean,,
+CC116-Training,error,sign flipped,9
+CC116-Rent,clean,,
+CC116-Utilities,clean,,
+CC116-Professional Fees,clean,,
+CC116-Insurance,clean,,
+CC117-Salaries,clean,,
+CC117-Contractors,error,typed in lakh,
+CC117-Travel,change,price step,9
+CC117-Software,clean,,
+CC117-Marketing,clean,,
+CC117-Training,clean,,
+CC117-Rent,clean,,
+CC117-Utilities,clean,,
+CC117-Professional Fees,change,one-time cost,10
+CC117-Insurance,clean,,
+CC118-Salaries,clean,,
+CC118-Contractors,change,new project,
+CC118-Travel,clean,,
+CC118-Software,clean,,
+CC118-Marketing,clean,,
+CC118-Training,error,line pasted twice,
+CC118-Rent,clean,,
+CC118-Utilities,clean,,
+CC118-Professional Fees,change,price step,9
+CC118-Insurance,clean,,
+CC119-Salaries,clean,,
+CC119-Contractors,change,new line,
+CC119-Travel,clean,,
+CC119-Software,change,starts in the year,9
+CC119-Marketing,error,missing zero,9
+CC119-Training,change,new line,
+CC119-Rent,clean,,
+CC119-Utilities,change,new project,
+CC119-Professional Fees,clean,,
+CC119-Insurance,clean,,
+CC120-Salaries,clean,,
+CC120-Contractors,clean,,
+CC120-Travel,clean,,
+CC120-Software,error,typed in lakh,
+CC120-Marketing,error,typed in lakh,
+CC120-Training,clean,,
+CC120-Rent,clean,,
+CC120-Utilities,error,digits swapped,11
+CC120-Professional Fees,clean,,
+CC120-Insurance,clean,,
+CC121-Salaries,error,sign flipped,1
+CC121-Contractors,clean,,
+CC121-Travel,clean,,
+CC121-Software,clean,,
+CC121-Marketing,change,new project,
+CC121-Training,clean,,
+CC121-Rent,clean,,
+CC121-Utilities,clean,,
+CC121-Professional Fees,clean,,
+CC121-Insurance,change,payment moved,8
+CC122-Salaries,clean,,
+CC122-Contractors,change,new line,
+CC122-Travel,error,line pasted twice,
+CC122-Software,clean,,
+CC122-Marketing,change,new line,
+CC122-Training,clean,,
+CC122-Rent,error,months shifted,
+CC122-Utilities,clean,,
+CC122-Professional Fees,error,line pasted twice,
+CC122-Insurance,clean,,
+CC123-Salaries,change,ends in the year,9
+CC123-Contractors,change,ends in the year,6
+CC123-Travel,clean,,
+CC123-Software,clean,,
+CC123-Marketing,clean,,
+CC123-Training,error,months shifted,
+CC123-Rent,error,typed in lakh,
+CC123-Utilities,change,cost cut,
+CC123-Professional Fees,clean,,
+CC123-Insurance,clean,,
+CC124-Salaries,clean,,
+CC124-Contractors,clean,,
+CC124-Travel,clean,,
+CC124-Software,change,new line,
+CC124-Marketing,clean,,
+CC124-Training,error,months shifted,
+CC124-Rent,change,cost cut,
+CC124-Utilities,clean,,
+CC124-Professional Fees,change,one-time cost,6
+CC124-Insurance,clean,,
+CC125-Salaries,change,one-time cost,8
+CC125-Contractors,change,price step,5
+CC125-Travel,clean,,
+CC125-Software,clean,,
+CC125-Marketing,error,sign flipped,3
+CC125-Training,error,missing zero,8
+CC125-Rent,clean,,
+CC125-Utilities,clean,,
+CC125-Professional Fees,clean,,
+CC125-Insurance,clean,,
+CC126-Salaries,change,one-time cost,3
+CC126-Contractors,change,ends in the year,9
+CC126-Travel,error,digits swapped,2
+CC126-Software,clean,,
+CC126-Marketing,clean,,
+CC126-Training,change,one-time cost,9
+CC126-Rent,clean,,
+CC126-Utilities,change,ends in the year,9
+CC126-Professional Fees,error,months shifted,
+CC126-Insurance,change,payment moved,5
+CC127-Salaries,error,missing zero,6
+CC127-Contractors,clean,,
+CC127-Travel,clean,,
+CC127-Software,clean,,
+CC127-Marketing,clean,,
+CC127-Training,clean,,
+CC127-Rent,clean,,
+CC127-Utilities,change,ends in the year,6
+CC127-Professional Fees,error,year in one month,1
+CC127-Insurance,clean,,
+CC128-Salaries,clean,,
+CC128-Contractors,clean,,
+CC128-Travel,clean,,
+CC128-Software,clean,,
+CC128-Marketing,clean,,
+CC128-Training,clean,,
+CC128-Rent,clean,,
+CC128-Utilities,error,line pasted twice,
+CC128-Professional Fees,change,new project,
+CC128-Insurance,change,payment moved,5
+CC129-Salaries,clean,,
+CC129-Contractors,clean,,
+CC129-Travel,clean,,
+CC129-Software,error,digits swapped,1
+CC129-Marketing,clean,,
+CC129-Training,error,typed in lakh,
+CC129-Rent,change,new line,
+CC129-Utilities,clean,,
+CC129-Professional Fees,clean,,
+CC129-Insurance,clean,,
+CC130-Salaries,clean,,
+CC130-Contractors,error,missing zero,9
+CC130-Travel,error,missing zero,5
+CC130-Software,change,new line,
+CC130-Marketing,clean,,
+CC130-Training,change,new project,
+CC130-Rent,change,starts in the year,5
+CC130-Utilities,clean,,
+CC130-Professional Fees,clean,,
+CC130-Insurance,clean,,
+CC131-Salaries,clean,,
+CC131-Contractors,clean,,
+CC131-Travel,error,year in one month,8
+CC131-Software,clean,,
+CC131-Marketing,clean,,
+CC131-Training,error,months shifted,
+CC131-Rent,clean,,
+CC131-Utilities,change,one-time cost,10
+CC131-Professional Fees,error,extra zero,12
+CC131-Insurance,change,payment moved,6
+CC132-Salaries,clean,,
+CC132-Contractors,clean,,
+CC132-Travel,change,cost cut,
+CC132-Software,clean,,
+CC132-Marketing,change,new project,
+CC132-Training,clean,,
+CC132-Rent,clean,,
+CC132-Utilities,clean,,
+CC132-Professional Fees,clean,,
+CC132-Insurance,clean,,
+CC133-Salaries,error,extra zero,5
+CC133-Contractors,error,year in one month,4
+CC133-Travel,clean,,
+CC133-Software,clean,,
+CC133-Marketing,clean,,
+CC133-Training,clean,,
+CC133-Rent,clean,,
+CC133-Utilities,clean,,
+CC133-Professional Fees,clean,,
+CC133-Insurance,clean,,
+CC134-Salaries,clean,,
+CC134-Contractors,clean,,
+CC134-Travel,clean,,
+CC134-Software,clean,,
+CC134-Marketing,change,one-time cost,10
+CC134-Training,clean,,
+CC134-Rent,error,missing zero,5
+CC134-Utilities,clean,,
+CC134-Professional Fees,change,price step,8
+CC134-Insurance,clean,,
+CC135-Salaries,clean,,
+CC135-Contractors,clean,,
+CC135-Travel,error,months shifted,
+CC135-Software,error,year in one month,7
+CC135-Marketing,clean,,
+CC135-Training,clean,,
+CC135-Rent,change,price step,8
+CC135-Utilities,clean,,
+CC135-Professional Fees,change,ends in the year,8
+CC135-Insurance,clean,,
+CC136-Salaries,clean,,
+CC136-Contractors,clean,,
+CC136-Travel,change,cost cut,
+CC136-Software,clean,,
+CC136-Marketing,clean,,
+CC136-Training,clean,,
+CC136-Rent,clean,,
+CC136-Utilities,clean,,
+CC136-Professional Fees,clean,,
+CC136-Insurance,clean,,
+CC137-Salaries,clean,,
+CC137-Contractors,clean,,
+CC137-Travel,error,sign flipped,1
+CC137-Software,clean,,
+CC137-Marketing,clean,,
+CC137-Training,clean,,
+CC137-Rent,clean,,
+CC137-Utilities,change,cost cut,
+CC137-Professional Fees,change,one-time cost,9
+CC137-Insurance,clean,,
+CC138-Salaries,change,starts in the year,10
+CC138-Contractors,clean,,
+CC138-Travel,change,one-time cost,10
+CC138-Software,clean,,
+CC138-Marketing,clean,,
+CC138-Training,clean,,
+CC138-Rent,change,one-time cost,8
+CC138-Utilities,clean,,
+CC138-Professional Fees,change,starts in the year,4
+CC138-Insurance,clean,,
+CC139-Salaries,clean,,
+CC139-Contractors,clean,,
+CC139-Travel,clean,,
+CC139-Software,clean,,
+CC139-Marketing,error,missing zero,12
+CC139-Training,change,cost cut,
+CC139-Rent,clean,,
+CC139-Utilities,error,digits swapped,7
+CC139-Professional Fees,clean,,
+CC139-Insurance,clean,,
+CC140-Salaries,clean,,
+CC140-Contractors,change,cost cut,
+CC140-Travel,clean,,
+CC140-Software,clean,,
+CC140-Marketing,clean,,
+CC140-Training,change,one-time cost,4
+CC140-Rent,change,cost cut,
+CC140-Utilities,change,ends in the year,7
+CC140-Professional Fees,clean,,
+CC140-Insurance,change,payment moved,8
+CC141-Salaries,clean,,
+CC141-Contractors,change,cost cut,
+CC141-Travel,clean,,
+CC141-Software,change,ends in the year,9
+CC141-Marketing,clean,,
+CC141-Training,clean,,
+CC141-Rent,clean,,
+CC141-Utilities,change,new project,
+CC141-Professional Fees,clean,,
+CC141-Insurance,clean,,
+CC142-Salaries,change,ends in the year,9
+CC142-Contractors,error,extra zero,3
+CC142-Travel,change,starts in the year,6
+CC142-Software,clean,,
+CC142-Marketing,error,line pasted twice,
+CC142-Training,clean,,
+CC142-Rent,change,price step,7
+CC142-Utilities,clean,,
+CC142-Professional Fees,clean,,
+CC142-Insurance,clean,,
+CC143-Salaries,clean,,
+CC143-Contractors,clean,,
+CC143-Travel,clean,,
+CC143-Software,clean,,
+CC143-Marketing,clean,,
+CC143-Training,clean,,
+CC143-Rent,clean,,
+CC143-Utilities,clean,,
+CC143-Professional Fees,clean,,
+CC143-Insurance,clean,,
+CC144-Salaries,clean,,
+CC144-Contractors,clean,,
+CC144-Travel,clean,,
+CC144-Software,clean,,
+CC144-Marketing,clean,,
+CC144-Training,clean,,
+CC144-Rent,clean,,
+CC144-Utilities,change,new project,
+CC144-Professional Fees,change,price step,7
+CC144-Insurance,clean,,
+CC145-Salaries,clean,,
+CC145-Contractors,clean,,
+CC145-Travel,error,months shifted,
+CC145-Software,clean,,
+CC145-Marketing,clean,,
+CC145-Training,change,starts in the year,3
+CC145-Rent,clean,,
+CC145-Utilities,change,starts in the year,8
+CC145-Professional Fees,clean,,
+CC145-Insurance,clean,,
+CC146-Salaries,change,starts in the year,10
+CC146-Contractors,clean,,
+CC146-Travel,change,new project,
+CC146-Software,clean,,
+CC146-Marketing,clean,,
+CC146-Training,clean,,
+CC146-Rent,error,typed in lakh,
+CC146-Utilities,change,cost cut,
+CC146-Professional Fees,clean,,
+CC146-Insurance,clean,,
+CC147-Salaries,clean,,
+CC147-Contractors,clean,,
+CC147-Travel,clean,,
+CC147-Software,error,extra zero,6
+CC147-Marketing,clean,,
+CC147-Training,clean,,
+CC147-Rent,change,new line,
+CC147-Utilities,clean,,
+CC147-Professional Fees,change,cost cut,
+CC147-Insurance,clean,,
+CC148-Salaries,clean,,
+CC148-Contractors,change,cost cut,
+CC148-Travel,clean,,
+CC148-Software,clean,,
+CC148-Marketing,clean,,
+CC148-Training,error,year in one month,5
+CC148-Rent,change,new project,
+CC148-Utilities,change,price step,5
+CC148-Professional Fees,clean,,
+CC148-Insurance,clean,,
+CC149-Salaries,error,line pasted twice,
+CC149-Contractors,clean,,
+CC149-Travel,change,price step,9
+CC149-Software,change,ends in the year,8
+CC149-Marketing,clean,,
+CC149-Training,clean,,
+CC149-Rent,clean,,
+CC149-Utilities,change,new line,
+CC149-Professional Fees,error,extra zero,10
+CC149-Insurance,clean,,
