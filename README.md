@@ -1,30 +1,30 @@
 # browser-lab-runner
 
-Runs short finance labs in a web browser, with nothing to install. The page loads Python through Pyodide (Python compiled to WebAssembly). A lab is a list of small steps. In each step the learner reads a task, changes a few lines of code, presses Run, and presses Check to see whether the result is right.
+Runs short finance labs in a web browser, with nothing to install. The page loads Python through Pyodide (Python compiled to WebAssembly). A lab is a list of small steps. In each step you read a task, change a few lines of code, press Run, and press Check to see whether the result is right.
 
-Nothing is sent to a server. Progress is kept in the learner's own browser.
+Nothing is sent to a server. Progress is kept in your own browser.
 
 ## What is in a lab
 
 A step lab is one JSON file in `labs/`:
 
-- `setup`: Python that runs before every step. It reads the data and defines the names the steps use. The learner can open it.
+- `setup`: Python that runs before every step. It reads the data and defines the names the steps use. You can open it on the page.
 - `topic`: the finance topic the lab belongs to.
 - `steps`: each step has a `title`, a `text`, starter `code`, a `check` (Python asserts), a `hint` and a `solution`.
-- A step can also show a `prompt` to copy, and a `paste` box whose text reaches the code as a variable. The AI labs use this: the learner pastes an answer and the code checks it.
+- A step can also show a `prompt` to copy, and a `paste` box whose text reaches the code as a variable. The AI labs use this: you paste an answer and the code checks it.
 - `data`: files from `data/` that the lab opens by the same relative path.
 
 The older one-file labs (`.py`, run top to bottom) still work and open on `web/free-run.html`.
 
 ## Labs
 
-- `first-python-pnl`: a first lesson for a reader who has never coded. Names, arithmetic, a list, a percent and one function, on a one-month P&L.
+- `first-python-pnl`: a first lab for a reader who has never coded. Names, arithmetic, a list, a percent and one function, on a one-month P&L.
 - `read-a-ledger`: open a ledger export, read rows and columns, and set aside the bad lines with a reason.
 - `ledger-to-pnl`: add up a ledger by account, build a one-month P&L, and find the account the report forgot.
 - `variance-basics`: budget vs actual for a reader who has never coded. Variance, percent, a threshold, and the cost center that is most over budget.
 - `forecast-last-quarter`: forecast a quarter by run rate, year-to-date average and budget, then score each against the actual.
 - `headcount-to-cost`: turn a hiring plan into a salary budget. Headcount against FTE, months paid, and a hiring delay.
-- `ai-commentary-check`: an AI assistant writes variance commentary, and the learner ties every number in the text back to the table.
+- `ai-commentary-check`: an AI assistant writes variance commentary, and you tie every number in the text back to the table.
 
 ## Shared data
 
@@ -71,6 +71,10 @@ labrunner run labs
 ```
 
 `check` fails when a lab file is missing a field, imports a module the browser cannot load, opens a data file that is not there, or has a step whose check already passes on the starter code or does not pass on the solution.
+
+## Take part
+
+The labs, the code and the data are open and free. Use them, change them and share them. To ask a question, report a mistake or suggest a lab, open an issue. To add a lab or fix one, send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
 
 ## Add a lab
 
