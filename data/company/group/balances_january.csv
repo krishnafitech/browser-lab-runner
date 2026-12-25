@@ -1,0 +1,54 @@
+company,account,partner,balance
+Retail,Bank,,8293
+Retail,Receivables,,12600
+Retail,Inventory,,42500
+Retail,Equipment,,33550
+Retail,Payables,,-24800
+Retail,Loan,,-15000
+Retail,Equity,,-75800
+Retail,Revenue,,-59400
+Retail,Cost of Goods Sold,,30000
+Retail,Salaries,,13742
+Retail,Travel,,965
+Retail,Software,,1762
+Retail,Marketing Programs,,1650
+Retail,Rent,,709
+Retail,Utilities,,571
+Retail,Training,,382
+Retail,Professional Fees,,839
+Retail,Depreciation,,450
+Retail,Interest,,60
+Retail,Investments,Foods,13600
+Retail,Investments,Trucks,8000
+Retail,Inventory,Foods,2500
+Retail,Payables,Foods,-3700
+Retail,Cost of Goods Sold,Foods,6000
+Retail,Rent,Trucks,527
+Foods,Bank,,1000
+Foods,Receivables,,3100
+Foods,Inventory,,5900
+Foods,Equipment,,10800
+Foods,Payables,,-3400
+Foods,Loan,,-3000
+Foods,Equity,,-17000
+Trucks,Bank,,1027
+Trucks,Receivables,,1273
+Trucks,Equipment,,13500
+Trucks,Payables,,-650
+Trucks,Loan,,-7500
+Trucks,Equity,,-8000
+Foods,Revenue,,-7000
+Foods,Receivables,Retail,4200
+Foods,Revenue,Retail,-9000
+Foods,Cost of Goods Sold,,12800
+Foods,Transport,Trucks,900
+Foods,Payables,Trucks,-900
+Foods,Salaries,,1400
+Foods,Depreciation,,200
+Trucks,Revenue,,-3373
+Trucks,Receivables,Foods,900
+Trucks,Revenue,Foods,-900
+Trucks,Revenue,Retail,-527
+Trucks,Fuel,,1150
+Trucks,Salaries,,2600
+Trucks,Depreciation,,500

@@ -209,6 +209,10 @@
       "file": "search-by-meaning.json"
     },
     {
+      "id": "three-companies-one-group",
+      "file": "three-companies-one-group.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
