@@ -1,6 +1,10 @@
 {
   "labs": [
     {
+      "id": "first-python-pnl",
+      "file": "first-python-pnl.json"
+    },
+    {
       "id": "variance-basics",
       "file": "variance-basics.json"
     },
