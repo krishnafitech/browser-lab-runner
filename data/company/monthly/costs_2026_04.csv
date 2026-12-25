@@ -1,0 +1,41 @@
+period,department,account,amount
+2026-04,Sales,Salaries,4186
+2026-04,Sales,Travel,518
+2026-04,Sales,Software,189
+2026-04,Sales,Marketing Programs,151
+2026-04,Sales,Rent,257
+2026-04,Sales,Utilities,59
+2026-04,Sales,Training,82
+2026-04,Sales,Professional Fees,69
+2026-04,Marketing,Salaries,1891
+2026-04,Marketing,Travel,138
+2026-04,Marketing,Software,217
+2026-04,Marketing,Marketing Programs,1435
+2026-04,Marketing,Rent,148
+2026-04,Marketing,Utilities,35
+2026-04,Marketing,Training,59
+2026-04,Marketing,Professional Fees,121
+2026-04,Operations,Salaries,3612
+2026-04,Operations,Travel,158
+2026-04,Operations,Software,139
+2026-04,Operations,Marketing Programs,40
+2026-04,Operations,Rent,518
+2026-04,Operations,Utilities,344
+2026-04,Operations,Training,81
+2026-04,Operations,Professional Fees,61
+2026-04,IT,Salaries,2398
+2026-04,IT,Travel,90
+2026-04,IT,Software,1047
+2026-04,IT,Marketing Programs,20
+2026-04,IT,Rent,179
+2026-04,IT,Utilities,139
+2026-04,IT,Training,111
+2026-04,IT,Professional Fees,208
+2026-04,Finance,Salaries,1676
+2026-04,Finance,Travel,61
+2026-04,Finance,Software,160
+2026-04,Finance,Marketing Programs,10
+2026-04,Finance,Rent,120
+2026-04,Finance,Utilities,30
+2026-04,Finance,Training,50
+2026-04,Finance,Professional Fees,385

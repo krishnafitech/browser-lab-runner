@@ -65,6 +65,10 @@
       "file": "one-monthly-run.json"
     },
     {
+      "id": "twelve-files-one-table",
+      "file": "twelve-files-one-table.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",

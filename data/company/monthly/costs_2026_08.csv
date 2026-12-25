@@ -1,0 +1,41 @@
+period,department,account,amount
+2026-08,Sales,Salaries,"4,194"
+2026-08,Sales,Travel,703
+2026-08,Sales,Software,191
+2026-08,Sales,Marketing Programs,152
+2026-08,Sales,Rent,262
+2026-08,Sales,Utilities,61
+2026-08,Sales,Training,84
+2026-08,Sales,Professional Fees,69
+2026-08,Marketing,Salaries,"1,903"
+2026-08,Marketing,Travel,142
+2026-08,Marketing,Software,222
+2026-08,Marketing,Marketing Programs,"1,434"
+2026-08,Marketing,Rent,148
+2026-08,Marketing,Utilities,35
+2026-08,Marketing,Training,59
+2026-08,Marketing,Professional Fees,119
+2026-08,Operations,Salaries,"3,554"
+2026-08,Operations,Travel,161
+2026-08,Operations,Software,141
+2026-08,Operations,Marketing Programs,40
+2026-08,Operations,Rent,515
+2026-08,Operations,Utilities,312
+2026-08,Operations,Training,80
+2026-08,Operations,Professional Fees,59
+2026-08,IT,Salaries,"2,428"
+2026-08,IT,Travel,91
+2026-08,IT,Software,"1,052"
+2026-08,IT,Marketing Programs,20
+2026-08,IT,Rent,179
+2026-08,IT,Utilities,140
+2026-08,IT,Training,112
+2026-08,IT,Professional Fees,212
+2026-08,Finance,Salaries,"1,683"
+2026-08,Finance,Travel,60
+2026-08,Finance,Software,160
+2026-08,Finance,Marketing Programs,10
+2026-08,Finance,Rent,119
+2026-08,Finance,Utilities,30
+2026-08,Finance,Training,50
+2026-08,Finance,Professional Fees,375
