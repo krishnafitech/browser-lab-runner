@@ -45,6 +45,10 @@
       "file": "check-every-claim.json"
     },
     {
+      "id": "measure-the-review",
+      "file": "measure-the-review.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",

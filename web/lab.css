@@ -28,6 +28,7 @@
 .lr-text p + p { margin-top: 8px; }
 .lr-prompt { margin-top: 10px; }
 .lr-prompt .lr-btn { margin-top: 8px; }
+.lr-prompt .lr-pre { max-height: 360px; overflow-y: auto; }
 .lr-label { display: block; margin-top: 12px; font-size: 13px; color: var(--quiet, #667085); }
 .labrunner textarea { display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--rule, #E6E8EB); border-radius: 2px; background: var(--paper, #FFFFFF); color: var(--ink, #171717); font-size: 13.5px; line-height: 1.55; resize: vertical; box-sizing: border-box; }
 .labrunner textarea.lr-paste { font-family: inherit; }
