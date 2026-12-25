@@ -35,6 +35,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `test-the-rule`: an assistant writes a ledger rule as a Python function, and eight small tests decide whether it can be used. Four faulty rules show what one good result does not prove.
 - `question-to-sql`: one question in words gives three different totals. A definition fixes the question, an assistant writes the query, and the answer is tied to the P&L.
 - `invoices-to-table`: an assistant copies invoice texts into a table. The sums, the text and the label of each value are checked, and a mistake of the supplier is reported and not repaired.
+- `one-monthly-run`: the checks of the earlier labs in a row, from a raw ledger to a comment. The run stops when a correction is not confirmed, when a line is far from budget without an owner, or when the comment does not match the table.
 
 ## Shared data
 

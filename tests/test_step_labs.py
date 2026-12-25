@@ -443,3 +443,42 @@ def test_invoice_lab_accepts_a_true_copy_and_names_what_differs(tmp_path):
         assert words in verdict(good.replace(old, new)), (old, new)
     assert "Not read: Meridian" in verdict("\n".join(good.splitlines()[:3]))
     assert "Not read" in verdict("")
+
+
+def test_monthly_run_ends_at_the_correct_ledger_and_stops_before():
+    lab = _lab("one-monthly-run")
+    seven = _lab("check-every-claim")
+    code = """
+clean = correct(raw, confirmed + [swap])
+strip = lambda rows: sorted((r["entry"], r["date"], r["account"], r["cost_center"], r["debit"], r["credit"]) for r in rows)
+assert strip(clean) == strip(read("ledger_january.csv"))
+assert len(raw) == 100 and len(rules(raw)) == 6 and "J047" not in rules(raw)
+assert rules(read("ledger_january.csv")) == {}
+assert (profit(clean), profit(correct(raw, confirmed))) == (2253, 2353)
+assert far_from_budget(correct(raw, confirmed)) == [("IT", "Software"), ("Finance", "Training")]
+assert all(ok for _, ok in gates(confirmed + [swap]))
+for i in range(6):
+    some = confirmed[:i] + confirmed[i + 1:] + [swap]
+    assert not all(ok for _, ok in gates(some)), confirmed[i]
+"""
+    ok, _, msg = run_step(lab, {}, code, None, data_root(LABS))
+    assert ok, msg
+    # The report is the table of lab 7.
+    ok, out, _ = run_step(seven, {}, "print(table)", None, data_root(LABS))
+    ok2, out2, _ = run_step(lab, {}, "print(table)", None, data_root(LABS))
+    assert ok and ok2 and out == out2
+    step = lab["steps"][4]
+    ok, out, _ = run_step(seven, seven["steps"][0], seven["steps"][0]["code"], None, data_root(LABS))
+    assert ok and out.strip() in step["prompt"]
+
+    good = step["paste"]["solution"]
+
+    def verdict(text):
+        ok, _, msg = run_step(lab, step, step["code"], text, data_root(LABS))
+        return ok or msg
+
+    assert verdict(good) is True
+    assert verdict(good.replace("7 entries", "Seven entries").replace("Before this report, ", "")) is True
+    assert verdict(good + "\nEntries corrected | actual | 7") is True
+    assert "1 left" in verdict(good.replace("600 below", "600 above"))
+    assert "not mentioned" in verdict(good.replace("7 entries", "Some entries"))
