@@ -240,7 +240,7 @@ def explain_the_profit_gap(data: Path):
                           f"-SUMIFS(Ledger!F:F,Ledger!D:D,A{row},Ledger!C:C,B{row})")
         p.fill(f"E{row}", f"=D{row}-C{row}")
         p.fill(f"F{row}", f"=E{row}/C{row}", PERCENT)
-        p.fill(f"G{row}", f'=IF(AND(ABS(F{row})>=$B$5,ABS(E{row})>=$B$6),"explain","")')
+        p.fill(f"G{row}", f'=IF(AND(ABS(F{row})>=$B$5,ABS(E{row})>=$B$6),"explain","")', None)
         near = ",".join(f"ABS({c}{row}-Solved!{c}{row})<{t}" for c, t in zip("DEF", (0.005, 0.005, 0.0005)))
         p.rule(row, f'=IF(COUNT(D{row}:F{row})<3,"empty",IF(AND({near},G{row}=Solved!G{row}),"right","not yet"))')
     total = last + 1
