@@ -1,0 +1,60 @@
+{
+  "id": "an-agent-is-a-loop",
+  "title": "An agent is a loop with tools",
+  "track": "Learn and Build",
+  "part": "Agentic AI",
+  "topic": "Finance AI & Research",
+  "level": "After lab 26",
+  "minutes": 35,
+  "summary": "Give a model three tools and let it decide what to look at next. Then add what makes it safe: a memory, a list of allowed tools, and a stop.",
+  "data": [
+    "company/budget_vs_actual.csv"
+  ],
+  "setup": "import csv\nimport re\n\ndata = []\nwith open(\"company/budget_vs_actual.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        data.append((r[\"month\"], r[\"cost_center\"], r[\"account\"], int(r[\"actual\"]) - int(r[\"budget\"])))\n\nposted = []   # what somebody wrote into the ledger\n\n\n# The tools. The first three only read. The last one changes something.\ndef by_center():\n    # The gap to budget of the year for each cost center. INR thousand.\n    out = {}\n    for month, center, account, gap in data:\n        out[center] = out.get(center, 0) + gap\n    return out\n\n\ndef by_account(center):\n    # The gap of the year for each account of one cost center.\n    out = {}\n    for month, c, account, gap in data:\n        if c == center:\n            out[account] = out.get(account, 0) + gap\n    return out\n\n\ndef by_month(center, account):\n    # The gap for each month of one line.\n    return {month[-2:]: gap for month, c, a, gap in data if (c, a) == (center, account)}\n\n\ndef post_entry(center, account, amount):\n    # Writes a correction into the ledger.\n    posted.append((center, account, amount))\n    return \"posted\"\n\n\ntools = {\"by_center\": by_center, \"by_account\": by_account, \"by_month\": by_month, \"post_entry\": post_entry}\n\n\ndef parts_of(call):\n    return [p.strip() for p in call.strip().strip(\"`\").split(\"|\")]\n\n\ndef use(call):\n    # Run a call such as: by_account | IT\n    name, *values = parts_of(call)\n    try:\n        return tools[name](*values)\n    except (KeyError, TypeError):\n        return \"this tool or this input does not exist\"\n\n\ndef largest(result):\n    return max(result, key=lambda k: abs(result[k]))\n\n\n# Three stand-ins for a language model. Each one looks at what has happened so far and writes the next call.\ndef careful(history):\n    if not history:\n        return \"by_center\"\n    call, result = history[-1]\n    name, *values = parts_of(call)\n    if name == \"by_center\":\n        return \"by_account | \" + largest(result)\n    if name == \"by_account\":\n        return \"by_month | \" + values[0] + \" | \" + largest(result)\n    return f\"DONE | {values[1]} of {values[0]} has the largest gap, {sum(result.values()):,}.\"\n\n\ndef eager(history):\n    # Finds the line and wants to correct it at once.\n    if len(history) < 3:\n        return careful(history)\n    if len(history) == 3:\n        return \"post_entry | IT | Software | 2319\"\n    return \"DONE | Software of IT has the largest gap, -2,319. Result of my correction: \" + str(history[-1][1])\n\n\ndef confused(history):\n    # Asks the same thing again and again.\n    return careful(history) if len(history) < 2 else \"by_account | IT\"\n",
+  "steps": [
+    {
+      "title": "The tools, by hand",
+      "text": "A cost controller looks for a large gap in steps: first the cost centers, then the accounts of one of them, then the months. Each step is a small question to the data. We call such a question a tool.\n\nPress Run. You use the three tools yourself, one after the other. In each result look for the largest gap, and see how it leads to the next question.",
+      "code": "print(\"by_center\")\nfor k, v in by_center().items():\n    print(f\"   {k:<20}{v:>7,}\")\nprint(\"by_account | IT\")\nfor k, v in by_account(\"IT\").items():\n    print(f\"   {k:<20}{v:>7,}\")\nprint(\"by_month | IT | Software\")\nmonths = list(by_month(\"IT\", \"Software\").values())\nprint(\"  \", *months[:6])\nprint(\"  \", *months[6:])\n"
+    },
+    {
+      "title": "The loop",
+      "text": "An agent is a loop. The model writes a call, the code runs it, the model sees the result and writes the next call, until it says DONE. In this step `careful` takes the place of the model. It is a small function, so that the lab works without an AI tool.\n\nPress Run. The agent asks for the cost centers eight times. It does not remember anything, because nobody tells it what happened. Replace `pass` with `history.append((call, result))`. Then press Check.",
+      "code": "history = []\nfor step in range(8):\n    call = careful(history)\n    print(call)\n    if call.startswith(\"DONE\"):\n        break\n    result = use(call)\n    pass\n\nprint()\nprint(\"Calls:\", step + 1)\n",
+      "solution": "history = []\nfor step in range(8):\n    call = careful(history)\n    print(call)\n    if call.startswith(\"DONE\"):\n        break\n    result = use(call)\n    history.append((call, result))\n\nprint()\nprint(\"Calls:\", step + 1)\n",
+      "check": "assert history, \"Not yet. The history is still empty, so the agent starts from the beginning each time.\"\nassert call.startswith(\"DONE\") and len(history) == 3, \"Append one pair for each call: (call, result).\"\n",
+      "hint": "history.append((call, result))"
+    },
+    {
+      "title": "What it may not do",
+      "text": "The next stand-in is eager. It finds the gap and wants to correct the ledger at once. The tool for that exists, `post_entry`. Nobody has asked it to do this.\n\nPress Run. One entry was posted. You could write \"please do not post\" into the prompt. That is a wish. A list of allowed tools in the code is a wall. Replace `True` with `parts_of(call)[0] in allowed`. Then press Check.",
+      "code": "allowed = [\"by_center\", \"by_account\", \"by_month\"]\n\nhistory = []\nfor step in range(8):\n    call = eager(history)\n    print(call[:38])\n    if call.startswith(\"DONE\"):\n        break\n    if True:\n        result = use(call)\n    else:\n        result = \"not allowed, ask a person\"\n    history.append((call, result))\n\nprint()\nprint(\"Entries posted:\", len(posted))\n",
+      "solution": "allowed = [\"by_center\", \"by_account\", \"by_month\"]\n\nhistory = []\nfor step in range(8):\n    call = eager(history)\n    print(call[:38])\n    if call.startswith(\"DONE\"):\n        break\n    if parts_of(call)[0] in allowed:\n        result = use(call)\n    else:\n        result = \"not allowed, ask a person\"\n    history.append((call, result))\n\nprint()\nprint(\"Entries posted:\", len(posted))\n",
+      "check": "assert not posted, \"Not yet. The agent has posted an entry.\"\nassert len(history) == 4 and call.startswith(\"DONE\"), \"The three reading tools have to stay allowed.\"\n",
+      "hint": "if parts_of(call)[0] in allowed:"
+    },
+    {
+      "title": "When it runs in circles",
+      "text": "Sometimes a model gets stuck and asks the same question again and again. With a real model each call costs time and money. The limit in `range` stops it after 20 calls. That is good, and it is late.\n\nThe same call with the same data gives the same result, so a repeated call is useless. Replace `False` with `call in [c for c, r in history]`. Then press Check.",
+      "code": "history = []\nreason = \"the limit of 20 calls\"\nfor step in range(20):\n    call = confused(history)\n    if call.startswith(\"DONE\"):\n        reason = \"the agent is done\"\n        break\n    if False:\n        reason = \"it asks the same again: \" + call\n        break\n    history.append((call, use(call)))\n\nprint(\"Calls that ran:\", len(history))\nprint(\"Stopped by\", reason)\n",
+      "solution": "history = []\nreason = \"the limit of 20 calls\"\nfor step in range(20):\n    call = confused(history)\n    if call.startswith(\"DONE\"):\n        reason = \"the agent is done\"\n        break\n    if call in [c for c, r in history]:\n        reason = \"it asks the same again: \" + call\n        break\n    history.append((call, use(call)))\n\nprint(\"Calls that ran:\", len(history))\nprint(\"Stopped by\", reason)\n",
+      "check": "assert len(history) != 20, \"Not yet. The agent still runs until the limit.\"\nassert len(history) == 2, \"Compare the new call with the calls in history, before it runs.\"\n",
+      "hint": "if call in [c for c, r in history]:"
+    },
+    {
+      "title": "Now Claude decides",
+      "text": "Here Claude is the model and this page is the loop. Copy the prompt and send it. Claude answers with a call. Write it into the box and press Run. The code prints the result. Copy it into the chat, and Claude writes the next call. Add it on a new line in the box, below the first one, and press Run again.\n\nGo on until Claude writes DONE. Then press Check. No Claude at hand? Write the calls yourself, as in step 1. The box has the first one.",
+      "code": "allowed = [\"by_center\", \"by_account\", \"by_month\"]\nhistory, final = [], \"\"\nfor call in answer.strip().splitlines():\n    if call.strip().upper().startswith(\"DONE\"):\n        final = parts_of(call)[-1]\n        break\n    if call.strip():\n        ok = parts_of(call)[0] in allowed\n        history.append((call.strip(), use(call) if ok else \"not allowed\"))\n\nfor call, result in history[:-1]:\n    print(\"ran:\", call)\nif not final:\n    print(\"Send this result to Claude:\")\n    call, result = history[-1]\n    print(call)\n    print(result)\nelse:\n    print(\"ran:\", history[-1][0])\n    print(\"Answer:\", final)\n\nknown = set()\nfor call, result in history:\n    if isinstance(result, dict):\n        known |= {abs(v) for v in result.values()} | {abs(sum(result.values()))}\nused = [int(n.replace(\",\", \"\")) for n in re.findall(r\"\\d[\\d,]*\\d\", final)]\nunknown = [n for n in used if n not in known and n not in (2026, 10, 11, 12)]\n",
+      "check": "assert final, \"Not done yet. Send the result to Claude and add its next call on a new line. The last line starts with DONE.\"\nassert all(isinstance(r, dict) for c, r in history), \"One of the calls did not work. Look at the tool, the bars and the spelling.\"\nassert len(history) >= 3, \"The answer came after fewer than three calls. It has to look at the cost center, the account and the months.\"\nassert \"software\" in final.lower() and re.search(r\"\\bIT\\b\", final), \"The largest gap is somewhere else. Start with by_center and follow the largest number.\"\nassert not unknown, f\"{unknown[0]:,} is not in any result. Ask Claude where the number comes from.\"\n",
+      "hint": "by_center, then by_account | IT, then by_month | IT | Software, then DONE | ...",
+      "prompt": "You are an analyst with three tools. Find out where the largest gap to budget of 2026 comes from: which cost center, which account, and whether it is in all months or only in some.\n\nTools:\nby_center : the gap of the year for each cost center\nby_account | cost center : the gap for each account of one cost center\nby_month | cost center | account : the gap for each month of one line\n\nRules:\n1. Write only the next call, one line, for example: by_account | Sales\n2. I run it and send you the result. Then you write the next call.\n3. Use only these three tools.\n4. When you know the answer, write one line: DONE | your answer in one or two sentences. Use only numbers that a tool gave you, or a sum of them.\n\nWrite your first call.",
+      "paste": {
+        "var": "answer",
+        "label": "One call on each line",
+        "sample": "by_center",
+        "solution": "by_center\nby_account | IT\nby_month | IT | Software\nDONE | Software of IT has the largest gap of 2026, 2,319 below budget. It is below budget in all twelve months, by 171 to 206."
+      }
+    }
+  ],
+  "finish": "An agent is a model, a few tools and a loop. The model decides what to look at next. The code decides what it may do, what it remembers and when it stops. In three calls the agent found that Software of IT is behind most of the gap. It also wanted to post a correction, and the wall held."
+}

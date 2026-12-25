@@ -688,3 +688,42 @@ assert all(f"{{n:<30}}" in prompt and f"{{gap(n):>8,}}" in prompt for n in lines
     assert verdict(good.replace("2,319 below", "2,319 above")) is True              # one plain sentence steps in
     assert "3 of 5" in verdict(good.replace("2,319 below", "2,319 above").replace("721", "712"))
     assert "4 of 5 lines" in verdict("\n".join(good.splitlines()[:4]))
+
+
+def test_agent_loop_accepts_a_real_conversation():
+    lab = _lab("an-agent-is-a-loop")
+    step = lab["steps"][4]
+    good = step["paste"]["solution"]
+
+    def verdict(text):
+        ok, _, msg = run_step(lab, step, step["code"], text, data_root(LABS))
+        return ok or msg
+
+    assert verdict(good) is True
+    assert verdict("`by_center`\nby_account|Marketing\n" + good.split("\n", 1)[1]) is True      # a detour is fine
+    assert "3,000" in verdict(good.replace("2,319", "3,000"))
+    assert "did not work" in verdict(good.replace("by_center", "post_entry | IT | Software | 1"))
+    assert "fewer than three" in verdict("by_center\nDONE | Software of IT, 2,309.")
+    assert "Not done yet" in verdict("by_center\nby_account | IT")
+
+
+def test_agent_report_has_evidence_for_every_sentence():
+    lab = _lab("agent-that-investigates")
+    _runs("agent-that-investigates", 0, """
+assert {name(f) for f in evidence.values()} == key and evidence["E4"]["gap"] == 155
+assert [len({name(f) for f in investigate(p)} & key) for p in (1, 3, 5, 10)] == [5, 7, 6, 5]
+""")
+    step = lab["steps"][4]
+    good = step["paste"]["solution"]
+
+    def verdict(text):
+        ok, _, msg = run_step(lab, step, step["code"], text, data_root(LABS))
+        return ok or msg
+
+    assert verdict(good) is True
+    assert verdict("\n".join(f"{i}. **{t}**" for i, t in enumerate(good.splitlines(), 1))) is True
+    assert "185" in verdict(good.replace("155", "185"))
+    assert "direction of E3" in verdict(good.replace("730 above", "730 below"))
+    assert "reason" in verdict(good.replace("in March.", "in March because of the audit."))
+    assert "E7" in verdict("\n".join(good.splitlines()[:6]))
+    assert "unknown evidence" in verdict(good + "\nRent is on plan. [E9]")
