@@ -32,6 +32,8 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `ai-commentary-check`: an AI assistant writes variance commentary, and you tie every number in the text back to the table.
 - `check-every-claim`: a comment that uses only real numbers and is still wrong. The assistant returns its claims with the text, and each one is checked in its own place in the table.
 - `measure-the-review`: an assistant looks for bad entries in a ledger, and its answer is scored against a key: found, missed and false alarms, next to simple rules.
+- `test-the-rule`: an assistant writes a ledger rule as a Python function, and eight small tests decide whether it can be used. Four faulty rules show what one good result does not prove.
+- `question-to-sql`: one question in words gives three different totals. A definition fixes the question, an assistant writes the query, and the answer is tied to the P&L.
 
 ## Shared data
 

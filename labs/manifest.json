@@ -49,6 +49,14 @@
       "file": "measure-the-review.json"
     },
     {
+      "id": "test-the-rule",
+      "file": "test-the-rule.json"
+    },
+    {
+      "id": "question-to-sql",
+      "file": "question-to-sql.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
