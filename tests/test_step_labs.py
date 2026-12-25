@@ -94,3 +94,24 @@ def test_cli_runs_step_labs(capsys):
     assert "step 4 ok" in capsys.readouterr().out
     assert main(["list", str(LABS)]) == 0
     assert "Budget vs actual: find the lines to check" in capsys.readouterr().out
+
+
+def test_forecast_lab_numbers():
+    rows = [r for r in build() if r["cost_center"] == "Sales" and r["account"] == "Travel"]
+    actual = [r["actual"] for r in rows]
+    budget = [r["budget"] for r in rows]
+    quarter = sum(actual[9:12])
+    forecasts = {"run rate": sum(actual[6:9]) / 3 * 3, "year to date": sum(actual[:9]) / 9 * 3, "budget": sum(budget[9:12])}
+    pct = {k: round(abs(v - quarter) / quarter * 100, 1) for k, v in forecasts.items()}
+    assert quarter == 1564 and pct == {"run rate": 34.6, "year to date": 15.0, "budget": 0.3}
+    lab = load_lab(LABS, next(e for e in STEP_LABS if e["id"] == "forecast-last-quarter"))
+    assert "34.6 percent" in lab["finish"] and "34.6, 15.0 and 0.3" in lab["steps"][3]["hint"]
+
+
+def test_every_lab_names_one_of_the_site_topics():
+    topics = {"Accounting & Financial Reporting", "FP&A, Budgeting & Forecasting", "Workforce & Cost Planning",
+              "Financial Consolidation & Eliminations", "Treasury, Cash Flow & Working Capital", "Corporate Finance & Valuation",
+              "Investments & Quantitative Finance", "Tax & Regulatory Reporting", "Audit, Risk & Financial Controls",
+              "Finance Systems & Data Engineering", "Finance AI & Research"}
+    for entry in STEP_LABS:
+        assert load_lab(LABS, entry)["topic"] in topics, entry["id"]

@@ -5,6 +5,10 @@
       "file": "variance-basics.json"
     },
     {
+      "id": "forecast-last-quarter",
+      "file": "forecast-last-quarter.json"
+    },
+    {
       "id": "ai-commentary-check",
       "file": "ai-commentary-check.json"
     },

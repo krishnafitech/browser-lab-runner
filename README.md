@@ -9,6 +9,7 @@ Nothing is sent to a server. Progress is kept in the learner's own browser.
 A step lab is one JSON file in `labs/`:
 
 - `setup`: Python that runs before every step. It reads the data and defines the names the steps use. The learner can open it.
+- `topic`: the finance topic the lab belongs to.
 - `steps`: each step has a `title`, a `text`, starter `code`, a `check` (Python asserts), a `hint` and a `solution`.
 - A step can also show a `prompt` to copy, and a `paste` box whose text reaches the code as a variable. The AI labs use this: the learner pastes an answer and the code checks it.
 - `data`: files from `data/` that the lab opens by the same relative path.
@@ -18,6 +19,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 ## Labs
 
 - `variance-basics`: budget vs actual for a reader who has never coded. Variance, percent, a threshold, and the cost center that is most over budget.
+- `forecast-last-quarter`: forecast a quarter by run rate, year-to-date average and budget, then score each against the actual.
 - `ai-commentary-check`: an AI assistant writes variance commentary, and the learner ties every number in the text back to the table.
 
 ## Shared data
