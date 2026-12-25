@@ -5,6 +5,10 @@
       "file": "first-python-pnl.json"
     },
     {
+      "id": "read-a-ledger",
+      "file": "read-a-ledger.json"
+    },
+    {
       "id": "variance-basics",
       "file": "variance-basics.json"
     },

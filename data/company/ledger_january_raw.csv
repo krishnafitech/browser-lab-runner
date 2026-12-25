@@ -1,0 +1,101 @@
+entry,date,account,cost_center,debit,credit
+J001,2026-01-09,Bank,Sales,14600,0
+J001,2026-01-09,Revenue,Sales,0,14600
+J002,2026-01-09,Cost of Goods Sold,Sales,8900,0
+J002,2026-01-09,Inventory,Sales,0,8900
+J003,2026-01-16,Bank,Sales,15100,0
+J003,2026-01-16,Revenue,Sales,0,15100
+J004,2026-01-16,Cost of Goods Sold,Sales,9150,0
+J004,2026-01-16,Inventory,Sales,0,9150
+J005,2026-01-23,Bank,Sales,14900,0
+J005,2026-01-23,Revenue,Sales,0,14900
+J006,2026-01-23,Cost of Goods Sold,Sales,9000,0
+J006,2026-01-23,Inventory,Sales,0,9000
+J007,2026-01-30,Bank,Sales,14800,0
+J007,2026-01-30,Revenue,Sales,0,14800
+J008,2026-01-30,Cost of Goods Sold,Sales,8950,0
+J008,2026-01-30,Inventory,Sales,0,8950
+J009,2026-01-31,Salaries,Sales,4178,0
+J009,2026-01-31,Bank,Sales,0,4178
+J010,2026-01-31,Travel,Sales,515,0
+J010,2026-01-31,Bank,Sales,0,515
+J011,2026-01-31,Software,Sales,192,0
+J011,2026-01-31,Bank,Sales,0,192
+J012,2026-01-31,Marketing Programs,Sales,148,0
+J012,2026-01-31,Bank,Sales,0,148
+J013,2026-01-31,Rent,Sales,260,0
+J013,2026-01-31,Bank,Sales,0,260
+J014,2026-01-31,Utilities,Sales,60,0
+J014,2026-01-31,Bank,Sales,0,60
+J015,2026-01-31,Training,Sales,82,0
+J015,2026-01-31,Bank,Sales,0,82
+J016,2026-01-31,,Sales,70,0
+J016,2026-01-31,Bank,Sales,0,70
+J017,2026-01-31,Salaries,Marketing,1874,0
+J017,2026-01-31,Bank,Marketing,0,1874
+J018,2026-01-31,Travel,Marketing,140,0
+J018,2026-01-31,Bank,Marketing,0,140
+J019,2026-01-31,Software,Marketing,217,0
+J019,2026-01-31,Bank,Marketing,0,217
+J020,2026-01-31,Marketing Programs,Marketing,1432,0
+J020,2026-01-31,Bank,Marketing,0,1432
+J021,2026-01-31,Rent,Marketing,150,0
+J021,2026-01-31,Bank,Marketing,0,150
+J022,2026-01-31,Utilities,Marketing,35,0
+J022,2026-01-31,Bank,Marketing,0,35
+J023,2026-01-31,Training,Marketing,59,0
+J023,2026-01-31,Bank,Marketing,0,59
+J024,2026-01-31,Professional Fees,Marketing,119,0
+J024,2026-01-31,Bank,Marketing,0,119
+J025,2026-01-31,Salaries,Operations,3614,0
+J025,2026-01-31,Bank,Operations,0,3614
+J026,2026-01-31,Travel,Operations,162,0
+J026,2026-01-31,Bank,Operations,0,162
+J027,2026-01-31,Software,Operations,140,0
+J027,2026-01-31,Bank,Operations,0,140
+J028,2026-01-31,Marketing Programs,Operations,40,0
+J028,2026-01-31,Bank,Operations,0,40
+J029,2026-01-31,Rent,Operations,pending,0
+J029,2026-01-31,Bank,Operations,0,527
+J030,2026-01-31,Utilities,Operations,306,0
+J030,2026-01-31,Bank,Operations,0,306
+J031,2026-01-31,Training,Operations,81,0
+J031,2026-01-31,Bank,Operations,0,81
+J032,2026-01-31,Professional Fees,Operations,60,0
+J032,2026-01-31,Bank,Operations,0,60
+J033,2026-01-31,Salaries,IT,2374,0
+J033,2026-01-31,Bank,IT,0,2374
+J034,2026-01-31,Travel,IT,89,0
+J034,2026-01-31,Bank,IT,0,89
+J035,2026-01-31,Software,IT,1055,0
+J035,2026-01-31,Bank,IT,0,1055
+J036,2026-01-31,Marketing Programs,IT,20,0
+J036,2026-01-31,Bank,IT,0,20
+J037,2026-01-31,Rent,IT,178,0
+J037,2026-01-31,Bank,IT,0,178
+J038,2026-01-31,Utilities,IT,140,0
+J038,2026-01-31,Bank,IT,0,140
+J039,2026-01-31,Training,IT,110,0
+J039,2026-01-31,Bank,IT,0,110
+J040,2026-01-31,Professional Fees,IT,209,0
+J040,2026-01-31,Bank,IT,0,209
+J041,2026-01-31,Salaries,Finance,1702,0
+J041,2026-01-31,Bank,Finance,0,1702
+J042,2026-01-31,Travel,Finance,59,0
+J042,2026-01-31,Bank,Finance,0,59
+J043,2026-01-31,Software,Finance,158,0
+J043,2026-01-31,Bank,Finance,0,158
+J044,2026-01-31,Marketing Programs,Finance,10,0
+J044,2026-01-31,Bank,Finance,0,10
+J045,2026-01-31,Rent,Finance,121,0
+J045,2026-01-31,Bank,Finance,0,121
+J046,2026-01-31,Utilities,Finance,30,0
+J046,2026-01-31,Bank,Finance,0,30
+J047,2026-01-31,Training,Finance,50,0
+J047,2026-01-31,Bank,Finance,0,50
+J048,2026-01-31,Professional Fees,Finance,381,0
+J048,2026-01-31,Bank,Finance,0,381
+J003,2026-01-16,Bank,Sales,15100,0
+J003,2026-01-16,Revenue,Sales,0,15100
+J049,2026-02-02,Software,IT,310,0
+J049,2026-02-02,Bank,IT,0,310

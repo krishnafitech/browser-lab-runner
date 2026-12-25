@@ -19,6 +19,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 ## Labs
 
 - `first-python-pnl`: a first lesson for a reader who has never coded. Names, arithmetic, a list, a percent and one function, on a one-month P&L.
+- `read-a-ledger`: open a ledger export, read rows and columns, and set aside the bad lines with a reason.
 - `variance-basics`: budget vs actual for a reader who has never coded. Variance, percent, a threshold, and the cost center that is most over budget.
 - `forecast-last-quarter`: forecast a quarter by run rate, year-to-date average and budget, then score each against the actual.
 - `headcount-to-cost`: turn a hiring plan into a salary budget. Headcount against FTE, months paid, and a hiring delay.
@@ -26,7 +27,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 
 ## Shared data
 
-All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. `data/company/sales_positions_2027.csv` has the Sales hiring plan for 2027, one row per position. It is not real company data.
+All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. `data/company/sales_positions_2027.csv` has the Sales hiring plan for 2027, one row per position. `data/company/ledger_january.csv` is the January 2026 ledger, and `ledger_january_raw.csv` is the same ledger with six bad lines planted in it. It is not real company data.
 
 ```
 labrunner data --out data/company

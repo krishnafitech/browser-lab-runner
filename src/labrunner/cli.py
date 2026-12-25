@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .company import write_csv, write_positions
+from .company import write_csv, write_positions, write_ledgers
 from .labs import check_labs, data_root, is_step_lab, load_lab, load_manifest, run_lab, run_step
 
 
@@ -22,6 +22,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "data":
         print(write_csv(a.out))
         print(write_positions(a.out))
+        for path in write_ledgers(a.out):
+            print(path)
         return 0
     labs = load_manifest(a.labs_dir)
 
