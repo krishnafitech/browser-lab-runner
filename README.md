@@ -50,6 +50,8 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `a-tiny-language-model`: a next-word model from 32 comments. It writes fluent sentences, copies more with a longer memory, and gets half of its claims wrong.
 - `find-the-rule-first`: a small search over a policy with 14 rules, tested with nine questions, that can also say that nothing was found. The answer of an assistant is checked against the rules it names.
 - `measure-the-prompt`: two prompts for variance comments are scored with the same checks, and a plain sentence replaces a comment that fails.
+- `an-agent-is-a-loop`: a model, three tools and a loop with a memory, a list of allowed tools and a stop. In the last step an assistant writes the calls.
+- `agent-that-investigates`: an agent looks at every cost line and month, is scored against a key of seven planted changes, and every sentence of its report has to name its evidence.
 
 ## Shared data
 

@@ -121,6 +121,14 @@
       "file": "measure-the-prompt.json"
     },
     {
+      "id": "an-agent-is-a-loop",
+      "file": "an-agent-is-a-loop.json"
+    },
+    {
+      "id": "agent-that-investigates",
+      "file": "agent-that-investigates.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
