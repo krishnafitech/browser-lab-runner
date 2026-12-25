@@ -50,13 +50,13 @@
   }
 
   function getJSON(url) {
-    return fetch(url).then(function (r) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) { throw new Error("Could not load " + url + " (" + r.status + ")"); }
       return r.json();
     });
   }
   function getText(url) {
-    return fetch(url).then(function (r) {
+    return fetch(url, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) { throw new Error("Could not load " + url + " (" + r.status + ")"); }
       return r.text();
     });
