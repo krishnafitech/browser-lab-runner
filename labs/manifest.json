@@ -57,6 +57,10 @@
       "file": "question-to-sql.json"
     },
     {
+      "id": "invoices-to-table",
+      "file": "invoices-to-table.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
