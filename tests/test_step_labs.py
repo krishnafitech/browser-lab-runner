@@ -628,3 +628,20 @@ assert cost(lambda r: leaky(r) > 0.5, final) == 25
 assert min(cost(calls_with(n), final) for n in sizes) == 111 and report["model of lab 19"] == 110
 assert not {r["invoice"] for r in past} & {r["invoice"] for r in final}
 """)
+
+
+def test_network_labs_report_what_the_data_shows(tmp_path):
+    from labrunner.company import write_daily_costs
+
+    path = write_daily_costs(tmp_path)[0]
+    assert path.read_text(encoding="utf-8") == (DATA / "company" / "network" / path.name).read_text(encoding="utf-8")
+    _runs("one-neuron", 4, "assert (round(price, 2), round(fixed)) == (38.04, 884)")
+    _runs("a-line-that-bends", 2, """
+assert abs(miss(energy_model(4, bend="none"), check_days) - miss(straight_line, check_days)) < 2
+assert round(miss(model, check_days)) == 202 and round(model(48)) == 5996
+assert round(miss(lambda t: 2400 + 210 * max(0, t - 24) + 160 * max(0, 16 - t), check_days)) == 179
+""")
+    _runs("network-against-the-simple-model", 3, """
+assert round(sum(single) / 5, 2) == 2.09 and round(error(trend_and_season()), 2) == 1.41
+assert round(error(last_year_times_growth()), 1) == 1.8
+""")

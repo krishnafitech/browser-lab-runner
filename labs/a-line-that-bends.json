@@ -1,0 +1,46 @@
+{
+  "id": "a-line-that-bends",
+  "title": "A hidden layer, or a line that bends",
+  "track": "Learn and Build",
+  "part": "Deep learning",
+  "topic": "FP&A, Budgeting & Forecasting",
+  "level": "After lab 21",
+  "minutes": 35,
+  "summary": "Energy cost goes up when it is cold and when it is hot. A straight line misses that, and a network with four units finds it.",
+  "data": [
+    "company/network/daily_costs.csv"
+  ],
+  "setup": "import csv\nimport math\nimport random\n\n\ndef scale(values):\n    # Mean and spread. (value - mean) / spread is a number close to 0 that a network can work with.\n    mean = sum(values) / len(values)\n    return mean, math.sqrt(sum((v - mean) ** 2 for v in values) / len(values))\n\n\ndef train_network(inputs, targets, hidden, rounds, rate, seed=1, bend=\"tanh\"):\n    # One hidden layer. Each unit adds up its inputs with weights and bends the sum. The output adds up the units.\n    # In every round each weight goes one small step in the direction that makes the misses smaller.\n    chance = random.Random(seed)\n    n = len(inputs[0]) + 1\n    into = [[chance.gauss(0, 0.5) for _ in range(n)] for _ in range(hidden)]\n    out = [chance.gauss(0, 0.5) for _ in range(hidden + 1)]\n    tanh = bend == \"tanh\"\n\n    def units(x):\n        sums = [sum(w * v for w, v in zip(ws, x)) for ws in into]\n        return [math.tanh(s) for s in sums] + [1.0] if tanh else sums + [1.0]\n\n    rows = [(list(x) + [1.0], y) for x, y in zip(inputs, targets)]\n    for _ in range(rounds):\n        step_in = [[0.0] * n for _ in range(hidden)]\n        step_out = [0.0] * (hidden + 1)\n        for x, y in rows:\n            u = units(x)\n            miss = sum(w * v for w, v in zip(out, u)) - y\n            for j, v in enumerate(u):\n                step_out[j] += miss * v\n            for j in range(hidden):\n                back = miss * out[j] * (1 - u[j] ** 2 if tanh else 1)\n                for i, v in enumerate(x):\n                    step_in[j][i] += back * v\n        out = [w - rate * s / len(rows) for w, s in zip(out, step_out)]\n        into = [[w - rate * s / len(rows) for w, s in zip(ws, ss)] for ws, ss in zip(into, step_in)]\n    return lambda x: sum(w * v for w, v in zip(out, units(list(x) + [1.0])))\n\n\nwith open(\"company/network/daily_costs.csv\", newline=\"\") as f:\n    days = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(f)]\n\nlearn_days = [d for i, d in enumerate(days) if i % 3 != 2]   # 160 days\ncheck_days = [d for i, d in enumerate(days) if i % 3 == 2]   # 80 days that the network does not see\n\nt_mean, t_spread = scale([d[\"temperature\"] for d in learn_days])\nc_mean, c_spread = scale([d[\"energy_cost\"] for d in learn_days])\n\n\ndef energy_model(hidden, bend=\"tanh\", rounds=800, seed=1):\n    # Train on learn_days. Returns a function: temperature in, cost in INR out.\n    net = train_network([[(d[\"temperature\"] - t_mean) / t_spread] for d in learn_days],\n                        [(d[\"energy_cost\"] - c_mean) / c_spread for d in learn_days], hidden, rounds, 0.3, seed, bend)\n    return lambda t: net([(t - t_mean) / t_spread]) * c_spread + c_mean\n\n\ndef straight_line(t):\n    top = sum((d[\"temperature\"] - t_mean) * (d[\"energy_cost\"] - c_mean) for d in learn_days)\n    return c_mean + top / sum((d[\"temperature\"] - t_mean) ** 2 for d in learn_days) * (t - t_mean)\n\n\ndef miss(model, data):\n    # The average distance from the actual cost, in INR.\n    return sum(abs(model(d[\"temperature\"]) - d[\"energy_cost\"]) for d in data) / len(data)\n",
+  "steps": [
+    {
+      "title": "Where the line is wrong",
+      "text": "The energy cost of the store depends on the temperature outside. On cold days the heating runs, on hot days the cooling, and in between there is little to do.\n\nPress Run. The table has the average cost for each group of temperatures, and what a straight line says. The line is too low at both ends and too high in the middle.",
+      "code": "print(\"Degrees   days  actual    line\")\nfor low, high in [(5, 12), (12, 16), (16, 20), (20, 24), (24, 30), (30, 36), (36, 42)]:\n    group = [d for d in days if low <= d[\"temperature\"] < high]\n    actual = sum(d[\"energy_cost\"] for d in group) / len(group)\n    line = sum(straight_line(d[\"temperature\"]) for d in group) / len(group)\n    print(f\"{low:>2} to {high:<4}{len(group):>5}{actual:>8,.0f}{line:>8,.0f}\")\n"
+    },
+    {
+      "title": "Four units and still a line",
+      "text": "Now a network. Four units look at the temperature, each with its own weight, and the output adds them up. But press Run: it is as wrong as the line. If you add up straight lines, you get a straight line, no matter how many there are.\n\nEach unit needs a bend. `tanh` is a curve that is steep in the middle and flat at both ends. Change `bend=\"none\"` to `bend=\"tanh\"`. Then press Check.",
+      "code": "model = energy_model(4, bend=\"none\")\n\nprint(f\"Line:    {miss(straight_line, check_days):,.0f}\")\nprint(f\"Network: {miss(model, check_days):,.0f}\")\nprint()\nfor t in [8, 14, 20, 26, 32, 38]:\n    print(f\"{t:>3} degrees{model(t):>8,.0f}\")\n",
+      "solution": "model = energy_model(4, bend=\"tanh\")\n\nprint(f\"Line:    {miss(straight_line, check_days):,.0f}\")\nprint(f\"Network: {miss(model, check_days):,.0f}\")\nprint()\nfor t in [8, 14, 20, 26, 32, 38]:\n    print(f\"{t:>3} degrees{model(t):>8,.0f}\")\n",
+      "check": "assert miss(model, check_days) < 500, \"Not yet. Without a bend the network is a line. Write \\\"tanh\\\".\"\n",
+      "hint": "model = energy_model(4, bend=\"tanh\")"
+    },
+    {
+      "title": "How many units?",
+      "text": "One unit can bend once. The cost bends twice, at 16 and at 24 degrees. So one unit is not enough. Too many units cost time, and with little data they learn the noise, as in lab 20.\n\nPress Run. It takes a few seconds, because three networks are trained. The column `new` is for the 80 days that they have not seen. Set `units` to the number with the smallest miss there. Then press Check.",
+      "code": "print(\"units   learned     new\")\nfor n in [1, 2, 4]:\n    model = energy_model(n)\n    print(f\"{n:>5}{miss(model, learn_days):>10,.0f}{miss(model, check_days):>8,.0f}\")\n\nunits = 1\n",
+      "solution": "print(\"units   learned     new\")\nfor n in [1, 2, 4]:\n    model = energy_model(n)\n    print(f\"{n:>5}{miss(model, learn_days):>10,.0f}{miss(model, check_days):>8,.0f}\")\n\nunits = 4\n",
+      "check": "assert units != 1, \"Not yet. One unit bends only once.\"\nassert units == 4, \"Look at the column new, and take the smallest number.\"\n",
+      "hint": "units = 4"
+    },
+    {
+      "title": "Ask it about 48 degrees",
+      "text": "The hottest day in the data had 41 degrees. What will a day with 48 cost? The network gives you a number, quickly and without a warning. I made the data, so I know the right answer: 7,440.\n\nPress Run and compare. A network knows the area that it has seen. Outside it goes on in some way. So the function should refuse: replace `False` with `t < low or t > high`. Then press Check.",
+      "code": "model = energy_model(4)\nlow = min(d[\"temperature\"] for d in learn_days)\nhigh = max(d[\"temperature\"] for d in learn_days)\n\ndef careful(t):\n    if False:\n        return None\n    return model(t)\n\nprint(f\"Seen: {low} to {high} degrees\")\nfor t in [20, 38, 48]:\n    answer = careful(t)\n    print(t, \"degrees:\", \"I do not know\" if answer is None else f\"{answer:,.0f}\")\n",
+      "solution": "model = energy_model(4)\nlow = min(d[\"temperature\"] for d in learn_days)\nhigh = max(d[\"temperature\"] for d in learn_days)\n\ndef careful(t):\n    if t < low or t > high:\n        return None\n    return model(t)\n\nprint(f\"Seen: {low} to {high} degrees\")\nfor t in [20, 38, 48]:\n    answer = careful(t)\n    print(t, \"degrees:\", \"I do not know\" if answer is None else f\"{answer:,.0f}\")\n",
+      "check": "assert careful(48) is None, \"Not yet. The function still answers for 48 degrees.\"\nassert careful(20) is not None and careful(-10) is None, \"It should refuse below low and above high, and answer in between.\"\n",
+      "hint": "if t < low or t > high:"
+    }
+  ],
+  "finish": "Four units bring the miss from 533 down to 202 rupees for a day. The noise in the data alone makes 179, and nobody can get below that. Nobody told the network where the cost bends. It also gave an answer for 48 degrees that is 1,444 too low, without a warning. So keep the limits of what it has seen next to the model."
+}

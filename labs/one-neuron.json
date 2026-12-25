@@ -1,0 +1,46 @@
+{
+  "id": "one-neuron",
+  "title": "One neuron learns a price",
+  "track": "Learn and Build",
+  "part": "Deep learning",
+  "topic": "FP&A, Budgeting & Forecasting",
+  "level": "After lab 20",
+  "minutes": 30,
+  "summary": "A neuron starts with a bad guess and finds the price of a parcel in small steps. You see each part of the training that large networks use as well.",
+  "data": [
+    "company/network/daily_costs.csv"
+  ],
+  "setup": "import csv\nimport math\n\nwith open(\"company/network/daily_costs.csv\", newline=\"\") as f:\n    days = [{k: float(v) for k, v in r.items()} for r in csv.DictReader(f)]\n\nparcels = [d[\"parcels\"] for d in days]\ncost = [d[\"delivery_cost\"] for d in days]   # INR\n\n\ndef scale(values):\n    # Mean and spread of a list.\n    mean = sum(values) / len(values)\n    return mean, math.sqrt(sum((v - mean) ** 2 for v in values) / len(values))\n\n\nx_mean, x_spread = scale(parcels)\ny_mean, y_spread = scale(cost)\n\n# The same numbers on one scale: mean 0, spread 1.\nxs = [(p - x_mean) / x_spread for p in parcels]\nys = [(c - y_mean) / y_spread for c in cost]\n\n\ndef slope(weight, bias):\n    # How the squared miss changes when weight or bias goes up a little.\n    misses = [weight * x + bias - y for x, y in zip(xs, ys)]\n    return sum(m * x for m, x in zip(misses, xs)) / len(xs), sum(misses) / len(xs)\n\n\ndef average_miss(weight, bias):\n    # The average distance from the actual cost, in INR.\n    return sum(abs(weight * x + bias - y) for x, y in zip(xs, ys)) / len(xs) * y_spread\n",
+  "steps": [
+    {
+      "title": "A guess and its miss",
+      "text": "The company sends parcels. For 240 days we know how many there were and what the delivery cost. How much is one parcel, and what is the fixed cost of a day? Nobody tells us.\n\nA neuron with one input is a small calculation: weight times parcels plus bias. Press Run. The code tries three guesses and prints how far away each one is on an average day.",
+      "code": "for weight, bias in [(20, 0), (50, 0), (30, 2000)]:\n    misses = [abs(weight * p + bias - c) for p, c in zip(parcels, cost)]\n    print(f\"weight {weight}, bias {bias:>4}: miss {sum(misses) / len(misses):>5,.0f}\")\n"
+    },
+    {
+      "title": "One step in the right direction",
+      "text": "Guessing by hand takes long. `slope` says what happens to the miss when the weight goes up a little. A slope above 0 means: the miss gets larger. So the weight has to go the other way.\n\nPress Run. The code goes with the slope, and the miss grows. Change the `+` in front of `rate * slope_w` to `-`, and do the same for the bias. Then press Check.",
+      "code": "weight, bias, rate = 0.0, 0.5, 0.1\nprint(f\"Before: {average_miss(weight, bias):,.0f}\")\n\nfor step in range(5):\n    slope_w, slope_b = slope(weight, bias)\n    weight = weight + rate * slope_w\n    bias = bias + rate * slope_b\n    print(f\"Step {step + 1}: {average_miss(weight, bias):,.0f}\")\n",
+      "solution": "weight, bias, rate = 0.0, 0.5, 0.1\nprint(f\"Before: {average_miss(weight, bias):,.0f}\")\n\nfor step in range(5):\n    slope_w, slope_b = slope(weight, bias)\n    weight = weight - rate * slope_w\n    bias = bias - rate * slope_b\n    print(f\"Step {step + 1}: {average_miss(weight, bias):,.0f}\")\n",
+      "check": "assert average_miss(weight, bias) < average_miss(0.0, 0.5), \"Not yet. The miss still grows. Both lines need a minus.\"\nassert weight > 0.3 and bias < 0.4, \"One of the two lines still has a plus.\"\n",
+      "hint": "weight = weight - rate * slope_w"
+    },
+    {
+      "title": "How large is a step?",
+      "text": "`rate` is the size of a step. With a very small one the neuron needs forever. With a very large one it jumps over the goal, and each jump is larger than the one before.\n\nPress Run and compare the miss after 100 steps for four rates. Set `rate` to the one with the smallest miss. Then press Check.",
+      "code": "def train(rate, steps):\n    weight = bias = 0.0\n    for _ in range(steps):\n        slope_w, slope_b = slope(weight, bias)\n        weight = weight - rate * slope_w\n        bias = bias - rate * slope_b\n    return weight, bias\n\nfor r in [0.001, 0.01, 0.1, 2.1]:\n    print(f\"{r:<6}{average_miss(*train(r, 100)):>14,.0f}\")\n\nrate = 0.001\n\nprint()\nprint(f\"Your rate: {average_miss(*train(rate, 100)):,.0f}\")\n",
+      "solution": "def train(rate, steps):\n    weight = bias = 0.0\n    for _ in range(steps):\n        slope_w, slope_b = slope(weight, bias)\n        weight = weight - rate * slope_w\n        bias = bias - rate * slope_b\n    return weight, bias\n\nfor r in [0.001, 0.01, 0.1, 2.1]:\n    print(f\"{r:<6}{average_miss(*train(r, 100)):>14,.0f}\")\n\nrate = 0.1\n\nprint()\nprint(f\"Your rate: {average_miss(*train(rate, 100)):,.0f}\")\n",
+      "check": "assert rate != 0.001, \"Not yet. With 0.001 the neuron has hardly moved after 100 steps.\"\nassert rate == 0.1, \"Take the rate with the smallest miss in the list.\"\n",
+      "hint": "rate = 0.1"
+    },
+    {
+      "title": "What did it learn?",
+      "text": "The neuron works with scaled numbers, because then one rate fits everything. Its weight of about 0.98 says nothing to you. You want rupees for each parcel.\n\nTo go back, multiply the weight by the spread of the cost and divide it by the spread of the parcels. Replace `weight` in the line of `price` with `weight * y_spread / x_spread`. Then press Check. The last lines compare it with the straight line of lab 17, which finds the answer in one calculation.",
+      "code": "weight = bias = 0.0\nfor _ in range(200):\n    slope_w, slope_b = slope(weight, bias)\n    weight, bias = weight - 0.1 * slope_w, bias - 0.1 * slope_b\n\nprice = weight\nfixed = y_mean + bias * y_spread - price * x_mean\n\nprint(f\"Neuron: {price:.2f} a parcel, {fixed:,.0f} a day\")\n\ntop = sum((p - x_mean) * (c - y_mean) for p, c in zip(parcels, cost))\nline = top / sum((p - x_mean) ** 2 for p in parcels)\nprint(f\"Line:   {line:.2f} a parcel, {y_mean - line * x_mean:,.0f} a day\")\n",
+      "solution": "weight = bias = 0.0\nfor _ in range(200):\n    slope_w, slope_b = slope(weight, bias)\n    weight, bias = weight - 0.1 * slope_w, bias - 0.1 * slope_b\n\nprice = weight * y_spread / x_spread\nfixed = y_mean + bias * y_spread - price * x_mean\n\nprint(f\"Neuron: {price:.2f} a parcel, {fixed:,.0f} a day\")\n\ntop = sum((p - x_mean) * (c - y_mean) for p, c in zip(parcels, cost))\nline = top / sum((p - x_mean) ** 2 for p in parcels)\nprint(f\"Line:   {line:.2f} a parcel, {y_mean - line * x_mean:,.0f} a day\")\n",
+      "check": "assert price > 1, \"Not yet. The price is still the scaled weight.\"\nassert abs(price - line) < 0.01, \"Multiply by y_spread and divide by x_spread.\"\n",
+      "hint": "price = weight * y_spread / x_spread"
+    }
+  ],
+  "finish": "The neuron found 38.04 rupees for each parcel and 884 for each day. I made the data with 38 and 900, so it came close, and the straight line gives the same answer in one calculation. For one input nobody needs a neuron. But the way it learned, a guess, a slope and a small step, works in the same way for millions of weights. That is what you need in the next lab."
+}
