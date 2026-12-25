@@ -30,6 +30,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `forecast-last-quarter`: forecast a quarter by run rate, year-to-date average and budget, then score each against the actual.
 - `headcount-to-cost`: turn a hiring plan into a salary budget. Headcount against FTE, months paid, and a hiring delay.
 - `ai-commentary-check`: an AI assistant writes variance commentary, and you tie every number in the text back to the table.
+- `check-every-claim`: a comment that uses only real numbers and is still wrong. The assistant returns its claims with the text, and each one is checked in its own place in the table.
 
 ## Shared data
 

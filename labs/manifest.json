@@ -41,6 +41,10 @@
       "file": "ai-commentary-check.json"
     },
     {
+      "id": "check-every-claim",
+      "file": "check-every-claim.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
