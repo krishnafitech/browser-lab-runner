@@ -3,6 +3,7 @@
   "title": "Claude writes the commentary. You check the numbers.",
   "track": "Learn and Build",
   "part": "Claude for Finance",
+  "topic": "Finance AI & Research",
   "level": "No coding needed",
   "minutes": 20,
   "summary": "Give Claude a budget vs actual table, get variance commentary back, and tie every number in the text to the table before it goes into a pack.",

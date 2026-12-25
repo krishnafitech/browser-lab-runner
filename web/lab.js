@@ -174,7 +174,7 @@
         a.href = "#lab=" + lab.id;
         item.appendChild(a);
         if (lab.summary) { item.appendChild(el("p", "lr-item-summary", lab.summary)); }
-        var meta = [lab.level, lab.minutes ? lab.minutes + " min" : "", lab.steps.length + (lab.steps.length === 1 ? " step" : " steps")].filter(Boolean).join(" · ");
+        var meta = [lab.topic, lab.level, lab.minutes ? lab.minutes + " min" : "", lab.steps.length + (lab.steps.length === 1 ? " step" : " steps")].filter(Boolean).join(" · ");
         var line = el("p", "lr-item-meta", meta);
         if (n) { line.appendChild(el("span", "lr-progress", n === lab.steps.length ? "Done" : n + " of " + lab.steps.length + " done")); }
         item.appendChild(line);
@@ -196,7 +196,7 @@
     root.appendChild(el("h2", "lr-title", lab.title));
     if (lab.summary) { root.appendChild(el("p", "lr-summary", lab.summary)); }
     var progress = el("span", "lr-progress");
-    var meta = el("p", "lr-meta", [lab.part, lab.level, lab.minutes ? lab.minutes + " min" : ""].filter(Boolean).join(" · "));
+    var meta = el("p", "lr-meta", [lab.topic, lab.level, lab.minutes ? lab.minutes + " min" : ""].filter(Boolean).join(" · "));
     meta.appendChild(progress);
     root.appendChild(meta);
     var status = el("p", "lr-status", "Python runs in your browser. It loads the first time you press Run, about 10 MB, and the browser keeps it after that.");

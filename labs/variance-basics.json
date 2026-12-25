@@ -3,6 +3,7 @@
   "title": "Budget vs actual: find the lines to check",
   "track": "Learn and Build",
   "part": "Python for finance",
+  "topic": "FP&A, Budgeting & Forecasting",
   "level": "No coding needed",
   "minutes": 20,
   "summary": "Run your first Python on a year of budget and actual numbers. Work out variance, set a threshold, and find the cost center that is most over budget.",

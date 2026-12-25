@@ -1,0 +1,46 @@
+{
+  "id": "forecast-last-quarter",
+  "title": "Run rate or budget: forecast the last quarter",
+  "track": "Learn and Build",
+  "part": "Python for finance",
+  "topic": "FP&A, Budgeting & Forecasting",
+  "level": "No coding needed",
+  "minutes": 25,
+  "summary": "It is the end of September. Forecast October to December for one cost line three ways, then score each forecast against what really happened.",
+  "data": [
+    "company/budget_vs_actual.csv"
+  ],
+  "setup": "import csv\n\nmonths = []\nactual = []\nbudget = []\nwith open(\"company/budget_vs_actual.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        if r[\"cost_center\"] == \"Sales\" and r[\"account\"] == \"Travel\":\n            months.append(r[\"month\"])\n            actual.append(int(r[\"actual\"]))\n            budget.append(int(r[\"budget\"]))\n",
+  "steps": [
+    {
+      "title": "The nine months you know",
+      "text": "`actual` and `budget` hold twelve months of Travel cost for the Sales cost center of an invented company, in INR thousand. In real life you would only have January to September at this point.\n\n`actual[:9]` means the first nine values. Press Run and look at how the months move.",
+      "code": "for month, a, b in zip(months[:9], actual[:9], budget[:9]):\n    print(month, a, b)\n"
+    },
+    {
+      "title": "Method 1: the run rate",
+      "text": "A run rate says: the next months will look like the last ones. Take the average of the last three months and repeat it three times.\n\nAn average is the total divided by how many values there are. The code already works out the average month. Replace the `0` so the forecast is three months at that rate. Then press Check.",
+      "code": "last_three = actual[6:9]\nrun_rate = sum(last_three) / 3\nforecast_run_rate = 0\nprint(\"Average of the last three months:\", round(run_rate))\nprint(\"Run rate forecast for the quarter:\", round(forecast_run_rate))\n",
+      "check": "assert round(forecast_run_rate) == 2105, \"Not yet. The forecast is three months at the run rate: run_rate * 3.\"\n",
+      "hint": "Change the third line to: forecast_run_rate = run_rate * 3",
+      "solution": "last_three = actual[6:9]\nrun_rate = sum(last_three) / 3\nforecast_run_rate = run_rate * 3\nprint(\"Average of the last three months:\", round(run_rate))\nprint(\"Run rate forecast for the quarter:\", round(forecast_run_rate))\n"
+    },
+    {
+      "title": "Method 2: the year-to-date average",
+      "text": "A longer window is steadier. This method uses the average of all nine months so far.\n\nReplace the `0` with the average of the first nine months. Then press Check.",
+      "code": "ytd_average = 0\nforecast_ytd = ytd_average * 3\nprint(\"Average month so far:\", round(ytd_average))\nprint(\"Year-to-date forecast for the quarter:\", round(forecast_ytd))\n",
+      "check": "assert round(forecast_ytd) == 1799, \"Not yet. The average is the total of the nine months divided by 9: sum(actual[:9]) / 9.\"\n",
+      "hint": "Change the first line to: ytd_average = sum(actual[:9]) / 9",
+      "solution": "ytd_average = sum(actual[:9]) / 9\nforecast_ytd = ytd_average * 3\nprint(\"Average month so far:\", round(ytd_average))\nprint(\"Year-to-date forecast for the quarter:\", round(forecast_ytd))\n"
+    },
+    {
+      "title": "Score the three forecasts",
+      "text": "The third method is the simplest: the budget for October to December. Now the quarter is over, so each forecast can be scored against what really happened.\n\nThe error is forecast minus actual. The percent error is the size of the error divided by the actual. Press Run, then type the name of the method with the smallest percent error between the quotes: `run rate`, `year to date` or `budget`. Then press Check.",
+      "code": "actual_quarter = sum(actual[9:12])\nforecasts = {\n    \"run rate\": sum(actual[6:9]) / 3 * 3,\n    \"year to date\": sum(actual[:9]) / 9 * 3,\n    \"budget\": sum(budget[9:12]),\n}\nprint(\"Actual for the quarter:\", actual_quarter)\nfor name, forecast in forecasts.items():\n    error = forecast - actual_quarter\n    pct = abs(error) / actual_quarter * 100\n    print(name, round(forecast), round(error), round(pct, 1))\n\nbest = \"\"\n",
+      "check": "assert best.strip().lower() == \"budget\", \"Not yet. Look at the last number on each line. The smallest one wins.\"\n",
+      "hint": "The three percent errors are 34.6, 15.0 and 0.3.",
+      "solution": "actual_quarter = sum(actual[9:12])\nforecasts = {\n    \"run rate\": sum(actual[6:9]) / 3 * 3,\n    \"year to date\": sum(actual[:9]) / 9 * 3,\n    \"budget\": sum(budget[9:12]),\n}\nprint(\"Actual for the quarter:\", actual_quarter)\nfor name, forecast in forecasts.items():\n    error = forecast - actual_quarter\n    pct = abs(error) / actual_quarter * 100\n    print(name, round(forecast), round(error), round(pct, 1))\n\nbest = \"budget\"\n"
+    }
+  ],
+  "finish": "The run rate was 34.6 percent too high. June to September held a one-off: a sales kick-off and customer visits. A run rate repeats whatever the last months held, so look at what is in them before you multiply. The budget won here. On another line the run rate can win. That is why you score the methods and do not trust one by habit."
+}

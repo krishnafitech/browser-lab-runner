@@ -19,7 +19,7 @@ from pathlib import Path
 # Packages the browser runtime can load. Standard library modules are always allowed.
 BROWSER_PACKAGES = {"numpy", "pandas", "matplotlib", "scipy", "sklearn", "statsmodels"}
 REQUIRED_KEYS = {"id", "title", "file"}
-STEP_LAB_KEYS = {"id", "title", "track", "part", "level", "minutes", "summary", "steps"}
+STEP_LAB_KEYS = {"id", "title", "track", "part", "topic", "level", "minutes", "summary", "steps"}
 
 
 @dataclass
