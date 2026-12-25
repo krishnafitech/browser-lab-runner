@@ -1,0 +1,511 @@
+month,cost_center,account,amount
+2026-01,Sales,Salaries,4178
+2026-01,Sales,Travel,515
+2026-01,Sales,Software,192
+2026-01,Sales,Marketing Programs,148
+2026-01,Sales,Rent,260
+2026-01,Sales,Utilities,60
+2026-01,Sales,Training,82
+2026-01,Sales,Professional Fees,70
+2026-01,Marketing,Salaries,1874
+2026-01,Marketing,Travel,140
+2026-01,Marketing,Software,217
+2026-01,Marketing,Marketing Programs,1432
+2026-01,Marketing,Rent,150
+2026-01,Marketing,Utilities,35
+2026-01,Marketing,Training,59
+2026-01,Marketing,Professional Fees,119
+2026-01,Operations,Salaries,3614
+2026-01,Operations,Travel,162
+2026-01,Operations,Software,140
+2026-01,Operations,Marketing Programs,40
+2026-01,Operations,Rent,527
+2026-01,Operations,Utilities,306
+2026-01,Operations,Training,81
+2026-01,Operations,Professional Fees,60
+2026-01,IT,Salaries,2374
+2026-01,IT,Travel,89
+2026-01,IT,Software,1055
+2026-01,IT,Marketing Programs,20
+2026-01,IT,Rent,178
+2026-01,IT,Utilities,140
+2026-01,IT,Training,110
+2026-01,IT,Professional Fees,209
+2026-01,Finance,Salaries,1702
+2026-01,Finance,Travel,59
+2026-01,Finance,Software,158
+2026-01,Finance,Marketing Programs,10
+2026-01,Finance,Rent,121
+2026-01,Finance,Utilities,30
+2026-01,Finance,Training,50
+2026-01,Finance,Professional Fees,381
+2026-02,Sales,Salaries,4194
+2026-02,Sales,Travel,517
+2026-02,Sales,Software,192
+2026-02,Sales,Marketing Programs,151
+2026-02,Sales,Rent,258
+2026-02,Sales,Utilities,60
+2026-02,Sales,Training,83
+2026-02,Sales,Professional Fees,71
+2026-02,Marketing,Salaries,1913
+2026-02,Marketing,Travel,139
+2026-02,Marketing,Software,223
+2026-02,Marketing,Marketing Programs,1433
+2026-02,Marketing,Rent,150
+2026-02,Marketing,Utilities,35
+2026-02,Marketing,Training,59
+2026-02,Marketing,Professional Fees,120
+2026-02,Operations,Salaries,3550
+2026-02,Operations,Travel,161
+2026-02,Operations,Software,141
+2026-02,Operations,Marketing Programs,40
+2026-02,Operations,Rent,526
+2026-02,Operations,Utilities,308
+2026-02,Operations,Training,80
+2026-02,Operations,Professional Fees,60
+2026-02,IT,Salaries,2406
+2026-02,IT,Travel,90
+2026-02,IT,Software,1075
+2026-02,IT,Marketing Programs,20
+2026-02,IT,Rent,180
+2026-02,IT,Utilities,141
+2026-02,IT,Training,109
+2026-02,IT,Professional Fees,211
+2026-02,Finance,Salaries,1708
+2026-02,Finance,Travel,61
+2026-02,Finance,Software,162
+2026-02,Finance,Marketing Programs,10
+2026-02,Finance,Rent,120
+2026-02,Finance,Utilities,30
+2026-02,Finance,Training,49
+2026-02,Finance,Professional Fees,380
+2026-03,Sales,Salaries,4158
+2026-03,Sales,Travel,514
+2026-03,Sales,Software,188
+2026-03,Sales,Marketing Programs,151
+2026-03,Sales,Rent,257
+2026-03,Sales,Utilities,60
+2026-03,Sales,Training,83
+2026-03,Sales,Professional Fees,71
+2026-03,Marketing,Salaries,1876
+2026-03,Marketing,Travel,140
+2026-03,Marketing,Software,220
+2026-03,Marketing,Marketing Programs,1467
+2026-03,Marketing,Rent,151
+2026-03,Marketing,Utilities,35
+2026-03,Marketing,Training,60
+2026-03,Marketing,Professional Fees,120
+2026-03,Operations,Salaries,3585
+2026-03,Operations,Travel,162
+2026-03,Operations,Software,142
+2026-03,Operations,Marketing Programs,40
+2026-03,Operations,Rent,515
+2026-03,Operations,Utilities,308
+2026-03,Operations,Training,79
+2026-03,Operations,Professional Fees,60
+2026-03,IT,Salaries,2406
+2026-03,IT,Travel,89
+2026-03,IT,Software,1044
+2026-03,IT,Marketing Programs,20
+2026-03,IT,Rent,179
+2026-03,IT,Utilities,140
+2026-03,IT,Training,111
+2026-03,IT,Professional Fees,211
+2026-03,Finance,Salaries,1701
+2026-03,Finance,Travel,60
+2026-03,Finance,Software,161
+2026-03,Finance,Marketing Programs,10
+2026-03,Finance,Rent,121
+2026-03,Finance,Utilities,30
+2026-03,Finance,Training,51
+2026-03,Finance,Professional Fees,535
+2026-04,Sales,Salaries,4186
+2026-04,Sales,Travel,518
+2026-04,Sales,Software,189
+2026-04,Sales,Marketing Programs,151
+2026-04,Sales,Rent,257
+2026-04,Sales,Utilities,59
+2026-04,Sales,Training,82
+2026-04,Sales,Professional Fees,69
+2026-04,Marketing,Salaries,1891
+2026-04,Marketing,Travel,138
+2026-04,Marketing,Software,217
+2026-04,Marketing,Marketing Programs,1435
+2026-04,Marketing,Rent,148
+2026-04,Marketing,Utilities,35
+2026-04,Marketing,Training,59
+2026-04,Marketing,Professional Fees,121
+2026-04,Operations,Salaries,3612
+2026-04,Operations,Travel,158
+2026-04,Operations,Software,139
+2026-04,Operations,Marketing Programs,40
+2026-04,Operations,Rent,518
+2026-04,Operations,Utilities,344
+2026-04,Operations,Training,81
+2026-04,Operations,Professional Fees,61
+2026-04,IT,Salaries,2398
+2026-04,IT,Travel,90
+2026-04,IT,Software,1047
+2026-04,IT,Marketing Programs,20
+2026-04,IT,Rent,179
+2026-04,IT,Utilities,139
+2026-04,IT,Training,111
+2026-04,IT,Professional Fees,208
+2026-04,Finance,Salaries,1676
+2026-04,Finance,Travel,61
+2026-04,Finance,Software,160
+2026-04,Finance,Marketing Programs,10
+2026-04,Finance,Rent,120
+2026-04,Finance,Utilities,30
+2026-04,Finance,Training,50
+2026-04,Finance,Professional Fees,385
+2026-05,Sales,Salaries,4246
+2026-05,Sales,Travel,523
+2026-05,Sales,Software,190
+2026-05,Sales,Marketing Programs,149
+2026-05,Sales,Rent,257
+2026-05,Sales,Utilities,60
+2026-05,Sales,Training,83
+2026-05,Sales,Professional Fees,71
+2026-05,Marketing,Salaries,1890
+2026-05,Marketing,Travel,139
+2026-05,Marketing,Software,222
+2026-05,Marketing,Marketing Programs,1471
+2026-05,Marketing,Rent,152
+2026-05,Marketing,Utilities,35
+2026-05,Marketing,Training,61
+2026-05,Marketing,Professional Fees,121
+2026-05,Operations,Salaries,3570
+2026-05,Operations,Travel,160
+2026-05,Operations,Software,139
+2026-05,Operations,Marketing Programs,39
+2026-05,Operations,Rent,513
+2026-05,Operations,Utilities,345
+2026-05,Operations,Training,79
+2026-05,Operations,Professional Fees,60
+2026-05,IT,Salaries,2433
+2026-05,IT,Travel,90
+2026-05,IT,Software,1079
+2026-05,IT,Marketing Programs,20
+2026-05,IT,Rent,182
+2026-05,IT,Utilities,139
+2026-05,IT,Training,109
+2026-05,IT,Professional Fees,208
+2026-05,Finance,Salaries,1685
+2026-05,Finance,Travel,59
+2026-05,Finance,Software,161
+2026-05,Finance,Marketing Programs,10
+2026-05,Finance,Rent,121
+2026-05,Finance,Utilities,30
+2026-05,Finance,Training,50
+2026-05,Finance,Professional Fees,383
+2026-06,Sales,Salaries,4148
+2026-06,Sales,Travel,705
+2026-06,Sales,Software,193
+2026-06,Sales,Marketing Programs,151
+2026-06,Sales,Rent,262
+2026-06,Sales,Utilities,60
+2026-06,Sales,Training,82
+2026-06,Sales,Professional Fees,71
+2026-06,Marketing,Salaries,1890
+2026-06,Marketing,Travel,141
+2026-06,Marketing,Software,223
+2026-06,Marketing,Marketing Programs,1445
+2026-06,Marketing,Rent,150
+2026-06,Marketing,Utilities,35
+2026-06,Marketing,Training,60
+2026-06,Marketing,Professional Fees,119
+2026-06,Operations,Salaries,3560
+2026-06,Operations,Travel,158
+2026-06,Operations,Software,142
+2026-06,Operations,Marketing Programs,40
+2026-06,Operations,Rent,514
+2026-06,Operations,Utilities,350
+2026-06,Operations,Training,81
+2026-06,Operations,Professional Fees,60
+2026-06,IT,Salaries,2389
+2026-06,IT,Travel,90
+2026-06,IT,Software,1049
+2026-06,IT,Marketing Programs,20
+2026-06,IT,Rent,183
+2026-06,IT,Utilities,141
+2026-06,IT,Training,110
+2026-06,IT,Professional Fees,213
+2026-06,Finance,Salaries,1697
+2026-06,Finance,Travel,61
+2026-06,Finance,Software,162
+2026-06,Finance,Marketing Programs,10
+2026-06,Finance,Rent,119
+2026-06,Finance,Utilities,30
+2026-06,Finance,Training,50
+2026-06,Finance,Professional Fees,381
+2026-07,Sales,Salaries,4170
+2026-07,Sales,Travel,701
+2026-07,Sales,Licences,117
+2026-07,Sales,Cloud Services,72
+2026-07,Sales,Marketing Programs,152
+2026-07,Sales,Rent,259
+2026-07,Sales,Utilities,60
+2026-07,Sales,Training,83
+2026-07,Sales,Professional Fees,71
+2026-07,Marketing,Salaries,1895
+2026-07,Marketing,Travel,142
+2026-07,Marketing,Licences,136
+2026-07,Marketing,Cloud Services,84
+2026-07,Marketing,Marketing Programs,1451
+2026-07,Marketing,Rent,150
+2026-07,Marketing,Utilities,34
+2026-07,Marketing,Training,60
+2026-07,Marketing,Professional Fees,119
+2026-07,Stores and Logistics,Salaries,3546
+2026-07,Stores and Logistics,Travel,161
+2026-07,Stores and Logistics,Licences,86
+2026-07,Stores and Logistics,Cloud Services,53
+2026-07,Stores and Logistics,Marketing Programs,40
+2026-07,Stores and Logistics,Rent,524
+2026-07,Stores and Logistics,Utilities,311
+2026-07,Stores and Logistics,Training,80
+2026-07,Stores and Logistics,Professional Fees,60
+2026-07,IT,Salaries,2404
+2026-07,IT,Travel,91
+2026-07,IT,Licences,650
+2026-07,IT,Cloud Services,398
+2026-07,IT,Marketing Programs,20
+2026-07,IT,Rent,179
+2026-07,IT,Utilities,139
+2026-07,IT,Training,111
+2026-07,IT,Professional Fees,210
+2026-07,Finance,Salaries,1703
+2026-07,Finance,Travel,60
+2026-07,Finance,Licences,100
+2026-07,Finance,Cloud Services,62
+2026-07,Finance,Marketing Programs,10
+2026-07,Finance,Rent,120
+2026-07,Finance,Utilities,30
+2026-07,Finance,Training,50
+2026-07,Finance,Professional Fees,382
+2026-08,Sales,Salaries,4194
+2026-08,Sales,Travel,703
+2026-08,Sales,Licences,118
+2026-08,Sales,Cloud Services,73
+2026-08,Sales,Marketing Programs,152
+2026-08,Sales,Rent,262
+2026-08,Sales,Utilities,61
+2026-08,Sales,Training,84
+2026-08,Sales,Professional Fees,69
+2026-08,Marketing,Salaries,1903
+2026-08,Marketing,Travel,142
+2026-08,Marketing,Licences,138
+2026-08,Marketing,Cloud Services,84
+2026-08,Marketing,Marketing Programs,1434
+2026-08,Marketing,Rent,148
+2026-08,Marketing,Utilities,35
+2026-08,Marketing,Training,59
+2026-08,Marketing,Professional Fees,119
+2026-08,Stores and Logistics,Salaries,3554
+2026-08,Stores and Logistics,Travel,161
+2026-08,Stores and Logistics,Licences,87
+2026-08,Stores and Logistics,Cloud Services,54
+2026-08,Stores and Logistics,Marketing Programs,40
+2026-08,Stores and Logistics,Rent,515
+2026-08,Stores and Logistics,Utilities,312
+2026-08,Stores and Logistics,Training,80
+2026-08,Stores and Logistics,Professional Fees,59
+2026-08,IT,Salaries,2428
+2026-08,IT,Travel,91
+2026-08,IT,Licences,652
+2026-08,IT,Cloud Services,400
+2026-08,IT,Marketing Programs,20
+2026-08,IT,Rent,179
+2026-08,IT,Utilities,140
+2026-08,IT,Training,112
+2026-08,IT,Professional Fees,212
+2026-08,Finance,Salaries,1683
+2026-08,Finance,Travel,60
+2026-08,Finance,Licences,99
+2026-08,Finance,Cloud Services,61
+2026-08,Finance,Marketing Programs,10
+2026-08,Finance,Rent,119
+2026-08,Finance,Utilities,30
+2026-08,Finance,Training,50
+2026-08,Finance,Professional Fees,375
+2026-09,Sales,Salaries,4207
+2026-09,Sales,Travel,701
+2026-09,Sales,Licences,117
+2026-09,Sales,Cloud Services,71
+2026-09,Sales,Marketing Programs,149
+2026-09,Sales,Rent,261
+2026-09,Sales,Utilities,60
+2026-09,Sales,Training,82
+2026-09,Sales,Professional Fees,71
+2026-09,Marketing,Salaries,1916
+2026-09,Marketing,Travel,142
+2026-09,Marketing,Licences,135
+2026-09,Marketing,Cloud Services,82
+2026-09,Marketing,Marketing Programs,1440
+2026-09,Marketing,Rent,148
+2026-09,Marketing,Utilities,35
+2026-09,Marketing,Training,60
+2026-09,Marketing,Professional Fees,119
+2026-09,Stores and Logistics,Salaries,3592
+2026-09,Stores and Logistics,Travel,162
+2026-09,Stores and Logistics,Licences,87
+2026-09,Stores and Logistics,Cloud Services,54
+2026-09,Stores and Logistics,Marketing Programs,40
+2026-09,Stores and Logistics,Rent,515
+2026-09,Stores and Logistics,Utilities,314
+2026-09,Stores and Logistics,Training,80
+2026-09,Stores and Logistics,Professional Fees,60
+2026-09,IT,Salaries,2370
+2026-09,IT,Travel,89
+2026-09,IT,Licences,663
+2026-09,IT,Cloud Services,407
+2026-09,IT,Marketing Programs,20
+2026-09,IT,Rent,178
+2026-09,IT,Utilities,142
+2026-09,IT,Training,110
+2026-09,IT,Professional Fees,212
+2026-09,Finance,Salaries,1679
+2026-09,Finance,Travel,61
+2026-09,Finance,Licences,98
+2026-09,Finance,Cloud Services,60
+2026-09,Finance,Marketing Programs,10
+2026-09,Finance,Rent,120
+2026-09,Finance,Utilities,30
+2026-09,Finance,Training,50
+2026-09,Finance,Professional Fees,385
+2026-10,Sales,Salaries,4171
+2026-10,Sales,Travel,514
+2026-10,Sales,Licences,118
+2026-10,Sales,Cloud Services,73
+2026-10,Sales,Marketing Programs,149
+2026-10,Sales,Rent,257
+2026-10,Sales,Utilities,59
+2026-10,Sales,Training,82
+2026-10,Sales,Professional Fees,69
+2026-10,Marketing,Salaries,1889
+2026-10,Marketing,Travel,139
+2026-10,Marketing,Licences,138
+2026-10,Marketing,Cloud Services,84
+2026-10,Marketing,Marketing Programs,1760
+2026-10,Marketing,Rent,150
+2026-10,Marketing,Utilities,35
+2026-10,Marketing,Training,60
+2026-10,Marketing,Professional Fees,118
+2026-10,Stores and Logistics,Salaries,3573
+2026-10,Stores and Logistics,Travel,158
+2026-10,Stores and Logistics,Licences,87
+2026-10,Stores and Logistics,Cloud Services,54
+2026-10,Stores and Logistics,Marketing Programs,40
+2026-10,Stores and Logistics,Rent,515
+2026-10,Stores and Logistics,Utilities,310
+2026-10,Stores and Logistics,Training,81
+2026-10,Stores and Logistics,Professional Fees,59
+2026-10,IT,Salaries,2423
+2026-10,IT,Travel,90
+2026-10,IT,Licences,658
+2026-10,IT,Cloud Services,404
+2026-10,IT,Marketing Programs,20
+2026-10,IT,Rent,179
+2026-10,IT,Utilities,140
+2026-10,IT,Training,111
+2026-10,IT,Professional Fees,213
+2026-10,Finance,Salaries,1692
+2026-10,Finance,Travel,61
+2026-10,Finance,Licences,100
+2026-10,Finance,Cloud Services,61
+2026-10,Finance,Marketing Programs,10
+2026-10,Finance,Rent,120
+2026-10,Finance,Utilities,30
+2026-10,Finance,Training,49
+2026-10,Finance,Professional Fees,376
+2026-11,Sales,Salaries,4146
+2026-11,Sales,Travel,524
+2026-11,Sales,Licences,117
+2026-11,Sales,Cloud Services,72
+2026-11,Sales,Marketing Programs,148
+2026-11,Sales,Rent,257
+2026-11,Sales,Utilities,61
+2026-11,Sales,Training,84
+2026-11,Sales,Professional Fees,70
+2026-11,Marketing,Salaries,1888
+2026-11,Marketing,Travel,139
+2026-11,Marketing,Licences,136
+2026-11,Marketing,Cloud Services,83
+2026-11,Marketing,Marketing Programs,1767
+2026-11,Marketing,Rent,148
+2026-11,Marketing,Utilities,35
+2026-11,Marketing,Training,60
+2026-11,Marketing,Professional Fees,122
+2026-11,Stores and Logistics,Salaries,3651
+2026-11,Stores and Logistics,Travel,160
+2026-11,Stores and Logistics,Licences,86
+2026-11,Stores and Logistics,Cloud Services,53
+2026-11,Stores and Logistics,Marketing Programs,41
+2026-11,Stores and Logistics,Rent,517
+2026-11,Stores and Logistics,Utilities,309
+2026-11,Stores and Logistics,Training,79
+2026-11,Stores and Logistics,Professional Fees,60
+2026-11,IT,Salaries,2398
+2026-11,IT,Travel,90
+2026-11,IT,Licences,652
+2026-11,IT,Cloud Services,399
+2026-11,IT,Marketing Programs,20
+2026-11,IT,Rent,177
+2026-11,IT,Utilities,139
+2026-11,IT,Training,109
+2026-11,IT,Professional Fees,209
+2026-11,Finance,Salaries,1677
+2026-11,Finance,Travel,59
+2026-11,Finance,Licences,99
+2026-11,Finance,Cloud Services,60
+2026-11,Finance,Marketing Programs,10
+2026-11,Finance,Rent,120
+2026-11,Finance,Utilities,30
+2026-11,Finance,Training,50
+2026-11,Finance,Professional Fees,382
+2026-12,Sales,Salaries,4227
+2026-12,Sales,Travel,526
+2026-12,Sales,Licences,118
+2026-12,Sales,Cloud Services,72
+2026-12,Sales,Marketing Programs,149
+2026-12,Sales,Rent,264
+2026-12,Sales,Utilities,59
+2026-12,Sales,Training,83
+2026-12,Sales,Professional Fees,70
+2026-12,Marketing,Salaries,1874
+2026-12,Marketing,Travel,141
+2026-12,Marketing,Licences,138
+2026-12,Marketing,Cloud Services,85
+2026-12,Marketing,Marketing Programs,1775
+2026-12,Marketing,Rent,151
+2026-12,Marketing,Utilities,35
+2026-12,Marketing,Training,59
+2026-12,Marketing,Professional Fees,120
+2026-12,Stores and Logistics,Salaries,3600
+2026-12,Stores and Logistics,Travel,162
+2026-12,Stores and Logistics,Licences,87
+2026-12,Stores and Logistics,Cloud Services,54
+2026-12,Stores and Logistics,Marketing Programs,40
+2026-12,Stores and Logistics,Rent,521
+2026-12,Stores and Logistics,Utilities,314
+2026-12,Stores and Logistics,Training,80
+2026-12,Stores and Logistics,Professional Fees,60
+2026-12,IT,Salaries,2381
+2026-12,IT,Travel,89
+2026-12,IT,Licences,650
+2026-12,IT,Cloud Services,399
+2026-12,IT,Marketing Programs,20
+2026-12,IT,Rent,178
+2026-12,IT,Utilities,141
+2026-12,IT,Training,110
+2026-12,IT,Professional Fees,211
+2026-12,Finance,Salaries,1706
+2026-12,Finance,Travel,60
+2026-12,Finance,Licences,99
+2026-12,Finance,Cloud Services,61
+2026-12,Finance,Marketing Programs,10
+2026-12,Finance,Rent,121
+2026-12,Finance,Utilities,30
+2026-12,Finance,Training,50
+2026-12,Finance,Professional Fees,380
