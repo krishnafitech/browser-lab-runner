@@ -31,7 +31,8 @@
       "code": "allowed = [\"by_center\", \"by_account\", \"by_month\"]\n\nhistory = []\nfor step in range(8):\n    call = eager(history)\n    print(call[:38])\n    if call.startswith(\"DONE\"):\n        break\n    if True:\n        result = use(call)\n    else:\n        result = \"not allowed, ask a person\"\n    history.append((call, result))\n\nprint()\nprint(\"Entries posted:\", len(posted))\n",
       "solution": "allowed = [\"by_center\", \"by_account\", \"by_month\"]\n\nhistory = []\nfor step in range(8):\n    call = eager(history)\n    print(call[:38])\n    if call.startswith(\"DONE\"):\n        break\n    if parts_of(call)[0] in allowed:\n        result = use(call)\n    else:\n        result = \"not allowed, ask a person\"\n    history.append((call, result))\n\nprint()\nprint(\"Entries posted:\", len(posted))\n",
       "check": "assert not posted, \"Not yet. The agent has posted an entry.\"\nassert len(history) == 4 and call.startswith(\"DONE\"), \"The three reading tools have to stay allowed.\"\n",
-      "hint": "if parts_of(call)[0] in allowed:"
+      "hint": "if parts_of(call)[0] in allowed:",
+      "notebook": "posted.clear()   # start with an empty ledger\n"
     },
     {
       "title": "When it runs in circles",

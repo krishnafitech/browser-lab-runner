@@ -6,6 +6,7 @@ import sys
 
 from .company import write_csv, write_daily_costs, write_forecast_data, write_invoices, write_language_data, write_later_files, write_ledgers, write_monthly_files, write_new_names, write_pipeline_files, write_positions
 from .labs import check_labs, data_root, is_step_lab, load_lab, load_manifest, run_lab, run_step
+from .notebooks import write_notebooks
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -18,6 +19,9 @@ def main(argv: list[str] | None = None) -> int:
             s.add_argument("--id", help="run one lab; default runs all")
     d = sub.add_parser("data", help="write the shared company data")
     d.add_argument("--out", default="data/company")
+    n = sub.add_parser("notebooks", help="write every step lab as a Jupyter notebook")
+    n.add_argument("labs_dir")
+    n.add_argument("--out", default="notebooks")
     a = p.parse_args(argv)
     if a.cmd == "data":
         print(write_csv(a.out))
@@ -25,6 +29,9 @@ def main(argv: list[str] | None = None) -> int:
         print(write_invoices(a.out))
         for path in write_ledgers(a.out) + write_monthly_files(a.out) + write_later_files(a.out) + write_new_names(a.out) + write_pipeline_files(a.out) + write_forecast_data(a.out) + write_daily_costs(a.out) + write_language_data(a.out):
             print(path)
+        return 0
+    if a.cmd == "notebooks":
+        print(len(write_notebooks(a.labs_dir, a.out)), "notebooks written")
         return 0
     labs = load_manifest(a.labs_dir)
 

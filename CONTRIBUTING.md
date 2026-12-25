@@ -19,6 +19,7 @@ Open an issue and pick one of the two forms:
 ```
 pip install -e .
 labrunner check labs
+labrunner notebooks labs
 pytest -q
 ```
 
