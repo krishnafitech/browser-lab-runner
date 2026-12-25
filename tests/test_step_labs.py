@@ -158,3 +158,20 @@ def test_ledger_files_and_lesson_numbers(tmp_path):
     changed = [i for i, r in enumerate(raw[:96]) if r != clean[i]]
     assert [raw[i]["entry"] for i in changed] == ["J016", "J029"]
     assert [r["entry"] for r in raw[96:]] == ["J003", "J003", "J049", "J049"]
+
+
+def test_ledger_to_pnl_numbers():
+    from labrunner.company import build_ledger
+
+    totals: dict = {}
+    for r in build_ledger():
+        totals[r["account"]] = totals.get(r["account"], 0) + r["debit"] - r["credit"]
+    assert set(totals) == {"Bank", "Revenue", "Cost of Goods Sold", "Inventory", *ACCOUNTS}
+    assert sum(totals.values()) == 0 and totals["Travel"] == 965 and totals["Software"] == 1762
+    costs = sum(totals[a] for a in ACCOUNTS)
+    profit = -totals["Revenue"] - totals["Cost of Goods Sold"] - costs
+    assert costs == 21147 and profit == 2253 and profit + totals["Professional Fees"] == 3092
+    assert round(839 / 2253 * 100) == 37 and round(profit / 59400 * 100, 1) == 3.8
+    plan = 60000 - 36000 - 21425
+    assert profit - plan == -322 == (59400 - 60000) + (21425 - costs)
+    assert totals["Bank"] + totals["Inventory"] == profit
