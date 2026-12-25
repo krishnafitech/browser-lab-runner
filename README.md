@@ -61,6 +61,12 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `assemble-a-small-gpt`: words, places, attention and a small network become a language model with 9,936 weights, and each part is tested.
 - `train-the-small-model`: the best loss that is possible, the size of a step, learning by heart, and a rule over many words that counting misses.
 - `fine-tune-for-one-job`: 20 examples for a new form, what the model brings along, what it forgets, and training only a small part.
+- `a-desk-that-answers`: a small service with a search, a number tool and checks around the model. The same file runs as a web service in `apps/finance_desk`.
+- `when-parts-fail`: a time limit, a second try, a key against double postings, and a memory with a version.
+- `is-it-really-better`: a range around the difference of two methods, compared case by case.
+- `many-tries-one-winner`: the best of many useless rules looks good. Tuning without fooling yourself.
+- `reproduce-a-paper`: Bates and Granger (1969) on combining forecasts, tested on four years of invented revenue.
+- `a-finding-of-my-own`: how many months of errors weights need before they beat a plain average, by simulation.
 
 ## Shared data
 
