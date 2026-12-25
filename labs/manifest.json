@@ -61,6 +61,10 @@
       "file": "invoices-to-table.json"
     },
     {
+      "id": "one-monthly-run",
+      "file": "one-monthly-run.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
