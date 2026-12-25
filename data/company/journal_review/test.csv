@@ -1,0 +1,2053 @@
+Journal_ID,Line,Posted_Date,Ledger_Account,Amount,Source,Created_By,Approved_By,Memo
+J1000,1,2026-06-01,6100 Salaries,120125.94,Manual,bruno,lead_1,Payroll 9752
+J1000,2,2026-06-01,2100 Accrued Liabilities,-120125.94,Manual,bruno,lead_1,Payroll 9752
+J1001,1,2026-06-01,6100 Salaries,130084.49,Integration,integration,auto,Payroll 6766
+J1001,2,2026-06-01,2100 Accrued Liabilities,-130084.49,Integration,integration,auto,Payroll 6766
+J1002,1,2026-06-01,6400 Rent,43824.2,Manual,farah,lead_2,Rent 5780
+J1002,2,2026-06-01,2000 Accounts Payable,-43824.2,Manual,farah,lead_2,Rent 5780
+J1003,1,2026-06-01,6400 Rent,44640.23,Integration,integration,auto,Rent 8348
+J1003,2,2026-06-01,2000 Accounts Payable,-44640.23,Integration,integration,auto,Rent 8348
+J1004,1,2026-06-01,5000 Cost of Sales,64489.24,Integration,integration,auto,Supplier invoice 2222
+J1004,2,2026-06-01,2000 Accounts Payable,-64489.24,Integration,integration,auto,Supplier invoice 2222
+J1005,1,2026-06-01,6600 Legal Fees,13299.77,Manual,farah,lead_1,Legal work 7572
+J1005,2,2026-06-01,2100 Accrued Liabilities,-13299.77,Manual,farah,lead_1,Legal work 7572
+J1006,1,2026-06-01,1200 Accounts Receivable,26821.98,Integration,integration,auto,Billing 44032
+J1006,2,2026-06-01,4000 Product Revenue,-26821.98,Integration,integration,auto,Billing 44032
+J1007,1,2026-06-01,1200 Accounts Receivable,23809.84,Integration,integration,auto,Billing 56249
+J1007,2,2026-06-01,4100 Services Revenue,-23809.84,Integration,integration,auto,Billing 56249
+J1008,1,2026-06-01,1200 Accounts Receivable,32804.98,Integration,integration,auto,Billing 34475
+J1008,2,2026-06-01,4100 Services Revenue,-32804.98,Integration,integration,auto,Billing 34475
+J1009,1,2026-06-01,6900 Office Costs,-337.67,Manual,goran,lead_2,Reversal of May accrual
+J1009,2,2026-06-01,2100 Accrued Liabilities,337.67,Manual,goran,lead_2,Reversal of May accrual
+J1010,1,2026-06-01,6300 Software,11120.06,Integration,integration,auto,Licence 7064
+J1010,2,2026-06-01,2000 Accounts Payable,-11120.06,Integration,integration,auto,Licence 7064
+J1011,1,2026-06-01,6900 Office Costs,2282.73,Manual,treasury,lead_2,Bank fees
+J1011,2,2026-06-01,1000 Cash,-2282.73,Manual,treasury,lead_2,Bank fees
+J1012,1,2026-06-01,1200 Accounts Receivable,16010.26,Integration,integration,auto,Billing 80014
+J1012,2,2026-06-01,4100 Services Revenue,-16010.26,Integration,integration,auto,Billing 80014
+J1013,1,2026-06-01,6900 Office Costs,1449.15,Manual,divya,lead_1,Office order 9773
+J1013,2,2026-06-01,2000 Accounts Payable,-1449.15,Manual,divya,lead_1,Office order 9773
+J1014,1,2026-06-01,6100 Salaries,74635.53,Manual,bruno,lead_1,Payroll 4412
+J1014,2,2026-06-01,2100 Accrued Liabilities,-74635.53,Manual,bruno,lead_1,Payroll 4412
+J1015,1,2026-06-01,6200 Travel,-1598.68,Manual,goran,lead_1,Reversal of May accrual
+J1015,2,2026-06-01,2100 Accrued Liabilities,1598.68,Manual,goran,lead_1,Reversal of May accrual
+J1016,1,2026-06-01,6600 Legal Fees,4211.23,Manual,farah,lead_2,Legal work 7054
+J1016,2,2026-06-01,2100 Accrued Liabilities,-4211.23,Manual,farah,lead_2,Legal work 7054
+J1017,1,2026-06-01,6700 Training,3763.19,Manual,chen,lead_2,Training 5340
+J1017,2,2026-06-01,2000 Accounts Payable,-3763.19,Manual,chen,lead_2,Training 5340
+J1018,1,2026-06-01,6200 Travel,5965.55,Manual,goran,lead_2,Travel claim 7817
+J1018,2,2026-06-01,2000 Accounts Payable,-5965.55,Manual,goran,lead_2,Travel claim 7817
+J1019,1,2026-06-01,6100 Salaries,-64985.41,Manual,bruno,lead_2,Reversal of May accrual
+J1019,2,2026-06-01,2100 Accrued Liabilities,64985.41,Manual,bruno,lead_2,Reversal of May accrual
+J1020,1,2026-06-01,6700 Training,1165.58,Integration,integration,auto,Training 6864
+J1020,2,2026-06-01,2000 Accounts Payable,-1165.58,Integration,integration,auto,Training 6864
+J1021,1,2026-06-01,6900 Office Costs,1283.94,Manual,goran,lead_1,Office order 5996
+J1021,2,2026-06-01,2000 Accounts Payable,-1283.94,Manual,goran,lead_1,Office order 5996
+J1022,1,2026-06-01,6400 Rent,45465.12,Manual,farah,lead_2,Rent 1331
+J1022,2,2026-06-01,2000 Accounts Payable,-45465.12,Manual,farah,lead_2,Rent 1331
+J1023,1,2026-06-01,6600 Legal Fees,9332.41,Integration,integration,auto,Legal work 3422
+J1023,2,2026-06-01,2100 Accrued Liabilities,-9332.41,Integration,integration,auto,Legal work 3422
+J1024,1,2026-06-01,6700 Training,2062.27,Integration,integration,auto,Training 2848
+J1024,2,2026-06-01,2000 Accounts Payable,-2062.27,Integration,integration,auto,Training 2848
+J1025,1,2026-06-01,5000 Cost of Sales,120114.79,Manual,hana,lead_2,Supplier invoice 7949
+J1025,2,2026-06-01,2000 Accounts Payable,-120114.79,Manual,hana,lead_2,Supplier invoice 7949
+J1026,1,2026-06-01,6800 Utilities,4303.95,Integration,integration,auto,Utilities 7283
+J1026,2,2026-06-01,2000 Accounts Payable,-4303.95,Integration,integration,auto,Utilities 7283
+J1027,1,2026-06-01,6200 Travel,919.09,Manual,chen,lead_2,Travel claim 7378
+J1027,2,2026-06-01,2000 Accounts Payable,-919.09,Manual,chen,lead_2,Travel claim 7378
+J1028,1,2026-06-01,6200 Travel,1244.83,Manual,chen,lead_1,Travel claim 6072
+J1028,2,2026-06-01,2000 Accounts Payable,-1244.83,Manual,chen,lead_1,Travel claim 6072
+J1029,1,2026-06-01,6200 Travel,1786.39,Integration,integration,auto,Travel claim 2205
+J1029,2,2026-06-01,2000 Accounts Payable,-1786.39,Integration,integration,auto,Travel claim 2205
+J1030,1,2026-06-01,6400 Rent,43506.24,Integration,integration,auto,Rent 8490
+J1030,2,2026-06-01,2000 Accounts Payable,-43506.24,Integration,integration,auto,Rent 8490
+J1031,1,2026-06-01,6900 Office Costs,755.5,Manual,goran,lead_1,Office order site A
+J1031,2,2026-06-01,2000 Accounts Payable,-755.5,Manual,goran,lead_1,Office order site A
+J1032,1,2026-06-01,6800 Utilities,5687.54,Integration,integration,auto,Utilities 2731
+J1032,2,2026-06-01,2000 Accounts Payable,-5687.54,Integration,integration,auto,Utilities 2731
+J1033,1,2026-06-01,6200 Travel,3235.29,Manual,goran,lead_1,
+J1033,2,2026-06-01,2000 Accounts Payable,-3235.29,Manual,goran,lead_1,
+J1034,1,2026-06-01,6500 Marketing,8365.87,Integration,integration,auto,Campaign 1867
+J1034,2,2026-06-01,2000 Accounts Payable,-8365.87,Integration,integration,auto,Campaign 1867
+J1035,1,2026-06-01,6800 Utilities,5549.48,Integration,integration,auto,Utilities 8790
+J1035,2,2026-06-01,2000 Accounts Payable,-5549.48,Integration,integration,auto,Utilities 8790
+J1036,1,2026-06-01,6800 Utilities,7941.72,Integration,integration,auto,Utilities 2039
+J1036,2,2026-06-01,2000 Accounts Payable,-7941.72,Integration,integration,auto,Utilities 2039
+J1037,1,2026-06-01,6900 Office Costs,755.5,Manual,goran,lead_1,Office order site B
+J1037,2,2026-06-01,2000 Accounts Payable,-755.5,Manual,goran,lead_1,Office order site B
+J1038,1,2026-06-01,6400 Rent,39765.52,Integration,integration,auto,Rent 2763
+J1038,2,2026-06-01,2000 Accounts Payable,-39765.52,Integration,integration,auto,Rent 2763
+J1039,1,2026-06-01,5000 Cost of Sales,48673.28,Integration,integration,auto,Supplier invoice 4402
+J1039,2,2026-06-01,2000 Accounts Payable,-48673.28,Integration,integration,auto,Supplier invoice 4402
+J1040,1,2026-06-01,5000 Cost of Sales,-20286.86,Manual,asha,lead_2,Reversal of May accrual
+J1040,2,2026-06-01,2100 Accrued Liabilities,20286.86,Manual,asha,lead_2,Reversal of May accrual
+J1041,1,2026-06-01,6300 Software,18552.63,Manual,divya,lead_1,Licence 7122
+J1041,2,2026-06-01,2000 Accounts Payable,-18552.63,Manual,divya,lead_1,Licence 7122
+J1042,1,2026-06-01,6900 Office Costs,1334.01,Manual,goran,lead_1,Office order 6126
+J1042,2,2026-06-01,2000 Accounts Payable,-1334.01,Manual,goran,lead_1,Office order 6126
+J1043,1,2026-06-01,6900 Office Costs,1621.58,Manual,divya,lead_1,Office order 5285
+J1043,2,2026-06-01,2000 Accounts Payable,-1621.58,Manual,divya,lead_1,Office order 5285
+J1044,1,2026-06-01,5000 Cost of Sales,-88622.24,Manual,asha,lead_1,Reversal of May accrual
+J1044,2,2026-06-01,2100 Accrued Liabilities,88622.24,Manual,asha,lead_1,Reversal of May accrual
+J1045,1,2026-06-01,5000 Cost of Sales,33307.32,Integration,integration,auto,Supplier invoice 8700
+J1045,2,2026-06-01,2000 Accounts Payable,-33307.32,Integration,integration,auto,Supplier invoice 8700
+J1046,1,2026-06-01,1200 Accounts Receivable,35330.37,Integration,integration,auto,Billing 87997
+J1046,2,2026-06-01,4100 Services Revenue,-35330.37,Integration,integration,auto,Billing 87997
+J1047,1,2026-06-01,6700 Training,1073.1,Integration,integration,auto,Training 2892
+J1047,2,2026-06-01,2000 Accounts Payable,-1073.1,Integration,integration,auto,Training 2892
+J1048,1,2026-06-01,5000 Cost of Sales,64382.58,Manual,hana,lead_1,Supplier invoice 6698
+J1048,2,2026-06-01,2000 Accounts Payable,-64382.58,Manual,hana,lead_1,Supplier invoice 6698
+J1049,1,2026-06-02,1200 Accounts Receivable,15636.24,Integration,integration,auto,Billing 99929
+J1049,2,2026-06-02,4000 Product Revenue,-15636.24,Integration,integration,auto,Billing 99929
+J1050,1,2026-06-02,6900 Office Costs,-740.56,Manual,goran,lead_1,Reversal of May accrual
+J1050,2,2026-06-02,2100 Accrued Liabilities,740.56,Manual,goran,lead_1,Reversal of May accrual
+J1051,1,2026-06-02,6600 Legal Fees,71825.19,Manual,farah,lead_1,Legal work full year
+J1051,2,2026-06-02,2100 Accrued Liabilities,-71825.19,Manual,farah,lead_1,Legal work full year
+J1052,1,2026-06-02,6700 Training,7292.74,Integration,integration,auto,Training 9642
+J1052,2,2026-06-02,2000 Accounts Payable,-7292.74,Integration,integration,auto,Training 9642
+J1053,1,2026-06-02,6900 Office Costs,-2027.52,Manual,goran,lead_1,Reversal of May accrual
+J1053,2,2026-06-02,2100 Accrued Liabilities,2027.52,Manual,goran,lead_1,Reversal of May accrual
+J1054,1,2026-06-02,1200 Accounts Receivable,32686.73,Integration,integration,auto,Billing 38357
+J1054,2,2026-06-02,4100 Services Revenue,-32686.73,Integration,integration,auto,Billing 38357
+J1055,1,2026-06-02,6200 Travel,725.47,Manual,goran,lead_2,Travel claim 2796
+J1055,2,2026-06-02,2000 Accounts Payable,-725.47,Manual,goran,lead_2,Travel claim 2796
+J1056,1,2026-06-02,6900 Office Costs,3002.38,Integration,integration,auto,Office order 9531
+J1056,2,2026-06-02,2000 Accounts Payable,-3002.38,Integration,integration,auto,Office order 9531
+J1057,1,2026-06-02,6900 Office Costs,1239.0,Manual,goran,lead_1,Office order 4897
+J1057,2,2026-06-02,2000 Accounts Payable,-1239.0,Manual,goran,lead_1,Office order 4897
+J1058,1,2026-06-02,6800 Utilities,5834.73,Integration,integration,auto,Utilities 8037
+J1058,2,2026-06-02,2000 Accounts Payable,-5834.73,Integration,integration,auto,Utilities 8037
+J1059,1,2026-06-02,1200 Accounts Receivable,6071.89,Integration,integration,auto,Billing 41185
+J1059,2,2026-06-02,4100 Services Revenue,-6071.89,Integration,integration,auto,Billing 41185
+J1060,1,2026-06-02,6100 Salaries,108694.92,Integration,integration,auto,Payroll 7142
+J1060,2,2026-06-02,2100 Accrued Liabilities,-108694.92,Integration,integration,auto,Payroll 7142
+J1061,1,2026-06-02,6200 Travel,4742.86,Manual,chen,lead_1,Travel claim 9030
+J1061,2,2026-06-02,2000 Accounts Payable,-4742.86,Manual,chen,lead_1,Travel claim 9030
+J1062,1,2026-06-02,1200 Accounts Receivable,65338.17,Integration,integration,auto,Billing 73816
+J1062,2,2026-06-02,4000 Product Revenue,-65338.17,Integration,integration,auto,Billing 73816
+J1063,1,2026-06-02,6100 Salaries,79240.83,Integration,integration,auto,Payroll 8186
+J1063,2,2026-06-02,2100 Accrued Liabilities,-79240.83,Integration,integration,auto,Payroll 8186
+J1064,1,2026-06-02,6200 Travel,2627.16,Integration,integration,auto,Travel claim 2205
+J1064,2,2026-06-02,2000 Accounts Payable,-2627.16,Integration,integration,auto,Travel claim 2205
+J1065,1,2026-06-02,1200 Accounts Receivable,15268.91,Integration,integration,auto,Billing 64378
+J1065,2,2026-06-02,4000 Product Revenue,-15268.91,Integration,integration,auto,Billing 64378
+J1066,1,2026-06-02,6300 Software,13316.32,Manual,divya,lead_2,Licence 8978
+J1066,2,2026-06-02,2000 Accounts Payable,-13316.32,Manual,divya,lead_2,Licence 8978
+J1067,1,2026-06-02,6100 Salaries,103325.29,Manual,bruno,lead_1,Payroll 4035
+J1067,2,2026-06-02,2100 Accrued Liabilities,-103325.29,Manual,bruno,lead_1,Payroll 4035
+J1068,1,2026-06-02,6400 Rent,47330.1,Manual,farah,lead_2,Rent 2579
+J1068,2,2026-06-02,2000 Accounts Payable,-47330.1,Manual,farah,lead_2,Rent 2579
+J1069,1,2026-06-02,6100 Salaries,-115119.26,Manual,bruno,lead_1,Reversal of May accrual
+J1069,2,2026-06-02,2100 Accrued Liabilities,115119.26,Manual,bruno,lead_1,Reversal of May accrual
+J1070,1,2026-06-02,6500 Marketing,-29749.55,Manual,emil,lead_2,Reversal of May accrual
+J1070,2,2026-06-02,2100 Accrued Liabilities,29749.55,Manual,emil,lead_2,Reversal of May accrual
+J1071,1,2026-06-02,6100 Salaries,73541.59,Integration,integration,auto,Payroll 9140
+J1071,2,2026-06-02,2100 Accrued Liabilities,-73541.59,Integration,integration,auto,Payroll 9140
+J1072,1,2026-06-02,6800 Utilities,7684.17,Integration,integration,auto,Utilities 9581
+J1072,2,2026-06-02,2000 Accounts Payable,-7684.17,Integration,integration,auto,Utilities 9581
+J1073,1,2026-06-02,1200 Accounts Receivable,23043.88,Integration,integration,auto,Billing 90247
+J1073,2,2026-06-02,4000 Product Revenue,-23043.88,Integration,integration,auto,Billing 90247
+J1074,1,2026-06-02,6600 Legal Fees,9206.17,Integration,integration,auto,Legal work 6905
+J1074,2,2026-06-02,2100 Accrued Liabilities,-9206.17,Integration,integration,auto,Legal work 6905
+J1075,1,2026-06-02,1200 Accounts Receivable,62617.7,Integration,integration,auto,Billing 50323
+J1075,2,2026-06-02,4100 Services Revenue,-62617.7,Integration,integration,auto,Billing 50323
+J1076,1,2026-06-02,6500 Marketing,7902.53,Manual,emil,lead_1,
+J1076,2,2026-06-02,2000 Accounts Payable,-7902.53,Manual,emil,lead_1,
+J1077,1,2026-06-02,6300 Software,22266.3,Integration,integration,auto,Licence 4702
+J1077,2,2026-06-02,2000 Accounts Payable,-22266.3,Integration,integration,auto,Licence 4702
+J1078,1,2026-06-02,6300 Software,19156.04,Manual,hana,lead_1,Licence 3198
+J1078,2,2026-06-02,2000 Accounts Payable,-19156.04,Manual,hana,lead_1,Licence 3198
+J1079,1,2026-06-02,6200 Travel,1054.33,Manual,goran,lead_1,Travel claim 2746
+J1079,2,2026-06-02,2000 Accounts Payable,-1054.33,Manual,goran,lead_1,Travel claim 2746
+J1080,1,2026-06-02,6700 Training,7349.6,Manual,chen,lead_1,Licence 1599
+J1080,2,2026-06-02,2000 Accounts Payable,-7349.6,Manual,chen,lead_1,Licence 1599
+J1081,1,2026-06-02,1200 Accounts Receivable,80584.93,Integration,integration,auto,Billing 13620
+J1081,2,2026-06-02,4000 Product Revenue,-80584.93,Integration,integration,auto,Billing 13620
+J1082,1,2026-06-02,6100 Salaries,82355.32,Manual,bruno,lead_2,Payroll 7441
+J1082,2,2026-06-02,2100 Accrued Liabilities,-82355.32,Manual,bruno,lead_2,Payroll 7441
+J1083,1,2026-06-02,6400 Rent,44912.6,Integration,integration,auto,Rent 5741
+J1083,2,2026-06-02,2000 Accounts Payable,-44912.6,Integration,integration,auto,Rent 5741
+J1084,1,2026-06-02,6100 Salaries,137787.44,Integration,integration,auto,Payroll 5303
+J1084,2,2026-06-02,2100 Accrued Liabilities,-137787.44,Integration,integration,auto,Payroll 5303
+J1085,1,2026-06-02,6900 Office Costs,585.78,Manual,divya,lead_1,Office order 3386
+J1085,2,2026-06-02,2000 Accounts Payable,-585.78,Manual,divya,lead_1,Office order 3386
+J1086,1,2026-06-02,6900 Office Costs,1059.49,Manual,goran,lead_1,Office order 7278
+J1086,2,2026-06-02,2000 Accounts Payable,-1059.49,Manual,goran,lead_1,Office order 7278
+J1087,1,2026-06-03,6200 Travel,2235.52,Manual,goran,lead_2,Travel claim 4470
+J1087,2,2026-06-03,2000 Accounts Payable,-2235.52,Manual,goran,lead_2,Travel claim 4470
+J1088,1,2026-06-03,6700 Training,19554.9,Integration,integration,auto,Training 6564
+J1088,2,2026-06-03,2000 Accounts Payable,-19554.9,Integration,integration,auto,Training 6564
+J1089,1,2026-06-03,1200 Accounts Receivable,38430.28,Integration,integration,auto,Billing 60587
+J1089,2,2026-06-03,4000 Product Revenue,-38430.28,Integration,integration,auto,Billing 60587
+J1090,1,2026-06-03,6300 Software,21237.4,Integration,integration,auto,Licence 5732
+J1090,2,2026-06-03,2000 Accounts Payable,-21237.4,Integration,integration,auto,Licence 5732
+J1091,1,2026-06-03,1200 Accounts Receivable,40315.8,Integration,integration,auto,Billing 85795
+J1091,2,2026-06-03,4000 Product Revenue,-40315.8,Integration,integration,auto,Billing 85795
+J1092,1,2026-06-03,6600 Legal Fees,40527.96,Manual,farah,lead_2,Legal work 6217
+J1092,2,2026-06-03,2100 Accrued Liabilities,-40527.96,Manual,farah,lead_2,Legal work 6217
+J1093,1,2026-06-03,6900 Office Costs,2757.88,Integration,integration,auto,Office order 9146
+J1093,2,2026-06-03,2000 Accounts Payable,-2757.88,Integration,integration,auto,Office order 9146
+J1094,1,2026-06-03,6400 Rent,45148.54,Manual,farah,lead_1,Rent 7264
+J1094,2,2026-06-03,2000 Accounts Payable,-45148.54,Manual,farah,lead_1,Rent 7264
+J1095,1,2026-06-03,6700 Training,2880.71,Integration,integration,auto,Training 4240
+J1095,2,2026-06-03,2000 Accounts Payable,-2880.71,Integration,integration,auto,Training 4240
+J1096,1,2026-06-03,6400 Rent,-43312.26,Manual,farah,lead_1,Reversal of May accrual
+J1096,2,2026-06-03,2100 Accrued Liabilities,43312.26,Manual,farah,lead_1,Reversal of May accrual
+J1097,1,2026-06-03,6400 Rent,45760.14,Integration,integration,auto,Rent 4815
+J1097,2,2026-06-03,2000 Accounts Payable,-45760.14,Integration,integration,auto,Rent 4815
+J1098,1,2026-06-03,6600 Legal Fees,11661.62,Integration,integration,auto,Legal work 7499
+J1098,2,2026-06-03,2100 Accrued Liabilities,-11661.62,Integration,integration,auto,Legal work 7499
+J1099,1,2026-06-03,1200 Accounts Receivable,15505.24,Integration,integration,auto,Billing 38315
+J1099,2,2026-06-03,4100 Services Revenue,-15505.24,Integration,integration,auto,Billing 38315
+J1100,1,2026-06-03,1200 Accounts Receivable,18737.17,Integration,integration,auto,Billing 90278
+J1100,2,2026-06-03,4000 Product Revenue,-18737.17,Integration,integration,auto,Billing 90278
+J1101,1,2026-06-03,5000 Cost of Sales,71178.42,Manual,hana,lead_2,Supplier invoice 2068
+J1101,2,2026-06-03,2000 Accounts Payable,-71178.42,Manual,hana,lead_2,Supplier invoice 2068
+J1102,1,2026-06-03,6300 Software,9430.59,Manual,divya,lead_2,Licence 1359
+J1102,2,2026-06-03,2000 Accounts Payable,-9430.59,Manual,divya,lead_2,Licence 1359
+J1103,1,2026-06-03,6300 Software,-9385.77,Manual,hana,lead_1,Reversal of May accrual
+J1103,2,2026-06-03,2100 Accrued Liabilities,9385.77,Manual,hana,lead_1,Reversal of May accrual
+J1104,1,2026-06-03,1200 Accounts Receivable,8870.18,Integration,integration,auto,Billing 68915
+J1104,2,2026-06-03,4000 Product Revenue,-8870.18,Integration,integration,auto,Billing 68915
+J1105,1,2026-06-03,6100 Salaries,51549.38,Integration,integration,auto,Payroll 4412
+J1105,2,2026-06-03,2100 Accrued Liabilities,-51549.38,Integration,integration,auto,Payroll 4412
+J1106,1,2026-06-03,6700 Training,4075.87,Integration,integration,auto,Training 9680
+J1106,2,2026-06-03,2000 Accounts Payable,-4075.87,Integration,integration,auto,Training 9680
+J1107,1,2026-06-03,6100 Salaries,-79906.44,Manual,bruno,lead_2,Reversal of May accrual
+J1107,2,2026-06-03,2100 Accrued Liabilities,79906.44,Manual,bruno,lead_2,Reversal of May accrual
+J1108,1,2026-06-03,6900 Office Costs,1587.51,Integration,integration,auto,Office order 3264
+J1108,2,2026-06-03,2000 Accounts Payable,-1587.51,Integration,integration,auto,Office order 3264
+J1109,1,2026-06-03,6400 Rent,45303.87,Manual,farah,lead_2,Rent 9259
+J1109,2,2026-06-03,2000 Accounts Payable,-45303.87,Manual,farah,lead_2,Rent 9259
+J1110,1,2026-06-03,6300 Software,14014.86,Manual,divya,lead_2,Licence 6624
+J1110,2,2026-06-03,2000 Accounts Payable,-14014.86,Manual,divya,lead_2,Licence 6624
+J1111,1,2026-06-03,6900 Office Costs,2280.15,Manual,divya,lead_1,Office order 5397
+J1111,2,2026-06-03,2000 Accounts Payable,-2280.15,Manual,divya,lead_1,Office order 5397
+J1112,1,2026-06-03,6600 Legal Fees,10806.61,Manual,farah,lead_1,Legal work 8695
+J1112,2,2026-06-03,2100 Accrued Liabilities,-10806.61,Manual,farah,lead_1,Legal work 8695
+J1113,1,2026-06-03,6500 Marketing,10378.79,Manual,emil,lead_2,Campaign 7866
+J1113,2,2026-06-03,2000 Accounts Payable,-10378.79,Manual,emil,lead_2,Campaign 7866
+J1114,1,2026-06-03,1200 Accounts Receivable,20396.9,Integration,integration,auto,Billing 23074
+J1114,2,2026-06-03,4100 Services Revenue,-20396.9,Integration,integration,auto,Billing 23074
+J1115,1,2026-06-03,6400 Rent,43523.57,Manual,farah,lead_2,Rent 9842
+J1115,2,2026-06-03,2000 Accounts Payable,-43523.57,Manual,farah,lead_2,Rent 9842
+J1116,1,2026-06-03,1200 Accounts Receivable,24576.64,Integration,integration,auto,Billing 22061
+J1116,2,2026-06-03,4100 Services Revenue,-24576.64,Integration,integration,auto,Billing 22061
+J1117,1,2026-06-03,1200 Accounts Receivable,26242.14,Integration,integration,auto,Billing 44803
+J1117,2,2026-06-03,4100 Services Revenue,-26242.14,Integration,integration,auto,Billing 44803
+J1118,1,2026-06-03,6400 Rent,42897.85,Integration,integration,auto,Rent 6844
+J1118,2,2026-06-03,2000 Accounts Payable,-42897.85,Integration,integration,auto,Rent 6844
+J1119,1,2026-06-03,6200 Travel,6846.53,Integration,integration,auto,Travel claim 2750
+J1119,2,2026-06-03,2000 Accounts Payable,-6846.53,Integration,integration,auto,Travel claim 2750
+J1120,1,2026-06-03,6600 Legal Fees,8815.09,Integration,integration,auto,Legal work 3275
+J1120,2,2026-06-03,2100 Accrued Liabilities,-8815.09,Integration,integration,auto,Legal work 3275
+J1121,1,2026-06-03,6600 Legal Fees,18475.01,Integration,integration,auto,Legal work 7296
+J1121,2,2026-06-03,2100 Accrued Liabilities,-18475.01,Integration,integration,auto,Legal work 7296
+J1122,1,2026-06-03,1200 Accounts Receivable,23306.67,Integration,integration,auto,Billing 25145
+J1122,2,2026-06-03,4100 Services Revenue,-23306.67,Integration,integration,auto,Billing 25145
+J1123,1,2026-06-03,6600 Legal Fees,8227.33,Integration,integration,auto,Legal work 9126
+J1123,2,2026-06-03,2100 Accrued Liabilities,-8227.33,Integration,integration,auto,Legal work 9126
+J1124,1,2026-06-03,6300 Software,21861.43,Manual,divya,lead_1,Licence 4805
+J1124,2,2026-06-03,2000 Accounts Payable,-21861.43,Manual,divya,lead_1,Licence 4805
+J1125,1,2026-06-03,6400 Rent,44518.22,Integration,integration,auto,Rent 8943
+J1125,2,2026-06-03,2000 Accounts Payable,-44518.22,Integration,integration,auto,Rent 8943
+J1126,1,2026-06-03,6500 Marketing,11895.53,Manual,emil,lead_2,Campaign 7092
+J1126,2,2026-06-03,2000 Accounts Payable,-11895.53,Manual,emil,lead_2,Campaign 7092
+J1127,1,2026-06-03,6300 Software,15398.24,Manual,hana,lead_1,Licence 4879
+J1127,2,2026-06-03,2000 Accounts Payable,-15398.24,Manual,hana,lead_1,Licence 4879
+J1128,1,2026-06-04,6300 Software,9136.66,Integration,integration,auto,Licence 9857
+J1128,2,2026-06-04,2000 Accounts Payable,-9136.66,Integration,integration,auto,Licence 9857
+J1129,1,2026-06-04,1200 Accounts Receivable,32553.32,Integration,integration,auto,Billing 69207
+J1129,2,2026-06-04,4000 Product Revenue,-32553.32,Integration,integration,auto,Billing 69207
+J1130,1,2026-06-04,6400 Rent,46687.52,Integration,integration,auto,Rent 6916
+J1130,2,2026-06-04,2000 Accounts Payable,-46687.52,Integration,integration,auto,Rent 6916
+J1131,1,2026-06-04,6200 Travel,2438.66,Integration,integration,auto,Travel claim 6781
+J1131,2,2026-06-04,2000 Accounts Payable,-2438.66,Integration,integration,auto,Travel claim 6781
+J1132,1,2026-06-04,6800 Utilities,7406.96,Manual,asha,lead_1,Utilities 9076
+J1132,2,2026-06-04,2000 Accounts Payable,-7406.96,Manual,asha,lead_1,Utilities 9076
+J1133,1,2026-06-04,6900 Office Costs,3519.1,Manual,goran,lead_1,Office order 7914
+J1133,2,2026-06-04,2000 Accounts Payable,-3519.1,Manual,goran,lead_1,Office order 7914
+J1134,1,2026-06-04,5000 Cost of Sales,88837.01,Manual,hana,lead_1,Supplier invoice 5424
+J1134,2,2026-06-04,2000 Accounts Payable,-88837.01,Manual,hana,lead_1,Supplier invoice 5424
+J1135,1,2026-06-04,6200 Travel,5049.91,Manual,chen,lead_1,Travel claim 4880
+J1135,2,2026-06-04,2000 Accounts Payable,-5049.91,Manual,chen,lead_1,Travel claim 4880
+J1136,1,2026-06-04,6200 Travel,2564.99,Manual,chen,lead_1,Travel claim 5702
+J1136,2,2026-06-04,2000 Accounts Payable,-2564.99,Manual,chen,lead_1,Travel claim 5702
+J1137,1,2026-06-04,1200 Accounts Receivable,26745.51,Integration,integration,auto,Billing 74428
+J1137,2,2026-06-04,4000 Product Revenue,-26745.51,Integration,integration,auto,Billing 74428
+J1138,1,2026-06-04,5000 Cost of Sales,86936.76,Manual,hana,lead_1,Supplier invoice 3399
+J1138,2,2026-06-04,2000 Accounts Payable,-86936.76,Manual,hana,lead_1,Supplier invoice 3399
+J1139,1,2026-06-04,6100 Salaries,111144.61,Manual,bruno,lead_1,Payroll 3890
+J1139,2,2026-06-04,2100 Accrued Liabilities,-111144.61,Manual,bruno,lead_1,Payroll 3890
+J1140,1,2026-06-04,6300 Software,23551.57,Integration,integration,auto,Licence 3207
+J1140,2,2026-06-04,2000 Accounts Payable,-23551.57,Integration,integration,auto,Licence 3207
+J1141,1,2026-06-04,6600 Legal Fees,11718.78,Integration,integration,auto,Legal work 5039
+J1141,2,2026-06-04,2100 Accrued Liabilities,-11718.78,Integration,integration,auto,Legal work 5039
+J1142,1,2026-06-04,6600 Legal Fees,14543.46,Manual,farah,lead_1,Legal work 4866
+J1142,2,2026-06-04,2100 Accrued Liabilities,-14543.46,Manual,farah,lead_1,Legal work 4866
+J1143,1,2026-06-04,6300 Software,11052.92,Manual,hana,lead_1,Licence 1446
+J1143,2,2026-06-04,2000 Accounts Payable,-11052.92,Manual,hana,lead_1,Licence 1446
+J1144,1,2026-06-04,6900 Office Costs,829.76,Manual,divya,lead_1,Office order 4808
+J1144,2,2026-06-04,2000 Accounts Payable,-829.76,Manual,divya,lead_1,Office order 4808
+J1145,1,2026-06-04,6200 Travel,20301.04,Manual,chen,lead_2,Travel claim 7760
+J1145,2,2026-06-04,2000 Accounts Payable,-20301.04,Manual,chen,lead_2,Travel claim 7760
+J1146,1,2026-06-04,6800 Utilities,7091.28,Integration,integration,auto,Utilities 9347
+J1146,2,2026-06-04,2000 Accounts Payable,-7091.28,Integration,integration,auto,Utilities 9347
+J1147,1,2026-06-04,6400 Rent,46487.27,Manual,farah,lead_2,Rent 5273
+J1147,2,2026-06-04,2000 Accounts Payable,-46487.27,Manual,farah,lead_2,Rent 5273
+J1148,1,2026-06-04,6600 Legal Fees,7310.36,Integration,integration,auto,Legal work 5009
+J1148,2,2026-06-04,2100 Accrued Liabilities,-7310.36,Integration,integration,auto,Legal work 5009
+J1149,1,2026-06-04,6600 Legal Fees,13513.82,Manual,farah,lead_2,Legal work 8438
+J1149,2,2026-06-04,2100 Accrued Liabilities,-13513.82,Manual,farah,lead_2,Legal work 8438
+J1150,1,2026-06-04,6500 Marketing,25481.69,Integration,integration,auto,Campaign 2181
+J1150,2,2026-06-04,2000 Accounts Payable,-25481.69,Integration,integration,auto,Campaign 2181
+J1151,1,2026-06-04,6800 Utilities,3989.67,Manual,asha,lead_1,Utilities 1421
+J1151,2,2026-06-04,2000 Accounts Payable,-3989.67,Manual,asha,lead_1,Utilities 1421
+J1152,1,2026-06-04,6700 Training,2161.5,Integration,integration,auto,Training 7637
+J1152,2,2026-06-04,2000 Accounts Payable,-2161.5,Integration,integration,auto,Training 7637
+J1153,1,2026-06-04,6900 Office Costs,3970.07,Manual,divya,lead_1,Office order 9178
+J1153,2,2026-06-04,2000 Accounts Payable,-3970.07,Manual,divya,lead_1,Office order 9178
+J1154,1,2026-06-04,6500 Marketing,20741.69,Manual,emil,lead_1,Campaign 9491
+J1154,2,2026-06-04,2000 Accounts Payable,-20741.69,Manual,emil,lead_1,Campaign 9491
+J1155,1,2026-06-04,1200 Accounts Receivable,36821.75,Integration,integration,auto,Billing 87227
+J1155,2,2026-06-04,4000 Product Revenue,-36821.75,Integration,integration,auto,Billing 87227
+J1156,1,2026-06-04,6400 Rent,44299.75,Integration,integration,auto,Rent 7035
+J1156,2,2026-06-04,2000 Accounts Payable,-44299.75,Integration,integration,auto,Rent 7035
+J1157,1,2026-06-04,6100 Salaries,98760.43,Integration,integration,auto,Payroll 6197
+J1157,2,2026-06-04,2100 Accrued Liabilities,-98760.43,Integration,integration,auto,Payroll 6197
+J1158,1,2026-06-04,6900 Office Costs,1432.47,Manual,treasury,lead_1,Bank fees
+J1158,2,2026-06-04,1000 Cash,-1432.47,Manual,treasury,lead_1,Bank fees
+J1159,1,2026-06-05,1200 Accounts Receivable,8703.2,Integration,integration,auto,Billing 79996
+J1159,2,2026-06-05,4000 Product Revenue,-8703.2,Integration,integration,auto,Billing 79996
+J1160,1,2026-06-05,5000 Cost of Sales,20374.32,Manual,hana,lead_1,Supplier invoice 9545
+J1160,2,2026-06-05,2000 Accounts Payable,-20374.32,Manual,hana,lead_1,Supplier invoice 9545
+J1161,1,2026-06-05,1200 Accounts Receivable,43657.22,Integration,integration,auto,Billing 61278
+J1161,2,2026-06-05,4000 Product Revenue,-43657.22,Integration,integration,auto,Billing 61278
+J1162,1,2026-06-05,1200 Accounts Receivable,28649.65,Integration,integration,auto,Billing 86966
+J1162,2,2026-06-05,4100 Services Revenue,-28649.65,Integration,integration,auto,Billing 86966
+J1163,1,2026-06-05,1200 Accounts Receivable,43594.72,Integration,integration,auto,Billing 56681
+J1163,2,2026-06-05,4100 Services Revenue,-43594.72,Integration,integration,auto,Billing 56681
+J1164,1,2026-06-05,1200 Accounts Receivable,29844.99,Integration,integration,auto,Billing 17855
+J1164,2,2026-06-05,4100 Services Revenue,-29844.99,Integration,integration,auto,Billing 17855
+J1165,1,2026-06-05,1200 Accounts Receivable,39916.57,Integration,integration,auto,Billing 90224
+J1165,2,2026-06-05,4000 Product Revenue,-39916.57,Integration,integration,auto,Billing 90224
+J1166,1,2026-06-05,6800 Utilities,6698.52,Manual,asha,lead_2,Utilities 9848
+J1166,2,2026-06-05,2000 Accounts Payable,-6698.52,Manual,asha,lead_2,Utilities 9848
+J1167,1,2026-06-05,6900 Office Costs,399.67,Manual,goran,lead_1,Office order 6745
+J1167,2,2026-06-05,2000 Accounts Payable,-399.67,Manual,goran,lead_1,Office order 6745
+J1168,1,2026-06-05,5000 Cost of Sales,28769.68,Integration,integration,auto,Supplier invoice 1724
+J1168,2,2026-06-05,2000 Accounts Payable,-28769.68,Integration,integration,auto,Supplier invoice 1724
+J1169,1,2026-06-05,6300 Software,7834.14,Manual,hana,lead_2,Licence 9643
+J1169,2,2026-06-05,2000 Accounts Payable,-7834.14,Manual,hana,lead_2,Licence 9643
+J1170,1,2026-06-05,5000 Cost of Sales,102735.81,Manual,hana,lead_2,Supplier invoice 3231
+J1170,2,2026-06-05,2000 Accounts Payable,-102735.81,Manual,hana,lead_2,Supplier invoice 3231
+J1171,1,2026-06-05,6600 Legal Fees,6324.28,Integration,integration,auto,Legal work 9952
+J1171,2,2026-06-05,2100 Accrued Liabilities,-6324.28,Integration,integration,auto,Legal work 9952
+J1172,1,2026-06-05,6800 Utilities,4694.4,Manual,asha,lead_1,Utilities 6598
+J1172,2,2026-06-05,2000 Accounts Payable,-4694.4,Manual,asha,lead_1,Utilities 6598
+J1173,1,2026-06-05,1200 Accounts Receivable,50120.92,Integration,integration,auto,Billing 21981
+J1173,2,2026-06-05,4100 Services Revenue,-50120.92,Integration,integration,auto,Billing 21981
+J1174,1,2026-06-05,5000 Cost of Sales,44444.15,Integration,integration,auto,Supplier invoice 9639
+J1174,2,2026-06-05,2000 Accounts Payable,-44444.15,Integration,integration,auto,Supplier invoice 9639
+J1175,1,2026-06-05,6600 Legal Fees,2045.96,Integration,integration,auto,Legal work 7207
+J1175,2,2026-06-05,2100 Accrued Liabilities,-2045.96,Integration,integration,auto,Legal work 7207
+J1176,1,2026-06-05,6500 Marketing,334974.91,Manual,emil,lead_1,Campaign full year
+J1176,2,2026-06-05,2000 Accounts Payable,-334974.91,Manual,emil,lead_1,Campaign full year
+J1177,1,2026-06-05,6200 Travel,4325.38,Integration,integration,auto,Travel claim 1959
+J1177,2,2026-06-05,2000 Accounts Payable,-4325.38,Integration,integration,auto,Travel claim 1959
+J1178,1,2026-06-05,6400 Rent,42421.79,Integration,integration,auto,Rent 1501
+J1178,2,2026-06-05,2000 Accounts Payable,-42421.79,Integration,integration,auto,Rent 1501
+J1179,1,2026-06-05,6900 Office Costs,2820.43,Integration,integration,auto,Office order 5452
+J1179,2,2026-06-05,2000 Accounts Payable,-2820.43,Integration,integration,auto,Office order 5452
+J1180,1,2026-06-05,6100 Salaries,122525.35,Manual,bruno,lead_2,Payroll 7671
+J1180,2,2026-06-05,2100 Accrued Liabilities,-122525.35,Manual,bruno,lead_2,Payroll 7671
+J1181,1,2026-06-05,6900 Office Costs,478.84,Integration,integration,auto,Office order 3459
+J1181,2,2026-06-05,2000 Accounts Payable,-478.84,Integration,integration,auto,Office order 3459
+J1182,1,2026-06-05,6400 Rent,44077.85,Integration,integration,auto,Rent 7508
+J1182,2,2026-06-05,2000 Accounts Payable,-44077.85,Integration,integration,auto,Rent 7508
+J1183,1,2026-06-05,1200 Accounts Receivable,20736.33,Integration,integration,auto,Billing 38279
+J1183,2,2026-06-05,4000 Product Revenue,-20736.33,Integration,integration,auto,Billing 38279
+J1184,1,2026-06-05,1200 Accounts Receivable,29847.97,Integration,integration,auto,Billing 62872
+J1184,2,2026-06-05,4000 Product Revenue,-29847.97,Integration,integration,auto,Billing 62872
+J1185,1,2026-06-05,6900 Office Costs,971.11,Manual,divya,lead_1,Office order 7167
+J1185,2,2026-06-05,2000 Accounts Payable,-971.11,Manual,divya,lead_1,Office order 7167
+J1186,1,2026-06-06,6500 Marketing,54227.55,Integration,integration,auto,Campaign 7319
+J1186,2,2026-06-06,2000 Accounts Payable,-54227.55,Integration,integration,auto,Campaign 7319
+J1187,1,2026-06-06,6200 Travel,3858.77,Integration,integration,auto,Travel claim 4667
+J1187,2,2026-06-06,2000 Accounts Payable,-3858.77,Integration,integration,auto,Travel claim 4667
+J1188,1,2026-06-06,6500 Marketing,31021.19,Integration,integration,auto,Campaign 7143
+J1188,2,2026-06-06,2000 Accounts Payable,-31021.19,Integration,integration,auto,Campaign 7143
+J1189,1,2026-06-06,1200 Accounts Receivable,20366.05,Integration,integration,auto,Billing 29218
+J1189,2,2026-06-06,4100 Services Revenue,-20366.05,Integration,integration,auto,Billing 29218
+J1190,1,2026-06-06,1200 Accounts Receivable,61076.1,Integration,integration,auto,Billing 22392
+J1190,2,2026-06-06,4100 Services Revenue,-61076.1,Integration,integration,auto,Billing 22392
+J1191,1,2026-06-06,6300 Software,29052.75,Integration,integration,auto,Licence 2717
+J1191,2,2026-06-06,2000 Accounts Payable,-29052.75,Integration,integration,auto,Licence 2717
+J1192,1,2026-06-06,6100 Salaries,145183.73,Integration,integration,auto,Payroll 9757
+J1192,2,2026-06-06,2100 Accrued Liabilities,-145183.73,Integration,integration,auto,Payroll 9757
+J1193,1,2026-06-06,6200 Travel,2284.87,Integration,integration,auto,Travel claim 4232
+J1193,2,2026-06-06,2000 Accounts Payable,-2284.87,Integration,integration,auto,Travel claim 4232
+J1194,1,2026-06-06,5000 Cost of Sales,40333.64,Integration,integration,auto,Supplier invoice 9695
+J1194,2,2026-06-06,2000 Accounts Payable,-40333.64,Integration,integration,auto,Supplier invoice 9695
+J1195,1,2026-06-06,1200 Accounts Receivable,21777.26,Integration,integration,auto,Billing 67175
+J1195,2,2026-06-06,4100 Services Revenue,-21777.26,Integration,integration,auto,Billing 67175
+J1196,1,2026-06-06,6500 Marketing,3865.88,Integration,integration,auto,Campaign 4579
+J1196,2,2026-06-06,2000 Accounts Payable,-3865.88,Integration,integration,auto,Campaign 4579
+J1197,1,2026-06-06,5000 Cost of Sales,33495.97,Integration,integration,auto,Supplier invoice 1492
+J1197,2,2026-06-06,2000 Accounts Payable,-33495.97,Integration,integration,auto,Supplier invoice 1492
+J1198,1,2026-06-06,5000 Cost of Sales,76475.79,Integration,integration,auto,Supplier invoice 6617
+J1198,2,2026-06-06,2000 Accounts Payable,-76475.79,Integration,integration,auto,Supplier invoice 6617
+J1199,1,2026-06-06,6700 Training,1632.57,Manual,chen,lead_1,Training 8184
+J1199,2,2026-06-06,2000 Accounts Payable,-1632.57,Manual,chen,lead_1,Training 8184
+J1200,1,2026-06-06,1200 Accounts Receivable,55989.12,Integration,integration,auto,Billing 79936
+J1200,2,2026-06-06,4100 Services Revenue,-55989.12,Integration,integration,auto,Billing 79936
+J1201,1,2026-06-06,6300 Software,12905.79,Manual,divya,lead_2,Licence 9734
+J1201,2,2026-06-06,2000 Accounts Payable,-12905.79,Manual,divya,lead_2,Licence 9734
+J1202,1,2026-06-06,6800 Utilities,5889.41,Integration,integration,auto,Utilities 7251
+J1202,2,2026-06-06,2000 Accounts Payable,-5889.41,Integration,integration,auto,Utilities 7251
+J1203,1,2026-06-06,1200 Accounts Receivable,8952.84,Integration,integration,auto,Billing 92854
+J1203,2,2026-06-06,4100 Services Revenue,-8952.84,Integration,integration,auto,Billing 92854
+J1204,1,2026-06-06,6800 Utilities,5870.73,Integration,integration,auto,Utilities 9969
+J1204,2,2026-06-06,2000 Accounts Payable,-5870.73,Integration,integration,auto,Utilities 9969
+J1205,1,2026-06-06,6400 Rent,45902.78,Integration,integration,auto,Rent 2411
+J1205,2,2026-06-06,2000 Accounts Payable,-45902.78,Integration,integration,auto,Rent 2411
+J1206,1,2026-06-06,6400 Rent,47658.71,Integration,integration,auto,Rent 3392
+J1206,2,2026-06-06,2000 Accounts Payable,-47658.71,Integration,integration,auto,Rent 3392
+J1207,1,2026-06-06,6600 Legal Fees,6961.0,Integration,integration,auto,Legal work 5728
+J1207,2,2026-06-06,2100 Accrued Liabilities,-6961.0,Integration,integration,auto,Legal work 5728
+J1208,1,2026-06-06,6500 Marketing,22039.37,Manual,emil,lead_2,Campaign 8278
+J1208,2,2026-06-06,2000 Accounts Payable,-22039.37,Manual,emil,lead_2,Campaign 8278
+J1209,1,2026-06-06,6300 Software,6135.2,Manual,divya,lead_2,Licence 6443
+J1209,2,2026-06-06,2000 Accounts Payable,-6135.2,Manual,divya,lead_2,Licence 6443
+J1210,1,2026-06-06,6700 Training,7498.97,Integration,integration,auto,Training 8941
+J1210,2,2026-06-06,2000 Accounts Payable,-7498.97,Integration,integration,auto,Training 8941
+J1211,1,2026-06-06,6700 Training,22486.1,Integration,integration,auto,Training 1554
+J1211,2,2026-06-06,2000 Accounts Payable,-22486.1,Integration,integration,auto,Training 1554
+J1212,1,2026-06-06,1200 Accounts Receivable,30632.95,Integration,integration,auto,Billing 43406
+J1212,2,2026-06-06,4100 Services Revenue,-30632.95,Integration,integration,auto,Billing 43406
+J1213,1,2026-06-07,6400 Rent,46964.54,Integration,integration,auto,Rent 8304
+J1213,2,2026-06-07,2000 Accounts Payable,-46964.54,Integration,integration,auto,Rent 8304
+J1214,1,2026-06-07,1200 Accounts Receivable,7334.51,Integration,integration,auto,Billing 66016
+J1214,2,2026-06-07,4100 Services Revenue,-7334.51,Integration,integration,auto,Billing 66016
+J1215,1,2026-06-07,6700 Training,1647.04,Integration,integration,auto,Training 1613
+J1215,2,2026-06-07,2000 Accounts Payable,-1647.04,Integration,integration,auto,Training 1613
+J1216,1,2026-06-07,6900 Office Costs,1122.22,Manual,goran,lead_2,Office order 3715
+J1216,2,2026-06-07,2000 Accounts Payable,-1122.22,Manual,goran,lead_2,Office order 3715
+J1217,1,2026-06-07,6200 Travel,1354.85,Integration,integration,auto,Travel claim 6169
+J1217,2,2026-06-07,2000 Accounts Payable,-1354.85,Integration,integration,auto,Travel claim 6169
+J1218,1,2026-06-07,1200 Accounts Receivable,36286.83,Integration,integration,auto,Billing 93950
+J1218,2,2026-06-07,4000 Product Revenue,-36286.83,Integration,integration,auto,Billing 93950
+J1219,1,2026-06-07,6700 Training,6249.33,Integration,integration,auto,Training 7062
+J1219,2,2026-06-07,2000 Accounts Payable,-6249.33,Integration,integration,auto,Training 7062
+J1220,1,2026-06-07,6400 Rent,49858.77,Integration,integration,auto,Rent 9341
+J1220,2,2026-06-07,2000 Accounts Payable,-49858.77,Integration,integration,auto,Rent 9341
+J1221,1,2026-06-07,6200 Travel,2169.19,Integration,integration,auto,Travel claim 4794
+J1221,2,2026-06-07,2000 Accounts Payable,-2169.19,Integration,integration,auto,Travel claim 4794
+J1222,1,2026-06-07,6800 Utilities,7234.02,Integration,integration,auto,Utilities 4585
+J1222,2,2026-06-07,2000 Accounts Payable,-7234.02,Integration,integration,auto,Utilities 4585
+J1223,1,2026-06-07,1200 Accounts Receivable,11062.96,Integration,integration,auto,Billing 25372
+J1223,2,2026-06-07,4100 Services Revenue,-11062.96,Integration,integration,auto,Billing 25372
+J1224,1,2026-06-07,6900 Office Costs,1272.72,Integration,integration,auto,Office order 9512
+J1224,2,2026-06-07,2000 Accounts Payable,-1272.72,Integration,integration,auto,Office order 9512
+J1225,1,2026-06-07,6600 Legal Fees,11207.03,Integration,integration,auto,Legal work 2576
+J1225,2,2026-06-07,2100 Accrued Liabilities,-11207.03,Integration,integration,auto,Legal work 2576
+J1226,1,2026-06-07,1200 Accounts Receivable,48968.26,Integration,integration,auto,Billing 93639
+J1226,2,2026-06-07,4100 Services Revenue,-48968.26,Integration,integration,auto,Billing 93639
+J1227,1,2026-06-07,1200 Accounts Receivable,18990.27,Integration,integration,auto,Billing 53297
+J1227,2,2026-06-07,4100 Services Revenue,-18990.27,Integration,integration,auto,Billing 53297
+J1228,1,2026-06-07,1200 Accounts Receivable,9022.53,Integration,integration,auto,Billing 11285
+J1228,2,2026-06-07,4100 Services Revenue,-9022.53,Integration,integration,auto,Billing 11285
+J1229,1,2026-06-07,6500 Marketing,22909.53,Integration,integration,auto,Campaign 9935
+J1229,2,2026-06-07,2000 Accounts Payable,-22909.53,Integration,integration,auto,Campaign 9935
+J1230,1,2026-06-07,6500 Marketing,82698.61,Integration,integration,auto,Campaign 4835
+J1230,2,2026-06-07,2000 Accounts Payable,-82698.61,Integration,integration,auto,Campaign 4835
+J1231,1,2026-06-07,6600 Legal Fees,18207.29,Manual,farah,lead_1,Legal work 4713
+J1231,2,2026-06-07,2100 Accrued Liabilities,-18207.29,Manual,farah,lead_1,Legal work 4713
+J1232,1,2026-06-08,6500 Marketing,18464.09,Manual,emil,lead_1,Campaign 9219
+J1232,2,2026-06-08,2000 Accounts Payable,-18464.09,Manual,emil,lead_1,Campaign 9219
+J1233,1,2026-06-08,6900 Office Costs,1203.99,Manual,treasury,lead_2,Bank fees
+J1233,2,2026-06-08,1000 Cash,-1203.99,Manual,treasury,lead_2,Bank fees
+J1234,1,2026-06-08,6700 Training,1195.61,Manual,chen,lead_2,Training 7245
+J1234,2,2026-06-08,2000 Accounts Payable,-1195.61,Manual,chen,lead_2,Training 7245
+J1235,1,2026-06-08,6600 Legal Fees,10649.98,Manual,asha,lead_2,Legal work 8520
+J1235,2,2026-06-08,2100 Accrued Liabilities,-10649.98,Manual,asha,lead_2,Legal work 8520
+J1236,1,2026-06-08,6600 Legal Fees,3687.41,Integration,integration,auto,Legal work 2836
+J1236,2,2026-06-08,2100 Accrued Liabilities,-3687.41,Integration,integration,auto,Legal work 2836
+J1237,1,2026-06-08,6900 Office Costs,988.83,Integration,integration,auto,Office order 7872
+J1237,2,2026-06-08,2000 Accounts Payable,-988.83,Integration,integration,auto,Office order 7872
+J1238,1,2026-06-08,5000 Cost of Sales,170273.76,Integration,integration,auto,Supplier invoice 2820
+J1238,2,2026-06-08,2000 Accounts Payable,-170273.76,Integration,integration,auto,Supplier invoice 2820
+J1239,1,2026-06-08,6100 Salaries,84676.72,Integration,integration,auto,Payroll 2613
+J1239,2,2026-06-08,2100 Accrued Liabilities,-84676.72,Integration,integration,auto,Payroll 2613
+J1240,1,2026-06-08,6400 Rent,46866.61,Manual,farah,farah,Rent 3569
+J1240,2,2026-06-08,2000 Accounts Payable,-46866.61,Manual,farah,farah,Rent 3569
+J1241,1,2026-06-08,6200 Travel,5376.92,Manual,goran,lead_1,Travel claim 9437
+J1241,2,2026-06-08,2000 Accounts Payable,-5376.92,Manual,goran,lead_1,Travel claim 9437
+J1242,1,2026-06-08,1200 Accounts Receivable,25481.55,Manual,hana,lead_1,Billing correction 6323
+J1242,2,2026-06-08,4000 Product Revenue,-25481.55,Manual,hana,lead_1,Billing correction 6323
+J1243,1,2026-06-08,1200 Accounts Receivable,22682.35,Integration,integration,auto,Billing 98461
+J1243,2,2026-06-08,4000 Product Revenue,-22682.35,Integration,integration,auto,Billing 98461
+J1244,1,2026-06-08,6500 Marketing,16281.62,Manual,emil,lead_2,Campaign 7598
+J1244,2,2026-06-08,2000 Accounts Payable,-16281.62,Manual,emil,lead_2,Campaign 7598
+J1245,1,2026-06-08,6700 Training,2855.34,Integration,integration,auto,Training 5757
+J1245,2,2026-06-08,2000 Accounts Payable,-2855.34,Integration,integration,auto,Training 5757
+J1246,1,2026-06-08,6900 Office Costs,1131.01,Manual,goran,lead_2,Office order 6518
+J1246,2,2026-06-08,2000 Accounts Payable,-1131.01,Manual,goran,lead_2,Office order 6518
+J1247,1,2026-06-08,6300 Software,10021.96,Manual,divya,lead_1,Licence 9304
+J1247,2,2026-06-08,2000 Accounts Payable,-10021.96,Manual,divya,lead_1,Licence 9304
+J1248,1,2026-06-08,6800 Utilities,6837.69,Integration,integration,auto,Utilities 7450
+J1248,2,2026-06-08,2000 Accounts Payable,-6837.69,Integration,integration,auto,Utilities 7450
+J1249,1,2026-06-08,6800 Utilities,5811.52,Integration,integration,auto,Utilities 9715
+J1249,2,2026-06-08,2000 Accounts Payable,-5811.52,Integration,integration,auto,Utilities 9715
+J1250,1,2026-06-08,6200 Travel,6893.99,Integration,integration,auto,Travel claim 1955
+J1250,2,2026-06-08,2000 Accounts Payable,-6893.99,Integration,integration,auto,Travel claim 1955
+J1251,1,2026-06-08,6900 Office Costs,477.28,Manual,divya,lead_2,Office order 5565
+J1251,2,2026-06-08,2000 Accounts Payable,-477.28,Manual,divya,lead_2,Office order 5565
+J1252,1,2026-06-08,6300 Software,22099.21,Manual,hana,lead_1,Licence 7390
+J1252,2,2026-06-08,2000 Accounts Payable,-22099.21,Manual,hana,lead_1,Licence 7390
+J1253,1,2026-06-08,6200 Travel,16104.88,Manual,chen,lead_2,Travel claim 4610
+J1253,2,2026-06-08,2000 Accounts Payable,-16104.88,Manual,chen,lead_2,Travel claim 4610
+J1254,1,2026-06-08,6700 Training,10292.09,Manual,chen,lead_1,Training 1192
+J1254,2,2026-06-08,2000 Accounts Payable,-10292.09,Manual,chen,lead_1,Training 1192
+J1255,1,2026-06-08,5000 Cost of Sales,82230.36,Integration,integration,auto,Supplier invoice 8643
+J1255,2,2026-06-08,2000 Accounts Payable,-82230.36,Integration,integration,auto,Supplier invoice 8643
+J1256,1,2026-06-08,6600 Legal Fees,4882.33,Manual,farah,lead_2,Legal work 4421
+J1256,2,2026-06-08,2100 Accrued Liabilities,-4882.33,Manual,farah,lead_2,Legal work 4421
+J1257,1,2026-06-08,6400 Rent,44890.17,Integration,integration,auto,Rent 1974
+J1257,2,2026-06-08,2000 Accounts Payable,-44890.17,Integration,integration,auto,Rent 1974
+J1258,1,2026-06-08,6100 Salaries,83892.65,Manual,bruno,lead_1,Payroll 7284
+J1258,2,2026-06-08,2100 Accrued Liabilities,-83892.65,Manual,bruno,lead_1,Payroll 7284
+J1259,1,2026-06-08,6800 Utilities,3944.12,Integration,integration,auto,Utilities 8614
+J1259,2,2026-06-08,2000 Accounts Payable,-3944.12,Integration,integration,auto,Utilities 8614
+J1260,1,2026-06-08,6200 Travel,2791.57,Manual,chen,lead_2,Travel claim 3716
+J1260,2,2026-06-08,2000 Accounts Payable,-2791.57,Manual,chen,lead_2,Travel claim 3716
+J1261,1,2026-06-08,6900 Office Costs,602.3,Manual,divya,lead_1,Office order 7941
+J1261,2,2026-06-08,2000 Accounts Payable,-602.3,Manual,divya,lead_1,Office order 7941
+J1262,1,2026-06-08,1200 Accounts Receivable,25040.76,Integration,integration,auto,Billing 59579
+J1262,2,2026-06-08,4000 Product Revenue,-25040.76,Integration,integration,auto,Billing 59579
+J1263,1,2026-06-08,6300 Software,14116.57,Manual,divya,lead_1,Licence 8953
+J1263,2,2026-06-08,2000 Accounts Payable,-14116.57,Manual,divya,lead_1,Licence 8953
+J1264,1,2026-06-09,5000 Cost of Sales,26121.58,Integration,integration,auto,Supplier invoice 8399
+J1264,2,2026-06-09,2000 Accounts Payable,-26121.58,Integration,integration,auto,Supplier invoice 8399
+J1265,1,2026-06-09,5000 Cost of Sales,36836.44,Integration,integration,auto,Supplier invoice 9908
+J1265,2,2026-06-09,2000 Accounts Payable,-36836.44,Integration,integration,auto,Supplier invoice 9908
+J1266,1,2026-06-09,6300 Software,40945.19,Manual,hana,lead_1,Licence 4025
+J1266,2,2026-06-09,2000 Accounts Payable,-40945.19,Manual,hana,lead_1,Licence 4025
+J1267,1,2026-06-09,6300 Software,21735.07,Manual,hana,lead_2,Licence 4674
+J1267,2,2026-06-09,2000 Accounts Payable,-21735.07,Manual,hana,lead_2,Licence 4674
+J1268,1,2026-06-09,6100 Salaries,75781.34,Integration,integration,auto,Payroll 1058
+J1268,2,2026-06-09,2100 Accrued Liabilities,-75781.34,Integration,integration,auto,Payroll 1058
+J1269,1,2026-06-09,6300 Software,16020.13,Integration,integration,auto,Licence 1887
+J1269,2,2026-06-09,2000 Accounts Payable,-16020.13,Integration,integration,auto,Licence 1887
+J1270,1,2026-06-09,6500 Marketing,22495.65,Manual,emil,lead_1,Campaign 7019
+J1270,2,2026-06-09,2000 Accounts Payable,-22495.65,Manual,emil,lead_1,Campaign 7019
+J1271,1,2026-06-09,1200 Accounts Receivable,16751.27,Integration,integration,auto,Billing 58397
+J1271,2,2026-06-09,4100 Services Revenue,-16751.27,Integration,integration,auto,Billing 58397
+J1272,1,2026-06-09,6900 Office Costs,2338.47,Integration,integration,auto,Office order 8426
+J1272,2,2026-06-09,2000 Accounts Payable,-2338.47,Integration,integration,auto,Office order 8426
+J1273,1,2026-06-09,1200 Accounts Receivable,74599.22,Integration,integration,auto,Billing 82157
+J1273,2,2026-06-09,4100 Services Revenue,-74599.22,Integration,integration,auto,Billing 82157
+J1274,1,2026-06-09,1200 Accounts Receivable,14348.01,Integration,integration,auto,Billing 39843
+J1274,2,2026-06-09,4100 Services Revenue,-14348.01,Integration,integration,auto,Billing 39843
+J1275,1,2026-06-09,1200 Accounts Receivable,23239.37,Integration,integration,auto,Billing 19741
+J1275,2,2026-06-09,4100 Services Revenue,-23239.37,Integration,integration,auto,Billing 19741
+J1276,1,2026-06-09,1200 Accounts Receivable,27680.16,Integration,integration,auto,Billing 48548
+J1276,2,2026-06-09,4000 Product Revenue,-27680.16,Integration,integration,auto,Billing 48548
+J1277,1,2026-06-09,5000 Cost of Sales,87878.57,Manual,asha,lead_1,Supplier invoice 3872
+J1277,2,2026-06-09,2000 Accounts Payable,-87878.57,Manual,asha,lead_1,Supplier invoice 3872
+J1278,1,2026-06-09,6600 Legal Fees,16085.5,Manual,asha,lead_1,Legal work 2628
+J1278,2,2026-06-09,2100 Accrued Liabilities,-16085.5,Manual,asha,lead_1,Legal work 2628
+J1279,1,2026-06-09,6200 Travel,4699.31,Integration,integration,auto,Travel claim 1409
+J1279,2,2026-06-09,2000 Accounts Payable,-4699.31,Integration,integration,auto,Travel claim 1409
+J1280,1,2026-06-09,6300 Software,22449.8,Manual,divya,lead_2,Licence 2379
+J1280,2,2026-06-09,2000 Accounts Payable,-22449.8,Manual,divya,lead_2,Licence 2379
+J1281,1,2026-06-09,6200 Travel,1457.79,Manual,goran,lead_2,Travel claim 4398
+J1281,2,2026-06-09,2000 Accounts Payable,-1457.79,Manual,goran,lead_2,Travel claim 4398
+J1282,1,2026-06-09,6200 Travel,4660.26,Integration,integration,auto,Travel claim 4950
+J1282,2,2026-06-09,2000 Accounts Payable,-4660.26,Integration,integration,auto,Travel claim 4950
+J1283,1,2026-06-09,6600 Legal Fees,19963.65,Manual,asha,lead_2,Legal work 6363
+J1283,2,2026-06-09,2100 Accrued Liabilities,-19963.65,Manual,asha,lead_2,Legal work 6363
+J1284,1,2026-06-09,6500 Marketing,20792.79,Manual,emil,lead_1,Campaign 4674
+J1284,2,2026-06-09,2000 Accounts Payable,-20792.79,Manual,emil,lead_1,Campaign 4674
+J1285,1,2026-06-09,6500 Marketing,7410.94,Manual,emil,lead_2,
+J1285,2,2026-06-09,2000 Accounts Payable,-7410.94,Manual,emil,lead_2,
+J1286,1,2026-06-09,6900 Office Costs,2223.11,Manual,goran,lead_2,Office order 2884
+J1286,2,2026-06-09,2000 Accounts Payable,-2223.11,Manual,goran,lead_2,Office order 2884
+J1287,1,2026-06-09,6900 Office Costs,1572.89,Manual,treasury,lead_2,Bank fees
+J1287,2,2026-06-09,1000 Cash,-1572.89,Manual,treasury,lead_2,Bank fees
+J1288,1,2026-06-09,1200 Accounts Receivable,29697.79,Integration,integration,auto,Billing 70300
+J1288,2,2026-06-09,4100 Services Revenue,-29697.79,Integration,integration,auto,Billing 70300
+J1289,1,2026-06-09,6500 Marketing,61693.63,Manual,emil,lead_1,Campaign 4470
+J1289,2,2026-06-09,2000 Accounts Payable,-61693.63,Manual,emil,lead_1,Campaign 4470
+J1290,1,2026-06-09,1200 Accounts Receivable,18085.25,Integration,integration,auto,Billing 40448
+J1290,2,2026-06-09,4100 Services Revenue,-18085.25,Integration,integration,auto,Billing 40448
+J1291,1,2026-06-09,6100 Salaries,70384.11,Manual,bruno,lead_2,Payroll 4704
+J1291,2,2026-06-09,2100 Accrued Liabilities,-70384.11,Manual,bruno,lead_2,Payroll 4704
+J1292,1,2026-06-09,6100 Salaries,64356.32,Manual,bruno,lead_2,Payroll 1584
+J1292,2,2026-06-09,2100 Accrued Liabilities,-64356.32,Manual,bruno,lead_2,Payroll 1584
+J1293,1,2026-06-09,6200 Travel,2487.95,Manual,chen,lead_1,Travel claim 6738
+J1293,2,2026-06-09,2000 Accounts Payable,-2487.95,Manual,chen,lead_1,Travel claim 6738
+J1294,1,2026-06-09,5000 Cost of Sales,106274.26,Manual,hana,lead_1,Supplier invoice 6379
+J1294,2,2026-06-09,2000 Accounts Payable,-106274.26,Manual,hana,lead_1,Supplier invoice 6379
+J1295,1,2026-06-09,6300 Software,19856.37,Integration,integration,auto,Licence 5389
+J1295,2,2026-06-09,2000 Accounts Payable,-19856.37,Integration,integration,auto,Licence 5389
+J1296,1,2026-06-09,6700 Training,889.78,Manual,chen,lead_2,Training 3067
+J1296,2,2026-06-09,2000 Accounts Payable,-889.78,Manual,chen,lead_2,Training 3067
+J1297,1,2026-06-09,6100 Salaries,65164.35,Manual,bruno,lead_2,Payroll 3178
+J1297,2,2026-06-09,2100 Accrued Liabilities,-65164.35,Manual,bruno,lead_2,Payroll 3178
+J1298,1,2026-06-09,6300 Software,18263.23,Manual,hana,lead_2,Licence 3255
+J1298,2,2026-06-09,2000 Accounts Payable,-18263.23,Manual,hana,lead_2,Licence 3255
+J1299,1,2026-06-10,1200 Accounts Receivable,10228.92,Integration,integration,auto,Billing 92911
+J1299,2,2026-06-10,4100 Services Revenue,-10228.92,Integration,integration,auto,Billing 92911
+J1300,1,2026-06-10,5000 Cost of Sales,108558.76,Manual,hana,lead_1,Supplier invoice 6796
+J1300,2,2026-06-10,2000 Accounts Payable,-108558.76,Manual,hana,lead_1,Supplier invoice 6796
+J1301,1,2026-06-10,6100 Salaries,86860.63,Manual,emil,lead_1,Payroll 5799
+J1301,2,2026-06-10,2100 Accrued Liabilities,-86860.63,Manual,emil,lead_1,Payroll 5799
+J1302,1,2026-06-10,6600 Legal Fees,10005.13,Manual,asha,lead_2,Legal work 5737
+J1302,2,2026-06-10,2100 Accrued Liabilities,-10005.13,Manual,asha,lead_2,Legal work 5737
+J1303,1,2026-06-10,6300 Software,15401.24,Integration,integration,auto,Licence 7260
+J1303,2,2026-06-10,2000 Accounts Payable,-15401.24,Integration,integration,auto,Licence 7260
+J1304,1,2026-06-10,1200 Accounts Receivable,15436.13,Integration,integration,auto,Billing 82338
+J1304,2,2026-06-10,4000 Product Revenue,-15436.13,Integration,integration,auto,Billing 82338
+J1305,1,2026-06-10,1200 Accounts Receivable,41195.24,Integration,integration,auto,Billing 17778
+J1305,2,2026-06-10,4000 Product Revenue,-41195.24,Integration,integration,auto,Billing 17778
+J1306,1,2026-06-10,1200 Accounts Receivable,75552.28,Integration,integration,auto,Billing 36914
+J1306,2,2026-06-10,4100 Services Revenue,-75552.28,Integration,integration,auto,Billing 36914
+J1307,1,2026-06-10,6600 Legal Fees,7691.19,Manual,asha,lead_1,Legal work 1858
+J1307,2,2026-06-10,2100 Accrued Liabilities,-7691.19,Manual,asha,lead_1,Legal work 1858
+J1308,1,2026-06-10,1200 Accounts Receivable,56853.27,Integration,integration,auto,Billing 10552
+J1308,2,2026-06-10,4000 Product Revenue,-56853.27,Integration,integration,auto,Billing 10552
+J1309,1,2026-06-10,6900 Office Costs,2305.73,Integration,integration,auto,Office order 5059
+J1309,2,2026-06-10,2000 Accounts Payable,-2305.73,Integration,integration,auto,Office order 5059
+J1310,1,2026-06-10,6600 Legal Fees,22285.08,Manual,asha,lead_1,Legal work 7329
+J1310,2,2026-06-10,2100 Accrued Liabilities,-22285.08,Manual,asha,lead_1,Legal work 7329
+J1311,1,2026-06-10,6500 Marketing,15586.21,Integration,integration,auto,Campaign 6100
+J1311,2,2026-06-10,2000 Accounts Payable,-15586.21,Integration,integration,auto,Campaign 6100
+J1312,1,2026-06-10,6400 Rent,45291.31,Integration,integration,auto,Rent 3784
+J1312,2,2026-06-10,2000 Accounts Payable,-45291.31,Integration,integration,auto,Rent 3784
+J1313,1,2026-06-10,6700 Training,1470.42,Integration,integration,auto,Training 2056
+J1313,2,2026-06-10,2000 Accounts Payable,-1470.42,Integration,integration,auto,Training 2056
+J1314,1,2026-06-10,6100 Salaries,70787.8,Manual,bruno,lead_1,Payroll 2361
+J1314,2,2026-06-10,2100 Accrued Liabilities,-70787.8,Manual,bruno,lead_1,Payroll 2361
+J1315,1,2026-06-10,6300 Software,25301.94,Integration,integration,auto,Licence 9329
+J1315,2,2026-06-10,2000 Accounts Payable,-25301.94,Integration,integration,auto,Licence 9329
+J1316,1,2026-06-10,6200 Travel,1309.89,Manual,chen,lead_1,Travel claim 1321
+J1316,2,2026-06-10,2000 Accounts Payable,-1309.89,Manual,chen,lead_1,Travel claim 1321
+J1317,1,2026-06-10,6900 Office Costs,812.48,Integration,integration,auto,Office order 5634
+J1317,2,2026-06-10,2000 Accounts Payable,-812.48,Integration,integration,auto,Office order 5634
+J1318,1,2026-06-10,6200 Travel,2029.3,Manual,goran,lead_2,Travel claim 7262
+J1318,2,2026-06-10,2000 Accounts Payable,-2029.3,Manual,goran,lead_2,Travel claim 7262
+J1319,1,2026-06-10,6200 Travel,3291.72,Manual,goran,lead_1,Travel claim 6692
+J1319,2,2026-06-10,2000 Accounts Payable,-3291.72,Manual,goran,lead_1,Travel claim 6692
+J1320,1,2026-06-10,6500 Marketing,36158.25,Manual,emil,lead_1,Campaign 2056
+J1320,2,2026-06-10,2000 Accounts Payable,-36158.25,Manual,emil,lead_1,Campaign 2056
+J1321,1,2026-06-10,6200 Travel,1728.35,Integration,integration,auto,Travel claim 6755
+J1321,2,2026-06-10,2000 Accounts Payable,-1728.35,Integration,integration,auto,Travel claim 6755
+J1322,1,2026-06-10,5000 Cost of Sales,71649.28,Integration,integration,auto,Supplier invoice 8938
+J1322,2,2026-06-10,2000 Accounts Payable,-71649.28,Integration,integration,auto,Supplier invoice 8938
+J1323,1,2026-06-10,6200 Travel,2550.41,Manual,chen,lead_1,Travel claim 9535
+J1323,2,2026-06-10,2000 Accounts Payable,-2550.41,Manual,chen,lead_1,Travel claim 9535
+J1324,1,2026-06-10,6900 Office Costs,299.11,Manual,goran,lead_1,Office order 3152
+J1324,2,2026-06-10,2000 Accounts Payable,-299.11,Manual,goran,lead_1,Office order 3152
+J1325,1,2026-06-10,6900 Office Costs,1099.52,Integration,integration,auto,Office order 1535
+J1325,2,2026-06-10,2000 Accounts Payable,-1099.52,Integration,integration,auto,Office order 1535
+J1326,1,2026-06-10,6200 Travel,2920.42,Integration,integration,auto,Travel claim 5434
+J1326,2,2026-06-10,2000 Accounts Payable,-2920.42,Integration,integration,auto,Travel claim 5434
+J1327,1,2026-06-10,6900 Office Costs,1247.98,Integration,integration,auto,Office order 4565
+J1327,2,2026-06-10,2000 Accounts Payable,-1247.98,Integration,integration,auto,Office order 4565
+J1328,1,2026-06-10,6600 Legal Fees,8921.5,Manual,farah,lead_2,Legal work 4848
+J1328,2,2026-06-10,2100 Accrued Liabilities,-8921.5,Manual,farah,lead_2,Legal work 4848
+J1329,1,2026-06-10,6400 Rent,47276.22,Manual,farah,lead_2,Rent 3543
+J1329,2,2026-06-10,2000 Accounts Payable,-47276.22,Manual,farah,lead_2,Rent 3543
+J1330,1,2026-06-10,1200 Accounts Receivable,26796.11,Integration,integration,auto,Billing 98526
+J1330,2,2026-06-10,4000 Product Revenue,-26796.11,Integration,integration,auto,Billing 98526
+J1331,1,2026-06-10,5000 Cost of Sales,98140.73,Manual,hana,lead_2,Supplier invoice 8655
+J1331,2,2026-06-10,2000 Accounts Payable,-98140.73,Manual,hana,lead_2,Supplier invoice 8655
+J1332,1,2026-06-10,6300 Software,8986.36,Manual,hana,lead_1,Licence site A
+J1332,2,2026-06-10,2000 Accounts Payable,-8986.36,Manual,hana,lead_1,Licence site A
+J1333,1,2026-06-10,6900 Office Costs,434.8,Integration,integration,auto,Office order 4617
+J1333,2,2026-06-10,2000 Accounts Payable,-434.8,Integration,integration,auto,Office order 4617
+J1334,1,2026-06-10,6700 Training,2842.39,Manual,chen,lead_1,Supplier invoice 1657
+J1334,2,2026-06-10,2000 Accounts Payable,-2842.39,Manual,chen,lead_1,Supplier invoice 1657
+J1335,1,2026-06-10,1200 Accounts Receivable,23093.52,Manual,hana,lead_2,Billing correction 8913
+J1335,2,2026-06-10,4000 Product Revenue,-23093.52,Manual,hana,lead_2,Billing correction 8913
+J1336,1,2026-06-10,6300 Software,8986.36,Manual,hana,lead_1,Licence site B
+J1336,2,2026-06-10,2000 Accounts Payable,-8986.36,Manual,hana,lead_1,Licence site B
+J1337,1,2026-06-10,1200 Accounts Receivable,16946.85,Integration,integration,auto,Billing 73907
+J1337,2,2026-06-10,4100 Services Revenue,-16946.85,Integration,integration,auto,Billing 73907
+J1338,1,2026-06-10,6700 Training,4289.18,Integration,integration,auto,Training 3314
+J1338,2,2026-06-10,2000 Accounts Payable,-4289.18,Integration,integration,auto,Training 3314
+J1339,1,2026-06-10,6800 Utilities,5198.04,Integration,integration,auto,Utilities 1783
+J1339,2,2026-06-10,2000 Accounts Payable,-5198.04,Integration,integration,auto,Utilities 1783
+J1340,1,2026-06-10,6700 Training,11204.11,Manual,chen,lead_1,Training 4616
+J1340,2,2026-06-10,2000 Accounts Payable,-11204.11,Manual,chen,lead_1,Training 4616
+J1341,1,2026-06-10,1200 Accounts Receivable,41253.27,Integration,integration,auto,Billing 94053
+J1341,2,2026-06-10,4000 Product Revenue,-41253.27,Integration,integration,auto,Billing 94053
+J1342,1,2026-06-10,6500 Marketing,9420.47,Manual,emil,lead_2,Campaign 7515
+J1342,2,2026-06-10,2000 Accounts Payable,-9420.47,Manual,emil,lead_2,Campaign 7515
+J1343,1,2026-06-10,5000 Cost of Sales,127450.15,Manual,asha,lead_2,Supplier invoice 5874
+J1343,2,2026-06-10,2000 Accounts Payable,-127450.15,Manual,asha,lead_2,Supplier invoice 5874
+J1344,1,2026-06-10,6800 Utilities,4513.97,Manual,asha,lead_1,Utilities 9653
+J1344,2,2026-06-10,2000 Accounts Payable,-4513.97,Manual,asha,lead_1,Utilities 9653
+J1345,1,2026-06-10,6600 Legal Fees,10105.59,Manual,farah,lead_2,Legal work 9855
+J1345,2,2026-06-10,2100 Accrued Liabilities,-10105.59,Manual,farah,lead_2,Legal work 9855
+J1346,1,2026-06-10,6600 Legal Fees,4850.47,Integration,integration,auto,Legal work 4316
+J1346,2,2026-06-10,2100 Accrued Liabilities,-4850.47,Integration,integration,auto,Legal work 4316
+J1347,1,2026-06-10,6600 Legal Fees,38034.96,Manual,asha,lead_1,Legal work 8107
+J1347,2,2026-06-10,2100 Accrued Liabilities,-38034.96,Manual,asha,lead_1,Legal work 8107
+J1348,1,2026-06-10,6700 Training,1497.76,Manual,chen,lead_2,Training 4896
+J1348,2,2026-06-10,2000 Accounts Payable,-1497.76,Manual,chen,lead_2,Training 4896
+J1349,1,2026-06-11,6800 Utilities,6357.37,Integration,integration,auto,Utilities 8608
+J1349,2,2026-06-11,2000 Accounts Payable,-6357.37,Integration,integration,auto,Utilities 8608
+J1350,1,2026-06-11,6900 Office Costs,14858.47,Manual,goran,lead_1,Office order 8380
+J1350,2,2026-06-11,2000 Accounts Payable,-14858.47,Manual,goran,lead_1,Office order 8380
+J1351,1,2026-06-11,6100 Salaries,72381.69,Manual,bruno,lead_1,Payroll 5173
+J1351,2,2026-06-11,2100 Accrued Liabilities,-72381.69,Manual,bruno,lead_1,Payroll 5173
+J1352,1,2026-06-11,1200 Accounts Receivable,19887.13,Integration,integration,auto,Billing 41023
+J1352,2,2026-06-11,4000 Product Revenue,-19887.13,Integration,integration,auto,Billing 41023
+J1353,1,2026-06-11,5000 Cost of Sales,83282.22,Manual,hana,lead_1,Supplier invoice 5179
+J1353,2,2026-06-11,2000 Accounts Payable,-83282.22,Manual,hana,lead_1,Supplier invoice 5179
+J1354,1,2026-06-11,6500 Marketing,23068.28,Manual,emil,lead_2,Campaign 2866
+J1354,2,2026-06-11,2000 Accounts Payable,-23068.28,Manual,emil,lead_2,Campaign 2866
+J1355,1,2026-06-11,6900 Office Costs,2212.3,Manual,divya,lead_2,Office order 5316
+J1355,2,2026-06-11,2000 Accounts Payable,-2212.3,Manual,divya,lead_2,Office order 5316
+J1356,1,2026-06-11,6200 Travel,4673.89,Manual,ivan,lead_1,Travel claim 5739
+J1356,2,2026-06-11,2000 Accounts Payable,-4673.89,Manual,ivan,lead_1,Travel claim 5739
+J1357,1,2026-06-11,6900 Office Costs,247.12,Manual,divya,lead_1,Office order 4022
+J1357,2,2026-06-11,2000 Accounts Payable,-247.12,Manual,divya,lead_1,Office order 4022
+J1358,1,2026-06-11,6900 Office Costs,39218.9,Manual,goran,lead_1,Office order 9416
+J1358,2,2026-06-11,2000 Accounts Payable,-39218.9,Manual,goran,lead_1,Office order 9416
+J1359,1,2026-06-11,6100 Salaries,112925.93,Manual,bruno,lead_2,Payroll 8876
+J1359,2,2026-06-11,2100 Accrued Liabilities,-112925.93,Manual,bruno,lead_2,Payroll 8876
+J1360,1,2026-06-11,6100 Salaries,75481.81,Manual,bruno,lead_2,Payroll 6516
+J1360,2,2026-06-11,2100 Accrued Liabilities,-75481.81,Manual,bruno,lead_2,Payroll 6516
+J1361,1,2026-06-11,5000 Cost of Sales,68371.44,Manual,asha,lead_2,Supplier invoice 8060
+J1361,2,2026-06-11,2000 Accounts Payable,-68371.44,Manual,asha,lead_2,Supplier invoice 8060
+J1362,1,2026-06-11,6200 Travel,1319.42,Manual,chen,lead_2,Travel claim 7010
+J1362,2,2026-06-11,2000 Accounts Payable,-1319.42,Manual,chen,lead_2,Travel claim 7010
+J1363,1,2026-06-11,6700 Training,1998.6,Manual,chen,lead_1,Training 5993
+J1363,2,2026-06-11,2000 Accounts Payable,-1998.6,Manual,chen,lead_1,Training 5993
+J1364,1,2026-06-11,6700 Training,1349.75,Manual,chen,lead_1,Training 2530
+J1364,2,2026-06-11,2000 Accounts Payable,-1349.75,Manual,chen,lead_1,Training 2530
+J1365,1,2026-06-11,6200 Travel,8290.32,Manual,goran,lead_1,Travel claim 6301
+J1365,2,2026-06-11,2000 Accounts Payable,-8290.32,Manual,goran,lead_1,Travel claim 6301
+J1366,1,2026-06-11,6600 Legal Fees,41067.48,Integration,integration,auto,Legal work 3759
+J1366,2,2026-06-11,2100 Accrued Liabilities,-41067.48,Integration,integration,auto,Legal work 3759
+J1367,1,2026-06-11,1200 Accounts Receivable,18896.29,Integration,integration,auto,Billing 64028
+J1367,2,2026-06-11,4100 Services Revenue,-18896.29,Integration,integration,auto,Billing 64028
+J1368,1,2026-06-11,1200 Accounts Receivable,87885.06,Integration,integration,auto,Billing 20672
+J1368,2,2026-06-11,4000 Product Revenue,-87885.06,Integration,integration,auto,Billing 20672
+J1369,1,2026-06-11,6200 Travel,1150.74,Manual,ivan,lead_1,Travel claim 5404
+J1369,2,2026-06-11,2000 Accounts Payable,-1150.74,Manual,ivan,lead_1,Travel claim 5404
+J1370,1,2026-06-11,5000 Cost of Sales,76020.77,Integration,integration,auto,Supplier invoice 7653
+J1370,2,2026-06-11,2000 Accounts Payable,-76020.77,Integration,integration,auto,Supplier invoice 7653
+J1371,1,2026-06-11,6500 Marketing,31304.61,Integration,integration,auto,Campaign 1062
+J1371,2,2026-06-11,2000 Accounts Payable,-31304.61,Integration,integration,auto,Campaign 1062
+J1372,1,2026-06-11,6800 Utilities,2639.29,Manual,asha,lead_2,Utilities 1033
+J1372,2,2026-06-11,2000 Accounts Payable,-2639.29,Manual,asha,lead_2,Utilities 1033
+J1373,1,2026-06-11,1200 Accounts Receivable,43938.41,Integration,integration,auto,Billing 34861
+J1373,2,2026-06-11,4100 Services Revenue,-43938.41,Integration,integration,auto,Billing 34861
+J1374,1,2026-06-11,6100 Salaries,83224.85,Manual,bruno,lead_1,Payroll 7615
+J1374,2,2026-06-11,2100 Accrued Liabilities,-83224.85,Manual,bruno,lead_1,Payroll 7615
+J1375,1,2026-06-11,1200 Accounts Receivable,15802.6,Manual,hana,lead_1,Billing correction 1685
+J1375,2,2026-06-11,4100 Services Revenue,-15802.6,Manual,hana,lead_1,Billing correction 1685
+J1376,1,2026-06-11,6800 Utilities,3428.06,Manual,asha,lead_1,Utilities 9849
+J1376,2,2026-06-11,2000 Accounts Payable,-3428.06,Manual,asha,lead_1,Utilities 9849
+J1377,1,2026-06-11,6900 Office Costs,3138.24,Integration,integration,auto,Office order 1321
+J1377,2,2026-06-11,2000 Accounts Payable,-3138.24,Integration,integration,auto,Office order 1321
+J1378,1,2026-06-11,6200 Travel,8825.36,Manual,goran,lead_2,Travel claim 1861
+J1378,2,2026-06-11,2000 Accounts Payable,-8825.36,Manual,goran,lead_2,Travel claim 1861
+J1379,1,2026-06-11,5000 Cost of Sales,42005.33,Manual,asha,lead_2,Supplier invoice 7387
+J1379,2,2026-06-11,2000 Accounts Payable,-42005.33,Manual,asha,lead_2,Supplier invoice 7387
+J1380,1,2026-06-11,6900 Office Costs,580.59,Integration,integration,auto,Office order 9916
+J1380,2,2026-06-11,2000 Accounts Payable,-580.59,Integration,integration,auto,Office order 9916
+J1381,1,2026-06-11,6100 Salaries,80024.76,Manual,emil,lead_1,Payroll 3290
+J1381,2,2026-06-11,2100 Accrued Liabilities,-80024.76,Manual,emil,lead_1,Payroll 3290
+J1382,1,2026-06-11,6100 Salaries,88789.27,Manual,bruno,lead_1,Payroll 8683
+J1382,2,2026-06-11,2100 Accrued Liabilities,-88789.27,Manual,bruno,lead_1,Payroll 8683
+J1383,1,2026-06-11,6400 Rent,44045.92,Integration,integration,auto,Rent 5852
+J1383,2,2026-06-11,2000 Accounts Payable,-44045.92,Integration,integration,auto,Rent 5852
+J1384,1,2026-06-11,6500 Marketing,11689.9,Integration,integration,auto,Campaign 7074
+J1384,2,2026-06-11,2000 Accounts Payable,-11689.9,Integration,integration,auto,Campaign 7074
+J1385,1,2026-06-11,6300 Software,11078.27,Manual,hana,lead_1,Licence 6527
+J1385,2,2026-06-11,2000 Accounts Payable,-11078.27,Manual,hana,lead_1,Licence 6527
+J1386,1,2026-06-11,5000 Cost of Sales,128412.28,Manual,hana,lead_1,Supplier invoice 3219
+J1386,2,2026-06-11,2000 Accounts Payable,-128412.28,Manual,hana,lead_1,Supplier invoice 3219
+J1387,1,2026-06-11,6200 Travel,2802.12,Manual,ivan,lead_1,Travel claim 6244
+J1387,2,2026-06-11,2000 Accounts Payable,-2802.12,Manual,ivan,lead_1,Travel claim 6244
+J1388,1,2026-06-11,6300 Software,8579.35,Manual,hana,lead_1,Licence 8068
+J1388,2,2026-06-11,2000 Accounts Payable,-8579.35,Manual,hana,lead_1,Licence 8068
+J1389,1,2026-06-11,6200 Travel,2564.99,Manual,chen,lead_1,Inv 5702
+J1389,2,2026-06-11,2000 Accounts Payable,-2564.99,Manual,chen,lead_1,Inv 5702
+J1390,1,2026-06-11,1200 Accounts Receivable,12410.32,Integration,integration,auto,Billing 31813
+J1390,2,2026-06-11,4100 Services Revenue,-12410.32,Integration,integration,auto,Billing 31813
+J1391,1,2026-06-11,6300 Software,10960.38,Integration,integration,auto,Licence 2093
+J1391,2,2026-06-11,2000 Accounts Payable,-10960.38,Integration,integration,auto,Licence 2093
+J1392,1,2026-06-11,6300 Software,11201.57,Manual,divya,lead_1,Licence 3658
+J1392,2,2026-06-11,2000 Accounts Payable,-11201.57,Manual,divya,lead_1,Licence 3658
+J1393,1,2026-06-11,6100 Salaries,78162.84,Manual,bruno,lead_2,Payroll 7808
+J1393,2,2026-06-11,2100 Accrued Liabilities,-78162.84,Manual,bruno,lead_2,Payroll 7808
+J1394,1,2026-06-11,6200 Travel,3382.34,Integration,integration,auto,Travel claim 1815
+J1394,2,2026-06-11,2000 Accounts Payable,-3382.34,Integration,integration,auto,Travel claim 1815
+J1395,1,2026-06-11,6100 Salaries,82979.3,Manual,bruno,lead_1,Payroll 4972
+J1395,2,2026-06-11,2100 Accrued Liabilities,-82979.3,Manual,bruno,lead_1,Payroll 4972
+J1396,1,2026-06-11,6200 Travel,824.78,Manual,goran,lead_2,Travel claim 1307
+J1396,2,2026-06-11,2000 Accounts Payable,-824.78,Manual,goran,lead_2,Travel claim 1307
+J1397,1,2026-06-11,1200 Accounts Receivable,22993.4,Integration,integration,auto,Billing 50005
+J1397,2,2026-06-11,4100 Services Revenue,-22993.4,Integration,integration,auto,Billing 50005
+J1398,1,2026-06-11,6600 Legal Fees,6013.25,Integration,integration,auto,Legal work 9428
+J1398,2,2026-06-11,2100 Accrued Liabilities,-6013.25,Integration,integration,auto,Legal work 9428
+J1399,1,2026-06-11,1200 Accounts Receivable,21595.69,Integration,integration,auto,Billing 33328
+J1399,2,2026-06-11,4000 Product Revenue,-21595.69,Integration,integration,auto,Billing 33328
+J1400,1,2026-06-12,6600 Legal Fees,11761.18,Integration,integration,auto,Legal work 5090
+J1400,2,2026-06-12,2100 Accrued Liabilities,-11761.18,Integration,integration,auto,Legal work 5090
+J1401,1,2026-06-12,1200 Accounts Receivable,16841.54,Integration,integration,auto,Billing 64237
+J1401,2,2026-06-12,4000 Product Revenue,-16841.54,Integration,integration,auto,Billing 64237
+J1402,1,2026-06-12,6600 Legal Fees,13302.51,Manual,asha,lead_1,Legal work 3525
+J1402,2,2026-06-12,2100 Accrued Liabilities,-13302.51,Manual,asha,lead_1,Legal work 3525
+J1403,1,2026-06-12,6900 Office Costs,6107.35,Integration,integration,auto,Office order 5792
+J1403,2,2026-06-12,2000 Accounts Payable,-6107.35,Integration,integration,auto,Office order 5792
+J1404,1,2026-06-12,1200 Accounts Receivable,36251.72,Integration,integration,auto,Billing 52226
+J1404,2,2026-06-12,4100 Services Revenue,-36251.72,Integration,integration,auto,Billing 52226
+J1405,1,2026-06-12,6900 Office Costs,4436.82,Integration,integration,auto,Office order 8844
+J1405,2,2026-06-12,2000 Accounts Payable,-4436.82,Integration,integration,auto,Office order 8844
+J1406,1,2026-06-12,6400 Rent,46740.08,Manual,farah,lead_1,Rent 8612
+J1406,2,2026-06-12,2000 Accounts Payable,-46740.08,Manual,farah,lead_1,Rent 8612
+J1407,1,2026-06-12,6500 Marketing,18078.34,Manual,emil,lead_2,Campaign 4611
+J1407,2,2026-06-12,2000 Accounts Payable,-18078.34,Manual,emil,lead_2,Campaign 4611
+J1408,1,2026-06-12,6100 Salaries,88166.45,Manual,bruno,lead_2,Payroll 6439
+J1408,2,2026-06-12,2100 Accrued Liabilities,-88166.45,Manual,bruno,lead_2,Payroll 6439
+J1409,1,2026-06-12,1200 Accounts Receivable,42798.99,Integration,integration,auto,Billing 71064
+J1409,2,2026-06-12,4000 Product Revenue,-42798.99,Integration,integration,auto,Billing 71064
+J1410,1,2026-06-12,6800 Utilities,5972.16,Integration,integration,auto,Utilities 4043
+J1410,2,2026-06-12,2000 Accounts Payable,-5972.16,Integration,integration,auto,Utilities 4043
+J1411,1,2026-06-12,6100 Salaries,98558.13,Integration,integration,auto,Payroll 7587
+J1411,2,2026-06-12,2100 Accrued Liabilities,-98558.13,Integration,integration,auto,Payroll 7587
+J1412,1,2026-06-12,6700 Training,1173.94,Manual,chen,lead_1,Training 1008
+J1412,2,2026-06-12,2000 Accounts Payable,-1173.94,Manual,chen,lead_1,Training 1008
+J1413,1,2026-06-12,1200 Accounts Receivable,49272.83,Manual,hana,lead_1,Billing correction 9959
+J1413,2,2026-06-12,4000 Product Revenue,-49272.83,Manual,hana,lead_1,Billing correction 9959
+J1414,1,2026-06-12,6400 Rent,47581.96,Manual,farah,lead_1,Rent 1837
+J1414,2,2026-06-12,2000 Accounts Payable,-47581.96,Manual,farah,lead_1,Rent 1837
+J1415,1,2026-06-12,6200 Travel,2976.22,Manual,goran,lead_2,
+J1415,2,2026-06-12,2000 Accounts Payable,-2976.22,Manual,goran,lead_2,
+J1416,1,2026-06-12,6300 Software,11100.06,Integration,integration,auto,Licence 5593
+J1416,2,2026-06-12,2000 Accounts Payable,-11100.06,Integration,integration,auto,Licence 5593
+J1417,1,2026-06-12,6500 Marketing,153972.07,Integration,integration,auto,Campaign 3518
+J1417,2,2026-06-12,2000 Accounts Payable,-153972.07,Integration,integration,auto,Campaign 3518
+J1418,1,2026-06-12,6400 Rent,42371.0,Integration,integration,auto,Rent 7818
+J1418,2,2026-06-12,2000 Accounts Payable,-42371.0,Integration,integration,auto,Rent 7818
+J1419,1,2026-06-12,6100 Salaries,122736.81,Integration,integration,auto,Payroll 4896
+J1419,2,2026-06-12,2100 Accrued Liabilities,-122736.81,Integration,integration,auto,Payroll 4896
+J1420,1,2026-06-12,6700 Training,2441.74,Integration,integration,auto,Training 7327
+J1420,2,2026-06-12,2000 Accounts Payable,-2441.74,Integration,integration,auto,Training 7327
+J1421,1,2026-06-12,5000 Cost of Sales,118633.44,Manual,asha,lead_1,Supplier invoice 7715
+J1421,2,2026-06-12,2000 Accounts Payable,-118633.44,Manual,asha,lead_1,Supplier invoice 7715
+J1422,1,2026-06-12,6500 Marketing,44163.79,Manual,emil,lead_2,Campaign 9730
+J1422,2,2026-06-12,2000 Accounts Payable,-44163.79,Manual,emil,lead_2,Campaign 9730
+J1423,1,2026-06-12,6900 Office Costs,867.09,Manual,goran,lead_1,Office order 1037
+J1423,2,2026-06-12,2000 Accounts Payable,-867.09,Manual,goran,lead_1,Office order 1037
+J1424,1,2026-06-12,6200 Travel,49401.53,Manual,chen,lead_1,Travel claim 3044
+J1424,2,2026-06-12,2000 Accounts Payable,-49401.53,Manual,chen,lead_1,Travel claim 3044
+J1425,1,2026-06-12,6100 Salaries,95570.42,Manual,emil,lead_1,Payroll 7635
+J1425,2,2026-06-12,2100 Accrued Liabilities,-95570.42,Manual,emil,lead_1,Payroll 7635
+J1426,1,2026-06-12,6200 Travel,18326.27,Integration,integration,auto,Travel claim 2334
+J1426,2,2026-06-12,2000 Accounts Payable,-18326.27,Integration,integration,auto,Travel claim 2334
+J1427,1,2026-06-12,6300 Software,20374.48,Manual,hana,lead_1,Licence 8655
+J1427,2,2026-06-12,2000 Accounts Payable,-20374.48,Manual,hana,lead_1,Licence 8655
+J1428,1,2026-06-12,6500 Marketing,44052.33,Manual,emil,lead_2,Campaign 1857
+J1428,2,2026-06-12,2000 Accounts Payable,-44052.33,Manual,emil,lead_2,Campaign 1857
+J1429,1,2026-06-12,6400 Rent,42032.48,Integration,integration,auto,Rent 5063
+J1429,2,2026-06-12,2000 Accounts Payable,-42032.48,Integration,integration,auto,Rent 5063
+J1430,1,2026-06-12,6400 Rent,48081.82,Integration,integration,auto,Rent 2716
+J1430,2,2026-06-12,2000 Accounts Payable,-48081.82,Integration,integration,auto,Rent 2716
+J1431,1,2026-06-12,6600 Legal Fees,15552.06,Integration,integration,auto,Legal work 8022
+J1431,2,2026-06-12,2100 Accrued Liabilities,-15552.06,Integration,integration,auto,Legal work 8022
+J1432,1,2026-06-12,1200 Accounts Receivable,22248.2,Integration,integration,auto,Billing 44799
+J1432,2,2026-06-12,4100 Services Revenue,-22248.2,Integration,integration,auto,Billing 44799
+J1433,1,2026-06-12,1200 Accounts Receivable,41186.51,Integration,integration,auto,Billing 22037
+J1433,2,2026-06-12,4000 Product Revenue,-41186.51,Integration,integration,auto,Billing 22037
+J1434,1,2026-06-13,1200 Accounts Receivable,81789.56,Integration,integration,auto,Billing 30333
+J1434,2,2026-06-13,4000 Product Revenue,-81789.56,Integration,integration,auto,Billing 30333
+J1435,1,2026-06-13,6200 Travel,4553.72,Integration,integration,auto,Travel claim 4326
+J1435,2,2026-06-13,2000 Accounts Payable,-4553.72,Integration,integration,auto,Travel claim 4326
+J1436,1,2026-06-13,6200 Travel,7745.8,Integration,integration,auto,Travel claim 6225
+J1436,2,2026-06-13,2000 Accounts Payable,-7745.8,Integration,integration,auto,Travel claim 6225
+J1437,1,2026-06-13,1200 Accounts Receivable,16012.44,Integration,integration,auto,Billing 44777
+J1437,2,2026-06-13,4100 Services Revenue,-16012.44,Integration,integration,auto,Billing 44777
+J1438,1,2026-06-13,6200 Travel,1833.84,Integration,integration,auto,Travel claim 1648
+J1438,2,2026-06-13,2000 Accounts Payable,-1833.84,Integration,integration,auto,Travel claim 1648
+J1439,1,2026-06-13,1200 Accounts Receivable,42630.33,Integration,integration,auto,Billing 51518
+J1439,2,2026-06-13,4000 Product Revenue,-42630.33,Integration,integration,auto,Billing 51518
+J1440,1,2026-06-13,6300 Software,11912.02,Integration,integration,auto,Licence 1623
+J1440,2,2026-06-13,2000 Accounts Payable,-11912.02,Integration,integration,auto,Licence 1623
+J1441,1,2026-06-13,1200 Accounts Receivable,42132.37,Integration,integration,auto,Billing 69584
+J1441,2,2026-06-13,4100 Services Revenue,-42132.37,Integration,integration,auto,Billing 69584
+J1442,1,2026-06-13,5000 Cost of Sales,87565.02,Integration,integration,auto,Supplier invoice 5216
+J1442,2,2026-06-13,2000 Accounts Payable,-87565.02,Integration,integration,auto,Supplier invoice 5216
+J1443,1,2026-06-13,1200 Accounts Receivable,64486.68,Integration,integration,auto,Billing 44499
+J1443,2,2026-06-13,4000 Product Revenue,-64486.68,Integration,integration,auto,Billing 44499
+J1444,1,2026-06-13,1200 Accounts Receivable,26097.7,Integration,integration,auto,Billing 16387
+J1444,2,2026-06-13,4100 Services Revenue,-26097.7,Integration,integration,auto,Billing 16387
+J1445,1,2026-06-13,5000 Cost of Sales,94196.84,Integration,integration,auto,Supplier invoice 8363
+J1445,2,2026-06-13,2000 Accounts Payable,-94196.84,Integration,integration,auto,Supplier invoice 8363
+J1446,1,2026-06-13,5000 Cost of Sales,37227.74,Integration,integration,auto,Supplier invoice 8032
+J1446,2,2026-06-13,2000 Accounts Payable,-37227.74,Integration,integration,auto,Supplier invoice 8032
+J1447,1,2026-06-13,6400 Rent,43983.49,Integration,integration,auto,Rent 2049
+J1447,2,2026-06-13,2000 Accounts Payable,-43983.49,Integration,integration,auto,Rent 2049
+J1448,1,2026-06-13,5000 Cost of Sales,131062.75,Integration,integration,auto,Supplier invoice 3207
+J1448,2,2026-06-13,2000 Accounts Payable,-131062.75,Integration,integration,auto,Supplier invoice 3207
+J1449,1,2026-06-14,1200 Accounts Receivable,11150.09,Integration,integration,auto,Billing 16672
+J1449,2,2026-06-14,4000 Product Revenue,-11150.09,Integration,integration,auto,Billing 16672
+J1450,1,2026-06-14,5000 Cost of Sales,60842.41,Integration,integration,auto,Supplier invoice 7505
+J1450,2,2026-06-14,2000 Accounts Payable,-60842.41,Integration,integration,auto,Supplier invoice 7505
+J1451,1,2026-06-14,6900 Office Costs,1726.6,Integration,integration,auto,Office order 9928
+J1451,2,2026-06-14,2000 Accounts Payable,-1726.6,Integration,integration,auto,Office order 9928
+J1452,1,2026-06-14,6100 Salaries,85301.98,Integration,integration,auto,Payroll 3387
+J1452,2,2026-06-14,2100 Accrued Liabilities,-85301.98,Integration,integration,auto,Payroll 3387
+J1453,1,2026-06-14,6400 Rent,48357.58,Integration,integration,auto,Rent 9975
+J1453,2,2026-06-14,2000 Accounts Payable,-48357.58,Integration,integration,auto,Rent 9975
+J1454,1,2026-06-14,6500 Marketing,53473.24,Integration,integration,auto,Campaign 1182
+J1454,2,2026-06-14,2000 Accounts Payable,-53473.24,Integration,integration,auto,Campaign 1182
+J1455,1,2026-06-14,6600 Legal Fees,8347.29,Integration,integration,auto,Legal work 3047
+J1455,2,2026-06-14,2100 Accrued Liabilities,-8347.29,Integration,integration,auto,Legal work 3047
+J1456,1,2026-06-14,6800 Utilities,7610.66,Integration,integration,auto,Utilities 4019
+J1456,2,2026-06-14,2000 Accounts Payable,-7610.66,Integration,integration,auto,Utilities 4019
+J1457,1,2026-06-14,1200 Accounts Receivable,36530.56,Integration,integration,auto,Billing 79671
+J1457,2,2026-06-14,4100 Services Revenue,-36530.56,Integration,integration,auto,Billing 79671
+J1458,1,2026-06-14,6600 Legal Fees,33823.64,Integration,integration,auto,Legal work 2652
+J1458,2,2026-06-14,2100 Accrued Liabilities,-33823.64,Integration,integration,auto,Legal work 2652
+J1459,1,2026-06-14,6900 Office Costs,2652.74,Integration,integration,auto,Office order 6309
+J1459,2,2026-06-14,2000 Accounts Payable,-2652.74,Integration,integration,auto,Office order 6309
+J1460,1,2026-06-14,1200 Accounts Receivable,25563.39,Integration,integration,auto,Billing 49629
+J1460,2,2026-06-14,4100 Services Revenue,-25563.39,Integration,integration,auto,Billing 49629
+J1461,1,2026-06-14,6900 Office Costs,967.79,Integration,integration,auto,Office order 6823
+J1461,2,2026-06-14,2000 Accounts Payable,-967.79,Integration,integration,auto,Office order 6823
+J1462,1,2026-06-14,6800 Utilities,12149.27,Integration,integration,auto,Utilities 3981
+J1462,2,2026-06-14,2000 Accounts Payable,-12149.27,Integration,integration,auto,Utilities 3981
+J1463,1,2026-06-14,1200 Accounts Receivable,25631.69,Integration,integration,auto,Billing 30914
+J1463,2,2026-06-14,4000 Product Revenue,-25631.69,Integration,integration,auto,Billing 30914
+J1464,1,2026-06-14,6700 Training,5350.88,Integration,integration,auto,Training 1149
+J1464,2,2026-06-14,2000 Accounts Payable,-5350.88,Integration,integration,auto,Training 1149
+J1465,1,2026-06-14,6800 Utilities,5862.33,Integration,integration,auto,Utilities 6484
+J1465,2,2026-06-14,2000 Accounts Payable,-5862.33,Integration,integration,auto,Utilities 6484
+J1466,1,2026-06-14,6500 Marketing,28471.56,Integration,integration,auto,Campaign 3121
+J1466,2,2026-06-14,2000 Accounts Payable,-28471.56,Integration,integration,auto,Campaign 3121
+J1467,1,2026-06-14,6300 Software,26006.09,Integration,integration,auto,Licence 6999
+J1467,2,2026-06-14,2000 Accounts Payable,-26006.09,Integration,integration,auto,Licence 6999
+J1468,1,2026-06-15,6900 Office Costs,2599.42,Integration,integration,auto,Office order 8569
+J1468,2,2026-06-15,2000 Accounts Payable,-2599.42,Integration,integration,auto,Office order 8569
+J1469,1,2026-06-15,6500 Marketing,14719.07,Manual,emil,emil,Campaign 5951
+J1469,2,2026-06-15,2000 Accounts Payable,-14719.07,Manual,emil,emil,Campaign 5951
+J1470,1,2026-06-15,1200 Accounts Receivable,25267.21,Integration,integration,auto,Billing 42643
+J1470,2,2026-06-15,4000 Product Revenue,-25267.21,Integration,integration,auto,Billing 42643
+J1471,1,2026-06-15,1200 Accounts Receivable,8554.11,Integration,integration,auto,Billing 31167
+J1471,2,2026-06-15,4100 Services Revenue,-8554.11,Integration,integration,auto,Billing 31167
+J1472,1,2026-06-15,1200 Accounts Receivable,12081.01,Integration,integration,auto,Billing 86382
+J1472,2,2026-06-15,4000 Product Revenue,-12081.01,Integration,integration,auto,Billing 86382
+J1473,1,2026-06-15,6800 Utilities,3521.47,Manual,asha,lead_2,Utilities 3437
+J1473,2,2026-06-15,2000 Accounts Payable,-3521.47,Manual,asha,lead_2,Utilities 3437
+J1474,1,2026-06-15,6100 Salaries,80004.05,Manual,bruno,lead_2,Payroll 8673
+J1474,2,2026-06-15,2100 Accrued Liabilities,-80004.05,Manual,bruno,lead_2,Payroll 8673
+J1475,1,2026-06-15,6500 Marketing,95979.09,Integration,integration,auto,Campaign 5349
+J1475,2,2026-06-15,2000 Accounts Payable,-95979.09,Integration,integration,auto,Campaign 5349
+J1476,1,2026-06-15,6200 Travel,1213.03,Integration,integration,auto,Travel claim 9926
+J1476,2,2026-06-15,2000 Accounts Payable,-1213.03,Integration,integration,auto,Travel claim 9926
+J1477,1,2026-06-15,6900 Office Costs,2744.04,Integration,integration,auto,Office order 3637
+J1477,2,2026-06-15,2000 Accounts Payable,-2744.04,Integration,integration,auto,Office order 3637
+J1478,1,2026-06-15,6200 Travel,2029.3,Manual,goran,lead_2,Travel claim 7262
+J1478,2,2026-06-15,2000 Accounts Payable,-2029.3,Manual,goran,lead_2,Travel claim 7262
+J1479,1,2026-06-15,6100 Salaries,103571.6,Integration,integration,auto,Payroll 4972
+J1479,2,2026-06-15,2100 Accrued Liabilities,-103571.6,Integration,integration,auto,Payroll 4972
+J1480,1,2026-06-15,6200 Travel,16750.92,Integration,integration,auto,Travel claim 7229
+J1480,2,2026-06-15,2000 Accounts Payable,-16750.92,Integration,integration,auto,Travel claim 7229
+J1481,1,2026-06-15,6200 Travel,2843.07,Manual,goran,lead_2,Travel claim 1220
+J1481,2,2026-06-15,2000 Accounts Payable,-2843.07,Manual,goran,lead_2,Travel claim 1220
+J1482,1,2026-06-15,6500 Marketing,15747.24,Integration,integration,auto,Campaign 2067
+J1482,2,2026-06-15,2000 Accounts Payable,-15747.24,Integration,integration,auto,Campaign 2067
+J1483,1,2026-06-15,6200 Travel,4802.44,Integration,integration,auto,Travel claim 2992
+J1483,2,2026-06-15,2000 Accounts Payable,-4802.44,Integration,integration,auto,Travel claim 2992
+J1484,1,2026-06-15,1200 Accounts Receivable,21704.02,Manual,hana,lead_2,Billing correction 3978
+J1484,2,2026-06-15,4000 Product Revenue,-21704.02,Manual,hana,lead_2,Billing correction 3978
+J1485,1,2026-06-15,6800 Utilities,4130.44,Integration,integration,auto,Utilities 2790
+J1485,2,2026-06-15,2000 Accounts Payable,-4130.44,Integration,integration,auto,Utilities 2790
+J1486,1,2026-06-15,6400 Rent,46309.19,Manual,farah,lead_1,Rent 8477
+J1486,2,2026-06-15,2000 Accounts Payable,-46309.19,Manual,farah,lead_1,Rent 8477
+J1487,1,2026-06-15,6900 Office Costs,3054.16,Integration,integration,auto,Office order 9786
+J1487,2,2026-06-15,2000 Accounts Payable,-3054.16,Integration,integration,auto,Office order 9786
+J1488,1,2026-06-15,1200 Accounts Receivable,63635.75,Integration,integration,auto,Billing 87341
+J1488,2,2026-06-15,4000 Product Revenue,-63635.75,Integration,integration,auto,Billing 87341
+J1489,1,2026-06-15,6500 Marketing,49268.29,Manual,emil,lead_1,Campaign 1407
+J1489,2,2026-06-15,2000 Accounts Payable,-49268.29,Manual,emil,lead_1,Campaign 1407
+J1490,1,2026-06-15,6700 Training,3018.2,Manual,chen,lead_1,Training 2895
+J1490,2,2026-06-15,2000 Accounts Payable,-3018.2,Manual,chen,lead_1,Training 2895
+J1491,1,2026-06-15,6400 Rent,47292.34,Manual,farah,lead_1,Rent 3255
+J1491,2,2026-06-15,2000 Accounts Payable,-47292.34,Manual,farah,lead_1,Rent 3255
+J1492,1,2026-06-15,6200 Travel,11797.58,Integration,integration,auto,Travel claim 9118
+J1492,2,2026-06-15,2000 Accounts Payable,-11797.58,Integration,integration,auto,Travel claim 9118
+J1493,1,2026-06-15,5000 Cost of Sales,125057.45,Integration,integration,auto,Supplier invoice 1561
+J1493,2,2026-06-15,2000 Accounts Payable,-125057.45,Integration,integration,auto,Supplier invoice 1561
+J1494,1,2026-06-15,6200 Travel,4014.4,Manual,goran,lead_1,Travel claim 5332
+J1494,2,2026-06-15,2000 Accounts Payable,-4014.4,Manual,goran,lead_1,Travel claim 5332
+J1495,1,2026-06-15,6200 Travel,14542.51,Manual,chen,lead_1,Travel claim 8878
+J1495,2,2026-06-15,2000 Accounts Payable,-14542.51,Manual,chen,lead_1,Travel claim 8878
+J1496,1,2026-06-15,6500 Marketing,6644.54,Manual,emil,lead_1,Campaign 7775
+J1496,2,2026-06-15,2000 Accounts Payable,-6644.54,Manual,emil,lead_1,Campaign 7775
+J1497,1,2026-06-15,6900 Office Costs,536.77,Manual,divya,lead_2,Office order 9812
+J1497,2,2026-06-15,2000 Accounts Payable,-536.77,Manual,divya,lead_2,Office order 9812
+J1498,1,2026-06-15,6300 Software,14440.85,Integration,integration,auto,Licence 7008
+J1498,2,2026-06-15,2000 Accounts Payable,-14440.85,Integration,integration,auto,Licence 7008
+J1499,1,2026-06-15,6600 Legal Fees,8259.27,Integration,integration,auto,Legal work 7431
+J1499,2,2026-06-15,2100 Accrued Liabilities,-8259.27,Integration,integration,auto,Legal work 7431
+J1500,1,2026-06-15,1200 Accounts Receivable,26569.79,Integration,integration,auto,Billing 19047
+J1500,2,2026-06-15,4000 Product Revenue,-26569.79,Integration,integration,auto,Billing 19047
+J1501,1,2026-06-15,6400 Rent,45733.44,Integration,integration,auto,Rent 4007
+J1501,2,2026-06-15,2000 Accounts Payable,-45733.44,Integration,integration,auto,Rent 4007
+J1502,1,2026-06-15,6500 Marketing,40198.05,Manual,emil,lead_2,Campaign 9055
+J1502,2,2026-06-15,2000 Accounts Payable,-40198.05,Manual,emil,lead_2,Campaign 9055
+J1503,1,2026-06-15,6500 Marketing,14006.35,Manual,emil,lead_1,Campaign 4501
+J1503,2,2026-06-15,1000 Cash,-14006.35,Manual,emil,lead_1,Campaign 4501
+J1504,1,2026-06-15,6900 Office Costs,3689.28,Integration,integration,auto,Office order 4464
+J1504,2,2026-06-15,2000 Accounts Payable,-3689.28,Integration,integration,auto,Office order 4464
+J1505,1,2026-06-15,6800 Utilities,5912.9,Integration,integration,auto,Utilities 7726
+J1505,2,2026-06-15,2000 Accounts Payable,-5912.9,Integration,integration,auto,Utilities 7726
+J1506,1,2026-06-15,1200 Accounts Receivable,31389.81,Integration,integration,auto,Billing 21312
+J1506,2,2026-06-15,4000 Product Revenue,-31389.81,Integration,integration,auto,Billing 21312
+J1507,1,2026-06-15,1200 Accounts Receivable,8049.41,Integration,integration,auto,Billing 62067
+J1507,2,2026-06-15,4000 Product Revenue,-8049.41,Integration,integration,auto,Billing 62067
+J1508,1,2026-06-15,6800 Utilities,5099.69,Integration,integration,auto,Utilities 3223
+J1508,2,2026-06-15,2000 Accounts Payable,-5099.69,Integration,integration,auto,Utilities 3223
+J1509,1,2026-06-15,1200 Accounts Receivable,6086.81,Integration,integration,auto,Billing 95637
+J1509,2,2026-06-15,4000 Product Revenue,-6086.81,Integration,integration,auto,Billing 95637
+J1510,1,2026-06-15,6800 Utilities,4776.17,Integration,integration,auto,Utilities 8896
+J1510,2,2026-06-15,2000 Accounts Payable,-4776.17,Integration,integration,auto,Utilities 8896
+J1511,1,2026-06-16,6200 Travel,1998.34,Manual,chen,lead_2,Travel claim 2810
+J1511,2,2026-06-16,2000 Accounts Payable,-1998.34,Manual,chen,lead_2,Travel claim 2810
+J1512,1,2026-06-16,6200 Travel,1695.87,Manual,goran,lead_1,
+J1512,2,2026-06-16,2000 Accounts Payable,-1695.87,Manual,goran,lead_1,
+J1513,1,2026-06-16,6400 Rent,43728.77,Integration,integration,auto,Rent 2082
+J1513,2,2026-06-16,2000 Accounts Payable,-43728.77,Integration,integration,auto,Rent 2082
+J1514,1,2026-06-16,5000 Cost of Sales,203865.35,Integration,integration,auto,Supplier invoice 1548
+J1514,2,2026-06-16,2000 Accounts Payable,-203865.35,Integration,integration,auto,Supplier invoice 1548
+J1515,1,2026-06-16,6500 Marketing,10497.34,Manual,emil,lead_1,Campaign 2361
+J1515,2,2026-06-16,2000 Accounts Payable,-10497.34,Manual,emil,lead_1,Campaign 2361
+J1516,1,2026-06-16,6500 Marketing,22515.03,Manual,emil,lead_2,Campaign 7019
+J1516,2,2026-06-16,2000 Accounts Payable,-22515.03,Manual,emil,lead_2,Campaign 7019
+J1517,1,2026-06-16,6600 Legal Fees,14194.05,Integration,integration,auto,Legal work 9000
+J1517,2,2026-06-16,2100 Accrued Liabilities,-14194.05,Integration,integration,auto,Legal work 9000
+J1518,1,2026-06-16,1200 Accounts Receivable,23515.73,Integration,integration,auto,Billing 89178
+J1518,2,2026-06-16,4000 Product Revenue,-23515.73,Integration,integration,auto,Billing 89178
+J1519,1,2026-06-16,6500 Marketing,35472.98,Manual,emil,lead_2,
+J1519,2,2026-06-16,2000 Accounts Payable,-35472.98,Manual,emil,lead_2,
+J1520,1,2026-06-16,1200 Accounts Receivable,7060.01,Integration,integration,auto,Billing 81519
+J1520,2,2026-06-16,4100 Services Revenue,-7060.01,Integration,integration,auto,Billing 81519
+J1521,1,2026-06-16,1200 Accounts Receivable,45655.89,Integration,integration,auto,Billing 42695
+J1521,2,2026-06-16,4100 Services Revenue,-45655.89,Integration,integration,auto,Billing 42695
+J1522,1,2026-06-16,6400 Rent,45903.37,Integration,integration,auto,Rent 5680
+J1522,2,2026-06-16,2000 Accounts Payable,-45903.37,Integration,integration,auto,Rent 5680
+J1523,1,2026-06-16,6400 Rent,45596.03,Integration,integration,auto,Rent 5310
+J1523,2,2026-06-16,2000 Accounts Payable,-45596.03,Integration,integration,auto,Rent 5310
+J1524,1,2026-06-16,6500 Marketing,22605.55,Manual,emil,lead_2,Campaign 9629
+J1524,2,2026-06-16,2000 Accounts Payable,-22605.55,Manual,emil,lead_2,Campaign 9629
+J1525,1,2026-06-16,1200 Accounts Receivable,21153.22,Integration,integration,auto,Billing 97205
+J1525,2,2026-06-16,4000 Product Revenue,-21153.22,Integration,integration,auto,Billing 97205
+J1526,1,2026-06-16,5000 Cost of Sales,54961.71,Manual,hana,lead_2,Supplier invoice 1763
+J1526,2,2026-06-16,2000 Accounts Payable,-54961.71,Manual,hana,lead_2,Supplier invoice 1763
+J1527,1,2026-06-16,6400 Rent,46040.01,Manual,farah,lead_2,Rent 4375
+J1527,2,2026-06-16,2000 Accounts Payable,-46040.01,Manual,farah,lead_2,Rent 4375
+J1528,1,2026-06-16,6100 Salaries,-150395.4,Manual,bruno,lead_2,Payroll 5523
+J1528,2,2026-06-16,2100 Accrued Liabilities,150395.4,Manual,bruno,lead_2,Payroll 5523
+J1529,1,2026-06-16,6500 Marketing,48143.37,Manual,emil,lead_1,Campaign 1858
+J1529,2,2026-06-16,2000 Accounts Payable,-48143.37,Manual,emil,lead_1,Campaign 1858
+J1530,1,2026-06-16,6500 Marketing,112903.34,Manual,emil,lead_2,Campaign 7837
+J1530,2,2026-06-16,2000 Accounts Payable,-112903.34,Manual,emil,lead_2,Campaign 7837
+J1531,1,2026-06-16,5000 Cost of Sales,74829.65,Manual,hana,lead_1,Supplier invoice 8289
+J1531,2,2026-06-16,2000 Accounts Payable,-74829.65,Manual,hana,lead_1,Supplier invoice 8289
+J1532,1,2026-06-16,6100 Salaries,79587.86,Integration,integration,auto,Payroll 6736
+J1532,2,2026-06-16,2100 Accrued Liabilities,-79587.86,Integration,integration,auto,Payroll 6736
+J1533,1,2026-06-16,6600 Legal Fees,21141.66,Manual,farah,lead_1,Legal work 8661
+J1533,2,2026-06-16,2100 Accrued Liabilities,-21141.66,Manual,farah,lead_1,Legal work 8661
+J1534,1,2026-06-16,6800 Utilities,8718.58,Integration,integration,auto,Utilities 1766
+J1534,2,2026-06-16,2000 Accounts Payable,-8718.58,Integration,integration,auto,Utilities 1766
+J1535,1,2026-06-16,6100 Salaries,94234.29,Integration,integration,auto,Payroll 2998
+J1535,2,2026-06-16,2100 Accrued Liabilities,-94234.29,Integration,integration,auto,Payroll 2998
+J1536,1,2026-06-16,1200 Accounts Receivable,49063.09,Integration,integration,auto,Billing 36024
+J1536,2,2026-06-16,4100 Services Revenue,-49063.09,Integration,integration,auto,Billing 36024
+J1537,1,2026-06-16,1200 Accounts Receivable,16365.11,Integration,integration,auto,Billing 87125
+J1537,2,2026-06-16,4000 Product Revenue,-16365.11,Integration,integration,auto,Billing 87125
+J1538,1,2026-06-16,6100 Salaries,88618.97,Integration,integration,auto,Payroll 1438
+J1538,2,2026-06-16,2100 Accrued Liabilities,-88618.97,Integration,integration,auto,Payroll 1438
+J1539,1,2026-06-16,5000 Cost of Sales,35719.33,Integration,integration,auto,Supplier invoice 8117
+J1539,2,2026-06-16,2000 Accounts Payable,-35719.33,Integration,integration,auto,Supplier invoice 8117
+J1540,1,2026-06-16,5000 Cost of Sales,43906.83,Integration,integration,auto,Supplier invoice 3224
+J1540,2,2026-06-16,2000 Accounts Payable,-43906.83,Integration,integration,auto,Supplier invoice 3224
+J1541,1,2026-06-16,6500 Marketing,21697.67,Integration,integration,auto,Campaign 2920
+J1541,2,2026-06-16,2000 Accounts Payable,-21697.67,Integration,integration,auto,Campaign 2920
+J1542,1,2026-06-16,6500 Marketing,14415.16,Integration,integration,auto,Campaign 9152
+J1542,2,2026-06-16,2000 Accounts Payable,-14415.16,Integration,integration,auto,Campaign 9152
+J1543,1,2026-06-16,6100 Salaries,85531.94,Manual,bruno,lead_2,Payroll 9638
+J1543,2,2026-06-16,2100 Accrued Liabilities,-85531.94,Manual,bruno,lead_2,Payroll 9638
+J1544,1,2026-06-17,1200 Accounts Receivable,17798.63,Manual,hana,lead_2,Billing correction 1126
+J1544,2,2026-06-17,4100 Services Revenue,-17798.63,Manual,hana,lead_2,Billing correction 1126
+J1545,1,2026-06-17,6400 Rent,43222.11,Manual,farah,lead_1,Rent 1237
+J1545,2,2026-06-17,2000 Accounts Payable,-43222.11,Manual,farah,lead_1,Rent 1237
+J1546,1,2026-06-17,6300 Software,15189.99,Integration,integration,auto,Licence 3373
+J1546,2,2026-06-17,2000 Accounts Payable,-15189.99,Integration,integration,auto,Licence 3373
+J1547,1,2026-06-17,6800 Utilities,7614.19,Integration,integration,auto,Utilities 1828
+J1547,2,2026-06-17,2000 Accounts Payable,-7614.19,Integration,integration,auto,Utilities 1828
+J1548,1,2026-06-17,6600 Legal Fees,3047.14,Integration,integration,auto,Legal work 7551
+J1548,2,2026-06-17,2100 Accrued Liabilities,-3047.14,Integration,integration,auto,Legal work 7551
+J1549,1,2026-06-17,6900 Office Costs,3243.86,Integration,integration,auto,Office order 1150
+J1549,2,2026-06-17,2000 Accounts Payable,-3243.86,Integration,integration,auto,Office order 1150
+J1550,1,2026-06-17,6300 Software,15247.79,Manual,hana,lead_1,Licence 1046
+J1550,2,2026-06-17,2000 Accounts Payable,-15247.79,Manual,hana,lead_1,Licence 1046
+J1551,1,2026-06-17,6800 Utilities,7566.79,Manual,asha,lead_1,Utilities site A
+J1551,2,2026-06-17,2000 Accounts Payable,-7566.79,Manual,asha,lead_1,Utilities site A
+J1552,1,2026-06-17,1200 Accounts Receivable,59647.16,Integration,integration,auto,Billing 66386
+J1552,2,2026-06-17,4000 Product Revenue,-59647.16,Integration,integration,auto,Billing 66386
+J1553,1,2026-06-17,6200 Travel,2687.25,Integration,integration,auto,Travel claim 4975
+J1553,2,2026-06-17,2000 Accounts Payable,-2687.25,Integration,integration,auto,Travel claim 4975
+J1554,1,2026-06-17,1200 Accounts Receivable,5545.79,Integration,integration,auto,Billing 67860
+J1554,2,2026-06-17,4000 Product Revenue,-5545.79,Integration,integration,auto,Billing 67860
+J1555,1,2026-06-17,6400 Rent,42726.11,Integration,integration,auto,Rent 4440
+J1555,2,2026-06-17,2000 Accounts Payable,-42726.11,Integration,integration,auto,Rent 4440
+J1556,1,2026-06-17,6900 Office Costs,1971.02,Manual,goran,lead_1,Office order 4004
+J1556,2,2026-06-17,2000 Accounts Payable,-1971.02,Manual,goran,lead_1,Office order 4004
+J1557,1,2026-06-17,5000 Cost of Sales,89546.4,Manual,hana,lead_1,Supplier invoice 5192
+J1557,2,2026-06-17,2000 Accounts Payable,-89546.4,Manual,hana,lead_1,Supplier invoice 5192
+J1558,1,2026-06-17,5000 Cost of Sales,60143.03,Manual,hana,hana,Supplier invoice 2116
+J1558,2,2026-06-17,2000 Accounts Payable,-60143.03,Manual,hana,hana,Supplier invoice 2116
+J1559,1,2026-06-17,5000 Cost of Sales,26588.24,Manual,hana,lead_1,Supplier invoice 8175
+J1559,2,2026-06-17,2000 Accounts Payable,-26588.24,Manual,hana,lead_1,Supplier invoice 8175
+J1560,1,2026-06-17,1200 Accounts Receivable,64999.87,Integration,integration,auto,Billing 59155
+J1560,2,2026-06-17,4100 Services Revenue,-64999.87,Integration,integration,auto,Billing 59155
+J1561,1,2026-06-17,1200 Accounts Receivable,32087.83,Integration,integration,auto,Billing 95488
+J1561,2,2026-06-17,4100 Services Revenue,-32087.83,Integration,integration,auto,Billing 95488
+J1562,1,2026-06-17,6700 Training,1270.7,Manual,chen,lead_2,Training 8450
+J1562,2,2026-06-17,2000 Accounts Payable,-1270.7,Manual,chen,lead_2,Training 8450
+J1563,1,2026-06-17,6200 Travel,5854.67,Manual,chen,lead_1,Travel claim 6554
+J1563,2,2026-06-17,2000 Accounts Payable,-5854.67,Manual,chen,lead_1,Travel claim 6554
+J1564,1,2026-06-17,6100 Salaries,69401.66,Integration,integration,auto,Payroll 9112
+J1564,2,2026-06-17,2100 Accrued Liabilities,-69401.66,Integration,integration,auto,Payroll 9112
+J1565,1,2026-06-17,6900 Office Costs,1345.5,Manual,goran,lead_2,Office order 5688
+J1565,2,2026-06-17,2000 Accounts Payable,-1345.5,Manual,goran,lead_2,Office order 5688
+J1566,1,2026-06-17,6300 Software,10849.36,Integration,integration,auto,Licence 2603
+J1566,2,2026-06-17,2000 Accounts Payable,-10849.36,Integration,integration,auto,Licence 2603
+J1567,1,2026-06-17,6800 Utilities,7566.79,Manual,asha,lead_1,Utilities site B
+J1567,2,2026-06-17,2000 Accounts Payable,-7566.79,Manual,asha,lead_1,Utilities site B
+J1568,1,2026-06-17,6500 Marketing,11221.39,Integration,integration,auto,Campaign 8860
+J1568,2,2026-06-17,2000 Accounts Payable,-11221.39,Integration,integration,auto,Campaign 8860
+J1569,1,2026-06-17,6800 Utilities,7686.2,Integration,integration,auto,Utilities 4957
+J1569,2,2026-06-17,2000 Accounts Payable,-7686.2,Integration,integration,auto,Utilities 4957
+J1570,1,2026-06-17,6300 Software,9581.33,Manual,hana,lead_2,Licence 8763
+J1570,2,2026-06-17,2000 Accounts Payable,-9581.33,Manual,hana,lead_2,Licence 8763
+J1571,1,2026-06-17,1200 Accounts Receivable,47099.0,Integration,integration,auto,Billing 37271
+J1571,2,2026-06-17,4000 Product Revenue,-47099.0,Integration,integration,auto,Billing 37271
+J1572,1,2026-06-17,5000 Cost of Sales,57901.77,Manual,hana,lead_1,Supplier invoice 9514
+J1572,2,2026-06-17,2000 Accounts Payable,-57901.77,Manual,hana,lead_1,Supplier invoice 9514
+J1573,1,2026-06-17,6200 Travel,7572.4,Manual,ivan,lead_2,Travel claim 7393
+J1573,2,2026-06-17,2000 Accounts Payable,-7572.4,Manual,ivan,lead_2,Travel claim 7393
+J1574,1,2026-06-17,6500 Marketing,9190.08,Integration,integration,auto,Campaign 2479
+J1574,2,2026-06-17,2000 Accounts Payable,-9190.08,Integration,integration,auto,Campaign 2479
+J1575,1,2026-06-17,1200 Accounts Receivable,46293.03,Integration,integration,auto,Billing 64174
+J1575,2,2026-06-17,4000 Product Revenue,-46293.03,Integration,integration,auto,Billing 64174
+J1576,1,2026-06-17,5000 Cost of Sales,125573.13,Integration,integration,auto,Supplier invoice 1349
+J1576,2,2026-06-17,2000 Accounts Payable,-125573.13,Integration,integration,auto,Supplier invoice 1349
+J1577,1,2026-06-17,6900 Office Costs,2770.0,Manual,treasury,lead_1,Bank fees
+J1577,2,2026-06-17,1000 Cash,-2770.0,Manual,treasury,lead_1,Bank fees
+J1578,1,2026-06-17,6900 Office Costs,1025.62,Integration,integration,auto,Office order 7067
+J1578,2,2026-06-17,2000 Accounts Payable,-1025.62,Integration,integration,auto,Office order 7067
+J1579,1,2026-06-17,1200 Accounts Receivable,32487.03,Integration,integration,auto,Billing 93550
+J1579,2,2026-06-17,4100 Services Revenue,-32487.03,Integration,integration,auto,Billing 93550
+J1580,1,2026-06-17,6100 Salaries,127622.37,Manual,bruno,chen,Payroll 2485
+J1580,2,2026-06-17,2100 Accrued Liabilities,-127622.37,Manual,bruno,chen,Payroll 2485
+J1581,1,2026-06-17,5000 Cost of Sales,49375.12,Manual,hana,lead_2,Supplier invoice 8438
+J1581,2,2026-06-17,2000 Accounts Payable,-49375.12,Manual,hana,lead_2,Supplier invoice 8438
+J1582,1,2026-06-18,6400 Rent,45526.46,Integration,integration,auto,Rent 1245
+J1582,2,2026-06-18,2000 Accounts Payable,-45526.46,Integration,integration,auto,Rent 1245
+J1583,1,2026-06-18,5000 Cost of Sales,48334.72,Manual,asha,lead_1,Supplier invoice 7592
+J1583,2,2026-06-18,2000 Accounts Payable,-48334.72,Manual,asha,lead_1,Supplier invoice 7592
+J1584,1,2026-06-18,6100 Salaries,82966.44,Integration,integration,auto,Payroll 9936
+J1584,2,2026-06-18,2100 Accrued Liabilities,-82966.44,Integration,integration,auto,Payroll 9936
+J1585,1,2026-06-18,6300 Software,13047.72,Manual,hana,lead_1,Licence 9783
+J1585,2,2026-06-18,2000 Accounts Payable,-13047.72,Manual,hana,lead_1,Licence 9783
+J1586,1,2026-06-18,6800 Utilities,8637.7,Integration,integration,auto,Utilities 5538
+J1586,2,2026-06-18,2000 Accounts Payable,-8637.7,Integration,integration,auto,Utilities 5538
+J1587,1,2026-06-18,6200 Travel,1854.28,Manual,chen,lead_2,Travel claim 5382
+J1587,2,2026-06-18,2000 Accounts Payable,-1854.28,Manual,chen,lead_2,Travel claim 5382
+J1588,1,2026-06-18,6200 Travel,2440.64,Integration,integration,auto,Travel claim 3299
+J1588,2,2026-06-18,2000 Accounts Payable,-2440.64,Integration,integration,auto,Travel claim 3299
+J1589,1,2026-06-18,6300 Software,10388.46,Integration,integration,auto,Licence 9908
+J1589,2,2026-06-18,2000 Accounts Payable,-10388.46,Integration,integration,auto,Licence 9908
+J1590,1,2026-06-18,1200 Accounts Receivable,10145.42,Integration,integration,auto,Billing 10030
+J1590,2,2026-06-18,4100 Services Revenue,-10145.42,Integration,integration,auto,Billing 10030
+J1591,1,2026-06-18,5000 Cost of Sales,42385.58,Manual,hana,lead_2,Supplier invoice 4022
+J1591,2,2026-06-18,1000 Cash,-42385.58,Manual,hana,lead_2,Supplier invoice 4022
+J1592,1,2026-06-18,6200 Travel,8862.15,Manual,goran,lead_1,Travel claim 1861
+J1592,2,2026-06-18,2000 Accounts Payable,-8862.15,Manual,goran,lead_1,Travel claim 1861
+J1593,1,2026-06-18,6200 Travel,2175.2,Manual,chen,lead_1,Travel claim site B
+J1593,2,2026-06-18,2000 Accounts Payable,-2175.2,Manual,chen,lead_1,Travel claim site B
+J1594,1,2026-06-18,6200 Travel,1256.41,Manual,ivan,lead_2,Travel claim 7468
+J1594,2,2026-06-18,2000 Accounts Payable,-1256.41,Manual,ivan,lead_2,Travel claim 7468
+J1595,1,2026-06-18,6300 Software,12381.31,Manual,hana,lead_2,Licence 4810
+J1595,2,2026-06-18,2000 Accounts Payable,-12381.31,Manual,hana,lead_2,Licence 4810
+J1596,1,2026-06-18,6900 Office Costs,2775.28,Manual,divya,lead_1,Office order 9514
+J1596,2,2026-06-18,2000 Accounts Payable,-2775.28,Manual,divya,lead_1,Office order 9514
+J1597,1,2026-06-18,6300 Software,12911.43,Manual,divya,lead_2,Supplier invoice 5049
+J1597,2,2026-06-18,2000 Accounts Payable,-12911.43,Manual,divya,lead_2,Supplier invoice 5049
+J1598,1,2026-06-18,1200 Accounts Receivable,49278.48,Integration,integration,auto,Billing 36957
+J1598,2,2026-06-18,4000 Product Revenue,-49278.48,Integration,integration,auto,Billing 36957
+J1599,1,2026-06-18,1200 Accounts Receivable,129792.13,Integration,integration,auto,Billing 74328
+J1599,2,2026-06-18,4100 Services Revenue,-129792.13,Integration,integration,auto,Billing 74328
+J1600,1,2026-06-18,6400 Rent,41514.12,Manual,farah,lead_1,Rent 1642
+J1600,2,2026-06-18,2000 Accounts Payable,-41514.12,Manual,farah,lead_1,Rent 1642
+J1601,1,2026-06-18,1200 Accounts Receivable,39182.86,Integration,integration,auto,Billing 85522
+J1601,2,2026-06-18,4100 Services Revenue,-39182.86,Integration,integration,auto,Billing 85522
+J1602,1,2026-06-18,6500 Marketing,22116.89,Manual,emil,lead_2,Campaign 9675
+J1602,2,2026-06-18,2000 Accounts Payable,-22116.89,Manual,emil,lead_2,Campaign 9675
+J1603,1,2026-06-18,6300 Software,20503.44,Manual,hana,lead_2,Licence 5168
+J1603,2,2026-06-18,2000 Accounts Payable,-20503.44,Manual,hana,lead_2,Licence 5168
+J1604,1,2026-06-18,6200 Travel,1358.91,Manual,chen,lead_2,Travel claim 7010
+J1604,2,2026-06-18,2000 Accounts Payable,-1358.91,Manual,chen,lead_2,Travel claim 7010
+J1605,1,2026-06-18,6200 Travel,4275.9,Manual,chen,lead_1,Travel claim 2715
+J1605,2,2026-06-18,2000 Accounts Payable,-4275.9,Manual,chen,lead_1,Travel claim 2715
+J1606,1,2026-06-18,6600 Legal Fees,24182.98,Manual,farah,lead_1,Legal work 7311
+J1606,2,2026-06-18,2100 Accrued Liabilities,-24182.98,Manual,farah,lead_1,Legal work 7311
+J1607,1,2026-06-18,6300 Software,8562.55,Integration,integration,auto,Licence 3351
+J1607,2,2026-06-18,2000 Accounts Payable,-8562.55,Integration,integration,auto,Licence 3351
+J1608,1,2026-06-18,6100 Salaries,134013.46,Manual,bruno,lead_1,Payroll 8678
+J1608,2,2026-06-18,2100 Accrued Liabilities,-134013.46,Manual,bruno,lead_1,Payroll 8678
+J1609,1,2026-06-18,6500 Marketing,7139.64,Manual,emil,lead_2,Campaign 5146
+J1609,2,2026-06-18,2000 Accounts Payable,-7139.64,Manual,emil,lead_2,Campaign 5146
+J1610,1,2026-06-18,1200 Accounts Receivable,73355.26,Integration,integration,auto,Billing 42483
+J1610,2,2026-06-18,4100 Services Revenue,-73355.26,Integration,integration,auto,Billing 42483
+J1611,1,2026-06-18,6200 Travel,1053.0,Manual,chen,lead_2,Travel claim 1602
+J1611,2,2026-06-18,2000 Accounts Payable,-1053.0,Manual,chen,lead_2,Travel claim 1602
+J1612,1,2026-06-18,6500 Marketing,11941.44,Manual,emil,lead_1,Campaign 8235
+J1612,2,2026-06-18,2000 Accounts Payable,-11941.44,Manual,emil,lead_1,Campaign 8235
+J1613,1,2026-06-18,6500 Marketing,14886.66,Manual,emil,lead_1,Campaign 6846
+J1613,2,2026-06-18,2000 Accounts Payable,-14886.66,Manual,emil,lead_1,Campaign 6846
+J1614,1,2026-06-18,5000 Cost of Sales,80315.41,Manual,hana,lead_2,Supplier invoice 4494
+J1614,2,2026-06-18,2000 Accounts Payable,-80315.41,Manual,hana,lead_2,Supplier invoice 4494
+J1615,1,2026-06-18,6100 Salaries,83425.3,Manual,bruno,lead_1,Payroll 7567
+J1615,2,2026-06-18,2100 Accrued Liabilities,-83425.3,Manual,bruno,lead_1,Payroll 7567
+J1616,1,2026-06-18,6500 Marketing,5187.74,Integration,integration,auto,Campaign 8398
+J1616,2,2026-06-18,2000 Accounts Payable,-5187.74,Integration,integration,auto,Campaign 8398
+J1617,1,2026-06-18,1200 Accounts Receivable,32767.61,Integration,integration,auto,Billing 53780
+J1617,2,2026-06-18,4100 Services Revenue,-32767.61,Integration,integration,auto,Billing 53780
+J1618,1,2026-06-18,6500 Marketing,49639.03,Manual,emil,lead_1,Campaign 1859
+J1618,2,2026-06-18,2000 Accounts Payable,-49639.03,Manual,emil,lead_1,Campaign 1859
+J1619,1,2026-06-18,6900 Office Costs,1479.13,Integration,integration,auto,Office order 5269
+J1619,2,2026-06-18,2000 Accounts Payable,-1479.13,Integration,integration,auto,Office order 5269
+J1620,1,2026-06-18,6600 Legal Fees,6639.05,Manual,farah,lead_2,Legal work 4833
+J1620,2,2026-06-18,2100 Accrued Liabilities,-6639.05,Manual,farah,lead_2,Legal work 4833
+J1621,1,2026-06-18,6200 Travel,1035.95,Manual,goran,lead_2,Travel claim 8385
+J1621,2,2026-06-18,2000 Accounts Payable,-1035.95,Manual,goran,lead_2,Travel claim 8385
+J1622,1,2026-06-18,5000 Cost of Sales,119058.41,Integration,integration,auto,Supplier invoice 3415
+J1622,2,2026-06-18,2000 Accounts Payable,-119058.41,Integration,integration,auto,Supplier invoice 3415
+J1623,1,2026-06-18,5000 Cost of Sales,114667.68,Manual,hana,lead_1,Supplier invoice 2831
+J1623,2,2026-06-18,2000 Accounts Payable,-114667.68,Manual,hana,lead_1,Supplier invoice 2831
+J1624,1,2026-06-18,6100 Salaries,81054.77,Manual,bruno,lead_1,Payroll 2450
+J1624,2,2026-06-18,2100 Accrued Liabilities,-81054.77,Manual,bruno,lead_1,Payroll 2450
+J1625,1,2026-06-18,6200 Travel,4212.44,Manual,ivan,lead_2,Travel claim 6172
+J1625,2,2026-06-18,2000 Accounts Payable,-4212.44,Manual,ivan,lead_2,Travel claim 6172
+J1626,1,2026-06-18,6200 Travel,2175.2,Manual,chen,lead_1,Travel claim site A
+J1626,2,2026-06-18,2000 Accounts Payable,-2175.2,Manual,chen,lead_1,Travel claim site A
+J1627,1,2026-06-18,5000 Cost of Sales,38349.95,Manual,asha,lead_2,Supplier invoice 4447
+J1627,2,2026-06-18,2000 Accounts Payable,-38349.95,Manual,asha,lead_2,Supplier invoice 4447
+J1628,1,2026-06-18,6100 Salaries,77875.56,Manual,bruno,lead_2,Payroll 7663
+J1628,2,2026-06-18,2100 Accrued Liabilities,-77875.56,Manual,bruno,lead_2,Payroll 7663
+J1629,1,2026-06-19,5000 Cost of Sales,83956.04,Manual,asha,lead_1,Supplier invoice 6730
+J1629,2,2026-06-19,2000 Accounts Payable,-83956.04,Manual,asha,lead_1,Supplier invoice 6730
+J1630,1,2026-06-19,6300 Software,15672.54,Manual,hana,lead_1,Licence 7736
+J1630,2,2026-06-19,2000 Accounts Payable,-15672.54,Manual,hana,lead_1,Licence 7736
+J1631,1,2026-06-19,6900 Office Costs,7280.84,Manual,divya,lead_1,Office order 9028
+J1631,2,2026-06-19,2000 Accounts Payable,-7280.84,Manual,divya,lead_1,Office order 9028
+J1632,1,2026-06-19,6200 Travel,5039.91,Manual,goran,lead_1,Travel claim 6364
+J1632,2,2026-06-19,2000 Accounts Payable,-5039.91,Manual,goran,lead_1,Travel claim 6364
+J1633,1,2026-06-19,6200 Travel,1114.36,Manual,chen,lead_2,Travel claim 4596
+J1633,2,2026-06-19,2000 Accounts Payable,-1114.36,Manual,chen,lead_2,Travel claim 4596
+J1634,1,2026-06-19,6300 Software,15659.86,Integration,integration,auto,Licence 1449
+J1634,2,2026-06-19,2000 Accounts Payable,-15659.86,Integration,integration,auto,Licence 1449
+J1635,1,2026-06-19,6300 Software,13590.56,Manual,divya,lead_2,Licence 8438
+J1635,2,2026-06-19,2000 Accounts Payable,-13590.56,Manual,divya,lead_2,Licence 8438
+J1636,1,2026-06-19,6100 Salaries,101963.62,Manual,bruno,lead_2,Payroll 4008
+J1636,2,2026-06-19,2100 Accrued Liabilities,-101963.62,Manual,bruno,lead_2,Payroll 4008
+J1637,1,2026-06-19,6800 Utilities,4548.66,Manual,asha,lead_1,Utilities site A
+J1637,2,2026-06-19,2000 Accounts Payable,-4548.66,Manual,asha,lead_1,Utilities site A
+J1638,1,2026-06-19,6800 Utilities,7302.77,Integration,integration,auto,Utilities 5140
+J1638,2,2026-06-19,2000 Accounts Payable,-7302.77,Integration,integration,auto,Utilities 5140
+J1639,1,2026-06-19,6800 Utilities,4548.66,Manual,asha,lead_1,Utilities site B
+J1639,2,2026-06-19,2000 Accounts Payable,-4548.66,Manual,asha,lead_1,Utilities site B
+J1640,1,2026-06-19,5000 Cost of Sales,53243.25,Manual,hana,lead_2,Supplier invoice 3625
+J1640,2,2026-06-19,2000 Accounts Payable,-53243.25,Manual,hana,lead_2,Supplier invoice 3625
+J1641,1,2026-06-19,6300 Software,16651.28,Manual,divya,lead_1,Licence 8605
+J1641,2,2026-06-19,2000 Accounts Payable,-16651.28,Manual,divya,lead_1,Licence 8605
+J1642,1,2026-06-19,6800 Utilities,3345.82,Integration,integration,auto,Utilities 6932
+J1642,2,2026-06-19,2000 Accounts Payable,-3345.82,Integration,integration,auto,Utilities 6932
+J1643,1,2026-06-19,1200 Accounts Receivable,19142.85,Integration,integration,auto,Billing 54266
+J1643,2,2026-06-19,4100 Services Revenue,-19142.85,Integration,integration,auto,Billing 54266
+J1644,1,2026-06-19,6500 Marketing,35469.17,Manual,emil,lead_1,Campaign 5733
+J1644,2,2026-06-19,2000 Accounts Payable,-35469.17,Manual,emil,lead_1,Campaign 5733
+J1645,1,2026-06-19,6300 Software,24785.5,Integration,integration,auto,Licence 3817
+J1645,2,2026-06-19,2000 Accounts Payable,-24785.5,Integration,integration,auto,Licence 3817
+J1646,1,2026-06-19,6600 Legal Fees,8538.08,Manual,farah,lead_1,Legal work 3023
+J1646,2,2026-06-19,2100 Accrued Liabilities,-8538.08,Manual,farah,lead_1,Legal work 3023
+J1647,1,2026-06-19,5000 Cost of Sales,120998.15,Integration,integration,auto,Supplier invoice 8928
+J1647,2,2026-06-19,2000 Accounts Payable,-120998.15,Integration,integration,auto,Supplier invoice 8928
+J1648,1,2026-06-19,6700 Training,2529.73,Manual,chen,lead_1,Training 1976
+J1648,2,2026-06-19,2000 Accounts Payable,-2529.73,Manual,chen,lead_1,Training 1976
+J1649,1,2026-06-19,6900 Office Costs,5233.87,Integration,integration,auto,Office order 8985
+J1649,2,2026-06-19,2000 Accounts Payable,-5233.87,Integration,integration,auto,Office order 8985
+J1650,1,2026-06-19,1200 Accounts Receivable,25704.02,Integration,integration,auto,Billing 49333
+J1650,2,2026-06-19,4100 Services Revenue,-25704.02,Integration,integration,auto,Billing 49333
+J1651,1,2026-06-19,5000 Cost of Sales,85904.58,Manual,asha,lead_1,Supplier invoice 7057
+J1651,2,2026-06-19,2000 Accounts Payable,-85904.58,Manual,asha,lead_1,Supplier invoice 7057
+J1652,1,2026-06-19,6800 Utilities,4780.46,Manual,asha,lead_1,Utilities 3390
+J1652,2,2026-06-19,2000 Accounts Payable,-4780.46,Manual,asha,lead_1,Utilities 3390
+J1653,1,2026-06-19,6200 Travel,2574.95,Manual,chen,lead_1,Travel claim 6375
+J1653,2,2026-06-19,2000 Accounts Payable,-2574.95,Manual,chen,lead_1,Travel claim 6375
+J1654,1,2026-06-19,1200 Accounts Receivable,9357.71,Integration,integration,auto,Billing 34506
+J1654,2,2026-06-19,4000 Product Revenue,-9357.71,Integration,integration,auto,Billing 34506
+J1655,1,2026-06-19,6900 Office Costs,518.5,Manual,goran,lead_2,Office order 1971
+J1655,2,2026-06-19,2000 Accounts Payable,-518.5,Manual,goran,lead_2,Office order 1971
+J1656,1,2026-06-19,6500 Marketing,29087.47,Manual,emil,lead_2,Campaign 5695
+J1656,2,2026-06-19,2000 Accounts Payable,-29087.47,Manual,emil,lead_2,Campaign 5695
+J1657,1,2026-06-19,6500 Marketing,94099.02,Manual,emil,lead_1,Campaign 3540
+J1657,2,2026-06-19,2000 Accounts Payable,-94099.02,Manual,emil,lead_1,Campaign 3540
+J1658,1,2026-06-19,6700 Training,4816.36,Integration,integration,auto,Training 3777
+J1658,2,2026-06-19,2000 Accounts Payable,-4816.36,Integration,integration,auto,Training 3777
+J1659,1,2026-06-19,6700 Training,1960.44,Integration,integration,auto,Training 2955
+J1659,2,2026-06-19,2000 Accounts Payable,-1960.44,Integration,integration,auto,Training 2955
+J1660,1,2026-06-19,6500 Marketing,14894.31,Integration,integration,auto,Campaign 6942
+J1660,2,2026-06-19,2000 Accounts Payable,-14894.31,Integration,integration,auto,Campaign 6942
+J1661,1,2026-06-19,6800 Utilities,7112.49,Integration,integration,auto,Utilities 4227
+J1661,2,2026-06-19,2000 Accounts Payable,-7112.49,Integration,integration,auto,Utilities 4227
+J1662,1,2026-06-19,6200 Travel,9332.42,Manual,chen,lead_1,Travel claim site A
+J1662,2,2026-06-19,2000 Accounts Payable,-9332.42,Manual,chen,lead_1,Travel claim site A
+J1663,1,2026-06-19,6900 Office Costs,325.08,Integration,integration,auto,Office order 5720
+J1663,2,2026-06-19,2000 Accounts Payable,-325.08,Integration,integration,auto,Office order 5720
+J1664,1,2026-06-19,6200 Travel,1190.16,Manual,goran,lead_2,Travel claim 8837
+J1664,2,2026-06-19,2000 Accounts Payable,-1190.16,Manual,goran,lead_2,Travel claim 8837
+J1665,1,2026-06-19,6500 Marketing,41661.55,Manual,emil,lead_1,Campaign 1671
+J1665,2,2026-06-19,2000 Accounts Payable,-41661.55,Manual,emil,lead_1,Campaign 1671
+J1666,1,2026-06-19,6200 Travel,9332.42,Manual,chen,lead_1,Travel claim site B
+J1666,2,2026-06-19,2000 Accounts Payable,-9332.42,Manual,chen,lead_1,Travel claim site B
+J1667,1,2026-06-19,1200 Accounts Receivable,16317.95,Integration,integration,auto,Billing 92404
+J1667,2,2026-06-19,4000 Product Revenue,-16317.95,Integration,integration,auto,Billing 92404
+J1668,1,2026-06-20,1200 Accounts Receivable,17106.13,Integration,integration,auto,Billing 84315
+J1668,2,2026-06-20,4100 Services Revenue,-17106.13,Integration,integration,auto,Billing 84315
+J1669,1,2026-06-20,1200 Accounts Receivable,20415.11,Integration,integration,auto,Billing 87846
+J1669,2,2026-06-20,4100 Services Revenue,-20415.11,Integration,integration,auto,Billing 87846
+J1670,1,2026-06-20,5000 Cost of Sales,58066.61,Integration,integration,auto,Supplier invoice 2224
+J1670,2,2026-06-20,2000 Accounts Payable,-58066.61,Integration,integration,auto,Supplier invoice 2224
+J1671,1,2026-06-20,6600 Legal Fees,13658.58,Integration,integration,auto,Legal work 2266
+J1671,2,2026-06-20,2100 Accrued Liabilities,-13658.58,Integration,integration,auto,Legal work 2266
+J1672,1,2026-06-20,6300 Software,6788.6,Integration,integration,auto,Licence 2829
+J1672,2,2026-06-20,2000 Accounts Payable,-6788.6,Integration,integration,auto,Licence 2829
+J1673,1,2026-06-20,1200 Accounts Receivable,14019.77,Integration,integration,auto,Billing 50625
+J1673,2,2026-06-20,4000 Product Revenue,-14019.77,Integration,integration,auto,Billing 50625
+J1674,1,2026-06-20,5000 Cost of Sales,94484.01,Integration,integration,auto,Supplier invoice 6350
+J1674,2,2026-06-20,2000 Accounts Payable,-94484.01,Integration,integration,auto,Supplier invoice 6350
+J1675,1,2026-06-20,6200 Travel,6684.75,Integration,integration,auto,Travel claim 8835
+J1675,2,2026-06-20,2000 Accounts Payable,-6684.75,Integration,integration,auto,Travel claim 8835
+J1676,1,2026-06-20,6300 Software,5300.38,Integration,integration,auto,Licence 9256
+J1676,2,2026-06-20,2000 Accounts Payable,-5300.38,Integration,integration,auto,Licence 9256
+J1677,1,2026-06-20,1200 Accounts Receivable,22408.2,Integration,integration,auto,Billing 31448
+J1677,2,2026-06-20,4100 Services Revenue,-22408.2,Integration,integration,auto,Billing 31448
+J1678,1,2026-06-20,1200 Accounts Receivable,17536.18,Integration,integration,auto,Billing 27410
+J1678,2,2026-06-20,4100 Services Revenue,-17536.18,Integration,integration,auto,Billing 27410
+J1679,1,2026-06-20,6100 Salaries,52812.86,Integration,integration,auto,Payroll 5268
+J1679,2,2026-06-20,2100 Accrued Liabilities,-52812.86,Integration,integration,auto,Payroll 5268
+J1680,1,2026-06-20,6700 Training,2884.07,Integration,integration,auto,Training 6486
+J1680,2,2026-06-20,2000 Accounts Payable,-2884.07,Integration,integration,auto,Training 6486
+J1681,1,2026-06-20,1200 Accounts Receivable,25680.38,Integration,integration,auto,Billing 38804
+J1681,2,2026-06-20,4000 Product Revenue,-25680.38,Integration,integration,auto,Billing 38804
+J1682,1,2026-06-20,6200 Travel,6138.84,Integration,integration,auto,Travel claim 2285
+J1682,2,2026-06-20,2000 Accounts Payable,-6138.84,Integration,integration,auto,Travel claim 2285
+J1683,1,2026-06-20,6700 Training,1962.93,Integration,integration,auto,Training 3270
+J1683,2,2026-06-20,2000 Accounts Payable,-1962.93,Integration,integration,auto,Training 3270
+J1684,1,2026-06-20,1200 Accounts Receivable,7897.96,Integration,integration,auto,Billing 80666
+J1684,2,2026-06-20,4100 Services Revenue,-7897.96,Integration,integration,auto,Billing 80666
+J1685,1,2026-06-20,5000 Cost of Sales,94433.3,Integration,integration,auto,Supplier invoice 9185
+J1685,2,2026-06-20,2000 Accounts Payable,-94433.3,Integration,integration,auto,Supplier invoice 9185
+J1686,1,2026-06-20,1200 Accounts Receivable,48080.38,Integration,integration,auto,Billing 99614
+J1686,2,2026-06-20,4100 Services Revenue,-48080.38,Integration,integration,auto,Billing 99614
+J1687,1,2026-06-20,1200 Accounts Receivable,67076.23,Integration,integration,auto,Billing 71327
+J1687,2,2026-06-20,4000 Product Revenue,-67076.23,Integration,integration,auto,Billing 71327
+J1688,1,2026-06-20,1200 Accounts Receivable,21845.07,Integration,integration,auto,Billing 87876
+J1688,2,2026-06-20,4100 Services Revenue,-21845.07,Integration,integration,auto,Billing 87876
+J1689,1,2026-06-21,6300 Software,10517.49,Integration,integration,auto,Licence 9577
+J1689,2,2026-06-21,2000 Accounts Payable,-10517.49,Integration,integration,auto,Licence 9577
+J1690,1,2026-06-21,6200 Travel,1623.89,Integration,integration,auto,Travel claim 1073
+J1690,2,2026-06-21,2000 Accounts Payable,-1623.89,Integration,integration,auto,Travel claim 1073
+J1691,1,2026-06-21,1200 Accounts Receivable,12584.21,Integration,integration,auto,Billing 72381
+J1691,2,2026-06-21,4000 Product Revenue,-12584.21,Integration,integration,auto,Billing 72381
+J1692,1,2026-06-21,6800 Utilities,5533.8,Integration,integration,auto,Utilities 8193
+J1692,2,2026-06-21,2000 Accounts Payable,-5533.8,Integration,integration,auto,Utilities 8193
+J1693,1,2026-06-21,6700 Training,1330.56,Integration,integration,auto,Training 5260
+J1693,2,2026-06-21,2000 Accounts Payable,-1330.56,Integration,integration,auto,Training 5260
+J1694,1,2026-06-21,1200 Accounts Receivable,14516.3,Integration,integration,auto,Billing 29254
+J1694,2,2026-06-21,4000 Product Revenue,-14516.3,Integration,integration,auto,Billing 29254
+J1695,1,2026-06-21,1200 Accounts Receivable,36406.51,Integration,integration,auto,Billing 49036
+J1695,2,2026-06-21,4100 Services Revenue,-36406.51,Integration,integration,auto,Billing 49036
+J1696,1,2026-06-21,6300 Software,8671.83,Integration,integration,auto,Licence 7792
+J1696,2,2026-06-21,2000 Accounts Payable,-8671.83,Integration,integration,auto,Licence 7792
+J1697,1,2026-06-21,6500 Marketing,11105.07,Integration,integration,auto,Campaign 9750
+J1697,2,2026-06-21,2000 Accounts Payable,-11105.07,Integration,integration,auto,Campaign 9750
+J1698,1,2026-06-21,6800 Utilities,5577.68,Integration,integration,auto,Utilities 9041
+J1698,2,2026-06-21,2000 Accounts Payable,-5577.68,Integration,integration,auto,Utilities 9041
+J1699,1,2026-06-21,6100 Salaries,75204.28,Integration,integration,auto,Payroll 9091
+J1699,2,2026-06-21,2100 Accrued Liabilities,-75204.28,Integration,integration,auto,Payroll 9091
+J1700,1,2026-06-21,6400 Rent,44802.92,Integration,integration,auto,Rent 4413
+J1700,2,2026-06-21,2000 Accounts Payable,-44802.92,Integration,integration,auto,Rent 4413
+J1701,1,2026-06-21,6300 Software,9222.97,Integration,integration,auto,Licence 2622
+J1701,2,2026-06-21,2000 Accounts Payable,-9222.97,Integration,integration,auto,Licence 2622
+J1702,1,2026-06-21,6500 Marketing,26883.87,Integration,integration,auto,Campaign 2067
+J1702,2,2026-06-21,2000 Accounts Payable,-26883.87,Integration,integration,auto,Campaign 2067
+J1703,1,2026-06-21,6800 Utilities,4786.41,Integration,integration,auto,Utilities 4719
+J1703,2,2026-06-21,2000 Accounts Payable,-4786.41,Integration,integration,auto,Utilities 4719
+J1704,1,2026-06-21,6900 Office Costs,1640.15,Integration,integration,auto,Office order 8455
+J1704,2,2026-06-21,2000 Accounts Payable,-1640.15,Integration,integration,auto,Office order 8455
+J1705,1,2026-06-22,1200 Accounts Receivable,23492.54,Integration,integration,auto,Billing 74616
+J1705,2,2026-06-22,4000 Product Revenue,-23492.54,Integration,integration,auto,Billing 74616
+J1706,1,2026-06-22,6600 Legal Fees,10507.31,Manual,farah,lead_1,Legal work 1648
+J1706,2,2026-06-22,2100 Accrued Liabilities,-10507.31,Manual,farah,lead_1,Legal work 1648
+J1707,1,2026-06-22,6600 Legal Fees,6229.94,Manual,farah,lead_2,Legal work 6384
+J1707,2,2026-06-22,2100 Accrued Liabilities,-6229.94,Manual,farah,lead_2,Legal work 6384
+J1708,1,2026-06-22,6900 Office Costs,769.86,Manual,goran,lead_2,
+J1708,2,2026-06-22,2000 Accounts Payable,-769.86,Manual,goran,lead_2,
+J1709,1,2026-06-22,6500 Marketing,31025.7,Integration,integration,auto,Campaign 5522
+J1709,2,2026-06-22,2000 Accounts Payable,-31025.7,Integration,integration,auto,Campaign 5522
+J1710,1,2026-06-22,5000 Cost of Sales,62074.77,Manual,hana,lead_2,Supplier invoice 4988
+J1710,2,2026-06-22,2000 Accounts Payable,-62074.77,Manual,hana,lead_2,Supplier invoice 4988
+J1711,1,2026-06-22,6300 Software,22633.9,Manual,hana,asha,Licence 9020
+J1711,2,2026-06-22,2000 Accounts Payable,-22633.9,Manual,hana,asha,Licence 9020
+J1712,1,2026-06-22,5000 Cost of Sales,57796.48,Manual,hana,lead_1,Supplier invoice 3234
+J1712,2,2026-06-22,2000 Accounts Payable,-57796.48,Manual,hana,lead_1,Supplier invoice 3234
+J1713,1,2026-06-22,6600 Legal Fees,7607.34,Integration,integration,auto,Legal work 8911
+J1713,2,2026-06-22,2100 Accrued Liabilities,-7607.34,Integration,integration,auto,Legal work 8911
+J1714,1,2026-06-22,5000 Cost of Sales,83041.38,Manual,hana,lead_2,Supplier invoice 6883
+J1714,2,2026-06-22,2000 Accounts Payable,-83041.38,Manual,hana,lead_2,Supplier invoice 6883
+J1715,1,2026-06-22,1200 Accounts Receivable,23530.0,Integration,integration,auto,Billing 57167
+J1715,2,2026-06-22,4100 Services Revenue,-23530.0,Integration,integration,auto,Billing 57167
+J1716,1,2026-06-22,6600 Legal Fees,8985.4,Integration,integration,auto,Legal work 4797
+J1716,2,2026-06-22,2100 Accrued Liabilities,-8985.4,Integration,integration,auto,Legal work 4797
+J1717,1,2026-06-22,6200 Travel,995.71,Manual,chen,lead_1,Travel claim site A
+J1717,2,2026-06-22,2000 Accounts Payable,-995.71,Manual,chen,lead_1,Travel claim site A
+J1718,1,2026-06-22,6800 Utilities,6895.26,Integration,integration,auto,Utilities 8894
+J1718,2,2026-06-22,2000 Accounts Payable,-6895.26,Integration,integration,auto,Utilities 8894
+J1719,1,2026-06-22,6800 Utilities,5907.66,Manual,asha,lead_2,Utilities 5868
+J1719,2,2026-06-22,2000 Accounts Payable,-5907.66,Manual,asha,lead_2,Utilities 5868
+J1720,1,2026-06-22,6100 Salaries,53926.37,Integration,integration,auto,Payroll 2484
+J1720,2,2026-06-22,2100 Accrued Liabilities,-53926.37,Integration,integration,auto,Payroll 2484
+J1721,1,2026-06-22,6800 Utilities,7539.49,Manual,asha,lead_1,Utilities 3906
+J1721,2,2026-06-22,2000 Accounts Payable,-7539.49,Manual,asha,lead_1,Utilities 3906
+J1722,1,2026-06-22,6700 Training,1456.93,Manual,chen,lead_2,Training 6485
+J1722,2,2026-06-22,2000 Accounts Payable,-1456.93,Manual,chen,lead_2,Training 6485
+J1723,1,2026-06-22,6300 Software,18788.32,Integration,integration,auto,Licence 4307
+J1723,2,2026-06-22,2000 Accounts Payable,-18788.32,Integration,integration,auto,Licence 4307
+J1724,1,2026-06-22,1200 Accounts Receivable,28971.32,Integration,integration,auto,Billing 19028
+J1724,2,2026-06-22,4100 Services Revenue,-28971.32,Integration,integration,auto,Billing 19028
+J1725,1,2026-06-22,6500 Marketing,217825.18,Manual,emil,lead_2,Campaign full year
+J1725,2,2026-06-22,2000 Accounts Payable,-217825.18,Manual,emil,lead_2,Campaign full year
+J1726,1,2026-06-22,1200 Accounts Receivable,20208.59,Integration,integration,auto,Billing 88591
+J1726,2,2026-06-22,4000 Product Revenue,-20208.59,Integration,integration,auto,Billing 88591
+J1727,1,2026-06-22,5000 Cost of Sales,57901.77,Manual,hana,lead_2,Supplier invoice 9514
+J1727,2,2026-06-22,2000 Accounts Payable,-57901.77,Manual,hana,lead_2,Supplier invoice 9514
+J1728,1,2026-06-22,6200 Travel,5527.41,Integration,integration,auto,Travel claim 2070
+J1728,2,2026-06-22,2000 Accounts Payable,-5527.41,Integration,integration,auto,Travel claim 2070
+J1729,1,2026-06-22,6200 Travel,995.71,Manual,chen,lead_1,Travel claim site B
+J1729,2,2026-06-22,2000 Accounts Payable,-995.71,Manual,chen,lead_1,Travel claim site B
+J1730,1,2026-06-22,6300 Software,32740.68,Integration,integration,auto,Licence 6667
+J1730,2,2026-06-22,2000 Accounts Payable,-32740.68,Integration,integration,auto,Licence 6667
+J1731,1,2026-06-22,6600 Legal Fees,18587.81,Integration,integration,auto,Legal work 6560
+J1731,2,2026-06-22,2100 Accrued Liabilities,-18587.81,Integration,integration,auto,Legal work 6560
+J1732,1,2026-06-22,6800 Utilities,10349.13,Integration,integration,auto,Utilities 1886
+J1732,2,2026-06-22,2000 Accounts Payable,-10349.13,Integration,integration,auto,Utilities 1886
+J1733,1,2026-06-22,6100 Salaries,88199.81,Manual,bruno,lead_2,Payroll 8540
+J1733,2,2026-06-22,2100 Accrued Liabilities,-88199.81,Manual,bruno,lead_2,Payroll 8540
+J1734,1,2026-06-22,6600 Legal Fees,40350.07,Integration,integration,auto,Legal work 3097
+J1734,2,2026-06-22,2100 Accrued Liabilities,-40350.07,Integration,integration,auto,Legal work 3097
+J1735,1,2026-06-22,1200 Accounts Receivable,50152.28,Integration,integration,auto,Billing 12585
+J1735,2,2026-06-22,4000 Product Revenue,-50152.28,Integration,integration,auto,Billing 12585
+J1736,1,2026-06-22,1200 Accounts Receivable,22764.83,Integration,integration,auto,Billing 65453
+J1736,2,2026-06-22,4100 Services Revenue,-22764.83,Integration,integration,auto,Billing 65453
+J1737,1,2026-06-22,6800 Utilities,8858.54,Integration,integration,auto,Utilities 8832
+J1737,2,2026-06-22,2000 Accounts Payable,-8858.54,Integration,integration,auto,Utilities 8832
+J1738,1,2026-06-22,5000 Cost of Sales,45448.86,Manual,hana,lead_2,Supplier invoice 4016
+J1738,2,2026-06-22,2000 Accounts Payable,-45448.86,Manual,hana,lead_2,Supplier invoice 4016
+J1739,1,2026-06-23,6500 Marketing,52367.21,Manual,emil,lead_1,Campaign 7365
+J1739,2,2026-06-23,2000 Accounts Payable,-52367.21,Manual,emil,lead_1,Campaign 7365
+J1740,1,2026-06-23,5000 Cost of Sales,44806.97,Manual,asha,lead_1,Supplier invoice 5432
+J1740,2,2026-06-23,2000 Accounts Payable,-44806.97,Manual,asha,lead_1,Supplier invoice 5432
+J1741,1,2026-06-23,1200 Accounts Receivable,64680.8,Integration,integration,auto,Billing 13915
+J1741,2,2026-06-23,4000 Product Revenue,-64680.8,Integration,integration,auto,Billing 13915
+J1742,1,2026-06-23,6800 Utilities,9336.36,Manual,asha,lead_1,Utilities 2650
+J1742,2,2026-06-23,2000 Accounts Payable,-9336.36,Manual,asha,lead_1,Utilities 2650
+J1743,1,2026-06-23,6600 Legal Fees,5643.95,Integration,integration,auto,Legal work 8924
+J1743,2,2026-06-23,2100 Accrued Liabilities,-5643.95,Integration,integration,auto,Legal work 8924
+J1744,1,2026-06-23,6600 Legal Fees,9583.7,Integration,integration,auto,Legal work 7284
+J1744,2,2026-06-23,2100 Accrued Liabilities,-9583.7,Integration,integration,auto,Legal work 7284
+J1745,1,2026-06-23,6200 Travel,6573.63,Integration,integration,auto,Travel claim 8203
+J1745,2,2026-06-23,2000 Accounts Payable,-6573.63,Integration,integration,auto,Travel claim 8203
+J1746,1,2026-06-23,6200 Travel,3240.28,Manual,ivan,lead_2,Travel claim 1721
+J1746,2,2026-06-23,2000 Accounts Payable,-3240.28,Manual,ivan,lead_2,Travel claim 1721
+J1747,1,2026-06-23,6700 Training,3899.56,Manual,chen,lead_2,Training 4686
+J1747,2,2026-06-23,2000 Accounts Payable,-3899.56,Manual,chen,lead_2,Training 4686
+J1748,1,2026-06-23,6700 Training,3008.86,Manual,chen,lead_2,Training 2298
+J1748,2,2026-06-23,2000 Accounts Payable,-3008.86,Manual,chen,lead_2,Training 2298
+J1749,1,2026-06-23,6600 Legal Fees,22398.7,Integration,integration,auto,Legal work 5332
+J1749,2,2026-06-23,2100 Accrued Liabilities,-22398.7,Integration,integration,auto,Legal work 5332
+J1750,1,2026-06-23,1200 Accounts Receivable,18515.64,Integration,integration,auto,Billing 12492
+J1750,2,2026-06-23,4000 Product Revenue,-18515.64,Integration,integration,auto,Billing 12492
+J1751,1,2026-06-23,6900 Office Costs,3337.69,Manual,divya,lead_2,Office order 5786
+J1751,2,2026-06-23,2000 Accounts Payable,-3337.69,Manual,divya,lead_2,Office order 5786
+J1752,1,2026-06-23,6700 Training,14891.11,Integration,integration,auto,Training 6221
+J1752,2,2026-06-23,2000 Accounts Payable,-14891.11,Integration,integration,auto,Training 6221
+J1753,1,2026-06-23,5000 Cost of Sales,46219.35,Manual,hana,lead_2,Supplier invoice 5988
+J1753,2,2026-06-23,2000 Accounts Payable,-46219.35,Manual,hana,lead_2,Supplier invoice 5988
+J1754,1,2026-06-23,6900 Office Costs,1201.53,Integration,integration,auto,Office order 1946
+J1754,2,2026-06-23,2000 Accounts Payable,-1201.53,Integration,integration,auto,Office order 1946
+J1755,1,2026-06-23,1200 Accounts Receivable,34573.52,Integration,integration,auto,Billing 23430
+J1755,2,2026-06-23,4000 Product Revenue,-34573.52,Integration,integration,auto,Billing 23430
+J1756,1,2026-06-23,6300 Software,26639.98,Manual,hana,lead_1,Licence 6980
+J1756,2,2026-06-23,2000 Accounts Payable,-26639.98,Manual,hana,lead_1,Licence 6980
+J1757,1,2026-06-23,5000 Cost of Sales,104017.89,Manual,hana,lead_1,Supplier invoice 7115
+J1757,2,2026-06-23,2000 Accounts Payable,-104017.89,Manual,hana,lead_1,Supplier invoice 7115
+J1758,1,2026-06-23,6500 Marketing,3699.47,Manual,emil,lead_1,Campaign 4291
+J1758,2,2026-06-23,2000 Accounts Payable,-3699.47,Manual,emil,lead_1,Campaign 4291
+J1759,1,2026-06-23,1200 Accounts Receivable,23897.52,Integration,integration,auto,Billing 42671
+J1759,2,2026-06-23,4100 Services Revenue,-23897.52,Integration,integration,auto,Billing 42671
+J1760,1,2026-06-23,6900 Office Costs,1051.93,Manual,goran,lead_1,Office order 2328
+J1760,2,2026-06-23,2000 Accounts Payable,-1051.93,Manual,goran,lead_1,Office order 2328
+J1761,1,2026-06-23,6900 Office Costs,959.24,Manual,goran,lead_2,Office order 1042
+J1761,2,2026-06-23,2000 Accounts Payable,-959.24,Manual,goran,lead_2,Office order 1042
+J1762,1,2026-06-23,1200 Accounts Receivable,21446.97,Integration,integration,auto,Billing 32023
+J1762,2,2026-06-23,4100 Services Revenue,-21446.97,Integration,integration,auto,Billing 32023
+J1763,1,2026-06-23,6200 Travel,2880.15,Manual,chen,lead_1,Travel claim 2186
+J1763,2,2026-06-23,2000 Accounts Payable,-2880.15,Manual,chen,lead_1,Travel claim 2186
+J1764,1,2026-06-23,6700 Training,3684.04,Integration,integration,auto,Training 2587
+J1764,2,2026-06-23,2000 Accounts Payable,-3684.04,Integration,integration,auto,Training 2587
+J1765,1,2026-06-23,6300 Software,19100.68,Manual,hana,lead_1,Licence 3009
+J1765,2,2026-06-23,2000 Accounts Payable,-19100.68,Manual,hana,lead_1,Licence 3009
+J1766,1,2026-06-23,6600 Legal Fees,5774.57,Manual,farah,lead_1,Legal work 5757
+J1766,2,2026-06-23,2100 Accrued Liabilities,-5774.57,Manual,farah,lead_1,Legal work 5757
+J1767,1,2026-06-23,6300 Software,22854.78,Manual,divya,lead_1,Licence 2781
+J1767,2,2026-06-23,2000 Accounts Payable,-22854.78,Manual,divya,lead_1,Licence 2781
+J1768,1,2026-06-23,1200 Accounts Receivable,20366.85,Integration,integration,auto,Billing 92065
+J1768,2,2026-06-23,4100 Services Revenue,-20366.85,Integration,integration,auto,Billing 92065
+J1769,1,2026-06-23,6900 Office Costs,1568.32,Integration,integration,auto,Office order 8672
+J1769,2,2026-06-23,2000 Accounts Payable,-1568.32,Integration,integration,auto,Office order 8672
+J1770,1,2026-06-24,6300 Software,11569.14,Manual,divya,lead_2,Licence 4514
+J1770,2,2026-06-24,2000 Accounts Payable,-11569.14,Manual,divya,lead_2,Licence 4514
+J1771,1,2026-06-24,6100 Salaries,63662.78,Integration,integration,auto,Payroll 2175
+J1771,2,2026-06-24,2100 Accrued Liabilities,-63662.78,Integration,integration,auto,Payroll 2175
+J1772,1,2026-06-24,6300 Software,19355.84,Integration,integration,auto,Licence 1151
+J1772,2,2026-06-24,2000 Accounts Payable,-19355.84,Integration,integration,auto,Licence 1151
+J1773,1,2026-06-24,6900 Office Costs,606.23,Integration,integration,auto,Office order 5180
+J1773,2,2026-06-24,2000 Accounts Payable,-606.23,Integration,integration,auto,Office order 5180
+J1774,1,2026-06-24,6400 Rent,42268.09,Integration,integration,auto,Rent 6184
+J1774,2,2026-06-24,2000 Accounts Payable,-42268.09,Integration,integration,auto,Rent 6184
+J1775,1,2026-06-24,6300 Software,19709.97,Manual,hana,lead_1,Licence 9725
+J1775,2,2026-06-24,2000 Accounts Payable,-19709.97,Manual,hana,lead_1,Licence 9725
+J1776,1,2026-06-24,5000 Cost of Sales,49581.96,Manual,hana,lead_1,Supplier invoice 1858
+J1776,2,2026-06-24,2000 Accounts Payable,-49581.96,Manual,hana,lead_1,Supplier invoice 1858
+J1777,1,2026-06-24,6900 Office Costs,1524.2,Integration,integration,auto,Office order 1256
+J1777,2,2026-06-24,2000 Accounts Payable,-1524.2,Integration,integration,auto,Office order 1256
+J1778,1,2026-06-24,6800 Utilities,5110.32,Manual,asha,lead_1,Utilities 7454
+J1778,2,2026-06-24,2000 Accounts Payable,-5110.32,Manual,asha,lead_1,Utilities 7454
+J1779,1,2026-06-24,1200 Accounts Receivable,17480.99,Integration,integration,auto,Billing 13627
+J1779,2,2026-06-24,4000 Product Revenue,-17480.99,Integration,integration,auto,Billing 13627
+J1780,1,2026-06-24,6500 Marketing,41753.2,Manual,emil,lead_1,Campaign 8260
+J1780,2,2026-06-24,2000 Accounts Payable,-41753.2,Manual,emil,lead_1,Campaign 8260
+J1781,1,2026-06-24,6900 Office Costs,1698.48,Manual,goran,lead_2,Office order 9238
+J1781,2,2026-06-24,2000 Accounts Payable,-1698.48,Manual,goran,lead_2,Office order 9238
+J1782,1,2026-06-24,6200 Travel,4082.12,Manual,goran,lead_1,Travel claim 7280
+J1782,2,2026-06-24,2000 Accounts Payable,-4082.12,Manual,goran,lead_1,Travel claim 7280
+J1783,1,2026-06-24,6800 Utilities,5794.33,Manual,asha,lead_2,Utilities 8023
+J1783,2,2026-06-24,2000 Accounts Payable,-5794.33,Manual,asha,lead_2,Utilities 8023
+J1784,1,2026-06-24,1200 Accounts Receivable,73438.84,Integration,integration,auto,Billing 23492
+J1784,2,2026-06-24,4000 Product Revenue,-73438.84,Integration,integration,auto,Billing 23492
+J1785,1,2026-06-24,6700 Training,4619.27,Manual,chen,lead_1,Training 6733
+J1785,2,2026-06-24,2000 Accounts Payable,-4619.27,Manual,chen,lead_1,Training 6733
+J1786,1,2026-06-24,6200 Travel,4308.47,Integration,integration,auto,Travel claim 4674
+J1786,2,2026-06-24,2000 Accounts Payable,-4308.47,Integration,integration,auto,Travel claim 4674
+J1787,1,2026-06-24,6400 Rent,40412.6,Manual,farah,lead_1,Rent 7903
+J1787,2,2026-06-24,2000 Accounts Payable,-40412.6,Manual,farah,lead_1,Rent 7903
+J1788,1,2026-06-24,6600 Legal Fees,4129.39,Integration,integration,auto,Legal work 9053
+J1788,2,2026-06-24,2100 Accrued Liabilities,-4129.39,Integration,integration,auto,Legal work 9053
+J1789,1,2026-06-24,5000 Cost of Sales,91090.84,Manual,asha,lead_2,Supplier invoice 1064
+J1789,2,2026-06-24,2000 Accounts Payable,-91090.84,Manual,asha,lead_2,Supplier invoice 1064
+J1790,1,2026-06-24,6200 Travel,2000.7,Manual,goran,lead_1,Travel claim 8288
+J1790,2,2026-06-24,2000 Accounts Payable,-2000.7,Manual,goran,lead_1,Travel claim 8288
+J1791,1,2026-06-24,6100 Salaries,55916.66,Integration,integration,auto,Payroll 2389
+J1791,2,2026-06-24,2100 Accrued Liabilities,-55916.66,Integration,integration,auto,Payroll 2389
+J1792,1,2026-06-24,6900 Office Costs,3498.37,Manual,treasury,lead_2,Bank fees
+J1792,2,2026-06-24,1000 Cash,-3498.37,Manual,treasury,lead_2,Bank fees
+J1793,1,2026-06-24,1200 Accounts Receivable,36831.49,Integration,integration,auto,Billing 64466
+J1793,2,2026-06-24,4100 Services Revenue,-36831.49,Integration,integration,auto,Billing 64466
+J1794,1,2026-06-24,1200 Accounts Receivable,15118.32,Integration,integration,auto,Billing 39291
+J1794,2,2026-06-24,4100 Services Revenue,-15118.32,Integration,integration,auto,Billing 39291
+J1795,1,2026-06-24,6700 Training,5461.5,Manual,chen,lead_2,Training 6424
+J1795,2,2026-06-24,2000 Accounts Payable,-5461.5,Manual,chen,lead_2,Training 6424
+J1796,1,2026-06-24,5000 Cost of Sales,38415.49,Manual,hana,lead_2,Supplier invoice 8383
+J1796,2,2026-06-24,2000 Accounts Payable,-38415.49,Manual,hana,lead_2,Supplier invoice 8383
+J1797,1,2026-06-24,6300 Software,10239.88,Manual,divya,lead_1,Licence 3607
+J1797,2,2026-06-24,2000 Accounts Payable,-10239.88,Manual,divya,lead_1,Licence 3607
+J1798,1,2026-06-24,6800 Utilities,5573.66,Manual,asha,lead_1,Utilities 1594
+J1798,2,2026-06-24,2000 Accounts Payable,-5573.66,Manual,asha,lead_1,Utilities 1594
+J1799,1,2026-06-24,6500 Marketing,14689.3,Integration,integration,auto,Campaign 8748
+J1799,2,2026-06-24,2000 Accounts Payable,-14689.3,Integration,integration,auto,Campaign 8748
+J1800,1,2026-06-24,6800 Utilities,4642.89,Manual,asha,lead_1,Utilities 1851
+J1800,2,2026-06-24,2000 Accounts Payable,-4642.89,Manual,asha,lead_1,Utilities 1851
+J1801,1,2026-06-24,6100 Salaries,75221.8,Manual,bruno,lead_1,Payroll 7739
+J1801,2,2026-06-24,2100 Accrued Liabilities,-75221.8,Manual,bruno,lead_1,Payroll 7739
+J1802,1,2026-06-24,6200 Travel,2437.78,Integration,integration,auto,Travel claim 5185
+J1802,2,2026-06-24,2000 Accounts Payable,-2437.78,Integration,integration,auto,Travel claim 5185
+J1803,1,2026-06-24,6100 Salaries,90950.48,Integration,integration,auto,Payroll 3852
+J1803,2,2026-06-24,2100 Accrued Liabilities,-90950.48,Integration,integration,auto,Payroll 3852
+J1804,1,2026-06-24,6100 Salaries,92137.93,Manual,bruno,lead_1,Payroll 2543
+J1804,2,2026-06-24,2100 Accrued Liabilities,-92137.93,Manual,bruno,lead_1,Payroll 2543
+J1805,1,2026-06-24,6300 Software,14549.11,Integration,integration,auto,Licence 7379
+J1805,2,2026-06-24,2000 Accounts Payable,-14549.11,Integration,integration,auto,Licence 7379
+J1806,1,2026-06-24,6400 Rent,44771.09,Integration,integration,auto,Rent 5812
+J1806,2,2026-06-24,2000 Accounts Payable,-44771.09,Integration,integration,auto,Rent 5812
+J1807,1,2026-06-24,1200 Accounts Receivable,31589.21,Manual,hana,lead_2,Billing 86210
+J1807,2,2026-06-24,4000 Product Revenue,-31589.21,Manual,hana,lead_2,Billing 86210
+J1808,1,2026-06-24,1200 Accounts Receivable,18800.77,Integration,integration,auto,Billing 78093
+J1808,2,2026-06-24,4000 Product Revenue,-18800.77,Integration,integration,auto,Billing 78093
+J1809,1,2026-06-24,6900 Office Costs,1212.59,Manual,divya,lead_1,Office order 5829
+J1809,2,2026-06-24,2000 Accounts Payable,-1212.59,Manual,divya,lead_1,Office order 5829
+J1810,1,2026-06-25,6200 Travel,4633.73,Manual,goran,lead_1,Travel claim 2442
+J1810,2,2026-06-25,2000 Accounts Payable,-4633.73,Manual,goran,lead_1,Travel claim 2442
+J1811,1,2026-06-25,1200 Accounts Receivable,30301.78,Integration,integration,auto,Billing 68989
+J1811,2,2026-06-25,4100 Services Revenue,-30301.78,Integration,integration,auto,Billing 68989
+J1812,1,2026-06-25,6200 Travel,3582.97,Manual,goran,lead_1,
+J1812,2,2026-06-25,2000 Accounts Payable,-3582.97,Manual,goran,lead_1,
+J1813,1,2026-06-25,6500 Marketing,22150.07,Manual,emil,lead_2,Campaign 4757
+J1813,2,2026-06-25,2000 Accounts Payable,-22150.07,Manual,emil,lead_2,Campaign 4757
+J1814,1,2026-06-25,6900 Office Costs,1109.17,Manual,divya,lead_2,Office order 5087
+J1814,2,2026-06-25,2000 Accounts Payable,-1109.17,Manual,divya,lead_2,Office order 5087
+J1815,1,2026-06-25,6500 Marketing,20613.94,Integration,integration,auto,Campaign 6402
+J1815,2,2026-06-25,2000 Accounts Payable,-20613.94,Integration,integration,auto,Campaign 6402
+J1816,1,2026-06-25,6900 Office Costs,746.94,Manual,divya,lead_1,Office order 1739
+J1816,2,2026-06-25,2000 Accounts Payable,-746.94,Manual,divya,lead_1,Office order 1739
+J1817,1,2026-06-25,6200 Travel,8044.46,Manual,chen,lead_1,Travel claim 2111
+J1817,2,2026-06-25,2000 Accounts Payable,-8044.46,Manual,chen,lead_1,Travel claim 2111
+J1818,1,2026-06-25,6100 Salaries,77519.94,Manual,bruno,lead_2,Payroll 4997
+J1818,2,2026-06-25,2100 Accrued Liabilities,-77519.94,Manual,bruno,lead_2,Payroll 4997
+J1819,1,2026-06-25,1200 Accounts Receivable,19659.42,Integration,integration,auto,Billing 78160
+J1819,2,2026-06-25,4000 Product Revenue,-19659.42,Integration,integration,auto,Billing 78160
+J1820,1,2026-06-25,6900 Office Costs,539.06,Manual,divya,lead_2,Office order 1339
+J1820,2,2026-06-25,2000 Accounts Payable,-539.06,Manual,divya,lead_2,Office order 1339
+J1821,1,2026-06-25,6100 Salaries,108945.15,Manual,bruno,lead_2,Payroll 8934
+J1821,2,2026-06-25,2100 Accrued Liabilities,-108945.15,Manual,bruno,lead_2,Payroll 8934
+J1822,1,2026-06-25,6200 Travel,17958.61,Integration,integration,auto,Travel claim 8133
+J1822,2,2026-06-25,2000 Accounts Payable,-17958.61,Integration,integration,auto,Travel claim 8133
+J1823,1,2026-06-25,6200 Travel,2505.04,Integration,integration,auto,Travel claim 2308
+J1823,2,2026-06-25,2000 Accounts Payable,-2505.04,Integration,integration,auto,Travel claim 2308
+J1824,1,2026-06-25,6200 Travel,4651.48,Manual,goran,lead_1,Travel claim 9975
+J1824,2,2026-06-25,2000 Accounts Payable,-4651.48,Manual,goran,lead_1,Travel claim 9975
+J1825,1,2026-06-25,6700 Training,3469.56,Manual,chen,lead_1,Training 6135
+J1825,2,2026-06-25,2000 Accounts Payable,-3469.56,Manual,chen,lead_1,Training 6135
+J1826,1,2026-06-25,6100 Salaries,98549.83,Integration,integration,auto,Payroll 8017
+J1826,2,2026-06-25,2100 Accrued Liabilities,-98549.83,Integration,integration,auto,Payroll 8017
+J1827,1,2026-06-25,6300 Software,12195.66,Manual,divya,lead_1,Licence 5203
+J1827,2,2026-06-25,2000 Accounts Payable,-12195.66,Manual,divya,lead_1,Licence 5203
+J1828,1,2026-06-25,6500 Marketing,10862.58,Integration,integration,auto,Campaign 6986
+J1828,2,2026-06-25,2000 Accounts Payable,-10862.58,Integration,integration,auto,Campaign 6986
+J1829,1,2026-06-25,1200 Accounts Receivable,10933.24,Integration,integration,auto,Billing 69739
+J1829,2,2026-06-25,4100 Services Revenue,-10933.24,Integration,integration,auto,Billing 69739
+J1830,1,2026-06-25,6100 Salaries,150203.05,Integration,integration,auto,Payroll 7941
+J1830,2,2026-06-25,2100 Accrued Liabilities,-150203.05,Integration,integration,auto,Payroll 7941
+J1831,1,2026-06-25,6100 Salaries,86210.99,Manual,bruno,lead_2,Payroll 5431
+J1831,2,2026-06-25,2100 Accrued Liabilities,-86210.99,Manual,bruno,lead_2,Payroll 5431
+J1832,1,2026-06-25,1200 Accounts Receivable,61984.58,Integration,integration,auto,Billing 97729
+J1832,2,2026-06-25,4000 Product Revenue,-61984.58,Integration,integration,auto,Billing 97729
+J1833,1,2026-06-25,1200 Accounts Receivable,27320.76,Integration,integration,auto,Billing 22134
+J1833,2,2026-06-25,4000 Product Revenue,-27320.76,Integration,integration,auto,Billing 22134
+J1834,1,2026-06-25,6200 Travel,6766.21,Manual,ivan,lead_2,Travel claim 6722
+J1834,2,2026-06-25,2000 Accounts Payable,-6766.21,Manual,ivan,lead_2,Travel claim 6722
+J1835,1,2026-06-25,1200 Accounts Receivable,12079.93,Integration,integration,auto,Billing 91535
+J1835,2,2026-06-25,4000 Product Revenue,-12079.93,Integration,integration,auto,Billing 91535
+J1836,1,2026-06-25,6500 Marketing,9491.44,Manual,emil,lead_2,Campaign 5725
+J1836,2,2026-06-25,2000 Accounts Payable,-9491.44,Manual,emil,lead_2,Campaign 5725
+J1837,1,2026-06-25,6800 Utilities,5771.96,Manual,asha,lead_1,Utilities 9064
+J1837,2,2026-06-25,2000 Accounts Payable,-5771.96,Manual,asha,lead_1,Utilities 9064
+J1838,1,2026-06-25,6300 Software,17897.99,Manual,divya,lead_1,Licence 5236
+J1838,2,2026-06-25,2000 Accounts Payable,-17897.99,Manual,divya,lead_1,Licence 5236
+J1839,1,2026-06-25,6800 Utilities,5280.58,Integration,integration,auto,Utilities 4771
+J1839,2,2026-06-25,2000 Accounts Payable,-5280.58,Integration,integration,auto,Utilities 4771
+J1840,1,2026-06-25,6800 Utilities,2804.82,Manual,asha,lead_1,Utilities 3321
+J1840,2,2026-06-25,2000 Accounts Payable,-2804.82,Manual,asha,lead_1,Utilities 3321
+J1841,1,2026-06-25,1200 Accounts Receivable,27168.38,Integration,integration,auto,Billing 62666
+J1841,2,2026-06-25,4000 Product Revenue,-27168.38,Integration,integration,auto,Billing 62666
+J1842,1,2026-06-25,6100 Salaries,64922.25,Manual,bruno,lead_2,Payroll 4012
+J1842,2,2026-06-25,2100 Accrued Liabilities,-64922.25,Manual,bruno,lead_2,Payroll 4012
+J1843,1,2026-06-25,5000 Cost of Sales,38011.13,Manual,asha,lead_1,Supplier invoice 1818
+J1843,2,2026-06-25,2000 Accounts Payable,-38011.13,Manual,asha,lead_1,Supplier invoice 1818
+J1844,1,2026-06-25,6700 Training,2167.3,Integration,integration,auto,Training 9918
+J1844,2,2026-06-25,2000 Accounts Payable,-2167.3,Integration,integration,auto,Training 9918
+J1845,1,2026-06-25,6500 Marketing,24892.81,Integration,integration,auto,Campaign 3182
+J1845,2,2026-06-25,2000 Accounts Payable,-24892.81,Integration,integration,auto,Campaign 3182
+J1846,1,2026-06-25,1200 Accounts Receivable,48832.55,Integration,integration,auto,Billing 56467
+J1846,2,2026-06-25,4100 Services Revenue,-48832.55,Integration,integration,auto,Billing 56467
+J1847,1,2026-06-25,6400 Rent,42509.43,Manual,farah,lead_1,Rent 6829
+J1847,2,2026-06-25,2000 Accounts Payable,-42509.43,Manual,farah,lead_1,Rent 6829
+J1848,1,2026-06-25,6500 Marketing,47067.85,Integration,integration,auto,Campaign 8338
+J1848,2,2026-06-25,2000 Accounts Payable,-47067.85,Integration,integration,auto,Campaign 8338
+J1849,1,2026-06-25,6200 Travel,11093.84,Manual,chen,lead_1,Travel claim 1545
+J1849,2,2026-06-25,2000 Accounts Payable,-11093.84,Manual,chen,lead_1,Travel claim 1545
+J1850,1,2026-06-25,5000 Cost of Sales,50526.57,Manual,asha,lead_2,Supplier invoice 7074
+J1850,2,2026-06-25,2000 Accounts Payable,-50526.57,Manual,asha,lead_2,Supplier invoice 7074
+J1851,1,2026-06-25,6300 Software,52710.2,Integration,integration,auto,Licence 2822
+J1851,2,2026-06-25,2000 Accounts Payable,-52710.2,Integration,integration,auto,Licence 2822
+J1852,1,2026-06-25,6800 Utilities,4569.0,Integration,integration,auto,Utilities 9015
+J1852,2,2026-06-25,2000 Accounts Payable,-4569.0,Integration,integration,auto,Utilities 9015
+J1853,1,2026-06-25,5000 Cost of Sales,52553.6,Manual,hana,lead_2,Supplier invoice 3133
+J1853,2,2026-06-25,2000 Accounts Payable,-52553.6,Manual,hana,lead_2,Supplier invoice 3133
+J1854,1,2026-06-25,6500 Marketing,34292.42,Manual,emil,lead_1,Campaign 4204
+J1854,2,2026-06-25,2000 Accounts Payable,-34292.42,Manual,emil,lead_1,Campaign 4204
+J1855,1,2026-06-25,6400 Rent,45885.81,Manual,chen,lead_2,Rent 1999
+J1855,2,2026-06-25,2000 Accounts Payable,-45885.81,Manual,chen,lead_2,Rent 1999
+J1856,1,2026-06-25,6900 Office Costs,870.57,Manual,divya,lead_1,Office order 2106
+J1856,2,2026-06-25,2000 Accounts Payable,-870.57,Manual,divya,lead_1,Office order 2106
+J1857,1,2026-06-25,6700 Training,7199.55,Integration,integration,auto,Training 9391
+J1857,2,2026-06-25,2000 Accounts Payable,-7199.55,Integration,integration,auto,Training 9391
+J1858,1,2026-06-26,6100 Salaries,113065.19,Integration,integration,auto,Payroll 9834
+J1858,2,2026-06-26,2100 Accrued Liabilities,-113065.19,Integration,integration,auto,Payroll 9834
+J1859,1,2026-06-26,6100 Salaries,93851.62,Integration,integration,auto,Payroll 1546
+J1859,2,2026-06-26,2100 Accrued Liabilities,-93851.62,Integration,integration,auto,Payroll 1546
+J1860,1,2026-06-26,6500 Marketing,24737.11,Manual,emil,lead_2,Campaign 3332
+J1860,2,2026-06-26,2000 Accounts Payable,-24737.11,Manual,emil,lead_2,Campaign 3332
+J1861,1,2026-06-26,6200 Travel,739.9,Manual,goran,lead_1,
+J1861,2,2026-06-26,2000 Accounts Payable,-739.9,Manual,goran,lead_1,
+J1862,1,2026-06-26,6600 Legal Fees,8902.62,Manual,farah,lead_1,Legal work 2687
+J1862,2,2026-06-26,2100 Accrued Liabilities,-8902.62,Manual,farah,lead_1,Legal work 2687
+J1863,1,2026-06-26,6900 Office Costs,2838.19,Manual,treasury,lead_2,Bank fees
+J1863,2,2026-06-26,1000 Cash,-2838.19,Manual,treasury,lead_2,Bank fees
+J1864,1,2026-06-26,6600 Legal Fees,22345.91,Integration,integration,auto,Legal work 2052
+J1864,2,2026-06-26,2100 Accrued Liabilities,-22345.91,Integration,integration,auto,Legal work 2052
+J1865,1,2026-06-26,5000 Cost of Sales,-46676.1,Manual,hana,lead_2,Supplier invoice 3704 correction
+J1865,2,2026-06-26,2000 Accounts Payable,46676.1,Manual,hana,lead_2,Supplier invoice 3704 correction
+J1866,1,2026-06-26,6500 Marketing,561674.5,Manual,emil,lead_2,Campaign full year
+J1866,2,2026-06-26,2000 Accounts Payable,-561674.5,Manual,emil,lead_2,Campaign full year
+J1867,1,2026-06-26,6900 Office Costs,2281.15,Integration,integration,auto,Office order 8994
+J1867,2,2026-06-26,2000 Accounts Payable,-2281.15,Integration,integration,auto,Office order 8994
+J1868,1,2026-06-26,1200 Accounts Receivable,122237.74,Integration,integration,auto,Billing 51607
+J1868,2,2026-06-26,4100 Services Revenue,-122237.74,Integration,integration,auto,Billing 51607
+J1869,1,2026-06-26,6200 Travel,3067.03,Manual,goran,lead_2,Travel claim site B
+J1869,2,2026-06-26,2000 Accounts Payable,-3067.03,Manual,goran,lead_2,Travel claim site B
+J1870,1,2026-06-26,5000 Cost of Sales,46028.32,Manual,hana,lead_1,Supplier invoice 8935
+J1870,2,2026-06-26,2000 Accounts Payable,-46028.32,Manual,hana,lead_1,Supplier invoice 8935
+J1871,1,2026-06-26,1200 Accounts Receivable,11749.89,Integration,integration,auto,Billing 73030
+J1871,2,2026-06-26,4100 Services Revenue,-11749.89,Integration,integration,auto,Billing 73030
+J1872,1,2026-06-26,6200 Travel,4008.45,Manual,chen,lead_1,Travel claim 6974
+J1872,2,2026-06-26,2000 Accounts Payable,-4008.45,Manual,chen,lead_1,Travel claim 6974
+J1873,1,2026-06-26,6300 Software,10263.97,Manual,divya,lead_2,Licence 2745
+J1873,2,2026-06-26,2000 Accounts Payable,-10263.97,Manual,divya,lead_2,Licence 2745
+J1874,1,2026-06-26,6300 Software,12230.26,Integration,integration,auto,Licence 6302
+J1874,2,2026-06-26,2000 Accounts Payable,-12230.26,Integration,integration,auto,Licence 6302
+J1875,1,2026-06-26,6100 Salaries,89428.09,Manual,bruno,lead_1,Payroll 1226
+J1875,2,2026-06-26,2100 Accrued Liabilities,-89428.09,Manual,bruno,lead_1,Payroll 1226
+J1876,1,2026-06-26,6300 Software,13363.16,Integration,integration,auto,Licence 8478
+J1876,2,2026-06-26,2000 Accounts Payable,-13363.16,Integration,integration,auto,Licence 8478
+J1877,1,2026-06-26,6200 Travel,3067.03,Manual,goran,lead_2,Travel claim site A
+J1877,2,2026-06-26,2000 Accounts Payable,-3067.03,Manual,goran,lead_2,Travel claim site A
+J1878,1,2026-06-26,6200 Travel,5311.94,Manual,chen,lead_2,Travel claim 3516
+J1878,2,2026-06-26,2000 Accounts Payable,-5311.94,Manual,chen,lead_2,Travel claim 3516
+J1879,1,2026-06-26,6900 Office Costs,2778.31,Integration,integration,auto,Office order 6257
+J1879,2,2026-06-26,2000 Accounts Payable,-2778.31,Integration,integration,auto,Office order 6257
+J1880,1,2026-06-26,6100 Salaries,76435.06,Manual,bruno,lead_1,Payroll 7846
+J1880,2,2026-06-26,2100 Accrued Liabilities,-76435.06,Manual,bruno,lead_1,Payroll 7846
+J1881,1,2026-06-26,1200 Accounts Receivable,38003.57,Integration,integration,auto,Billing 30073
+J1881,2,2026-06-26,4000 Product Revenue,-38003.57,Integration,integration,auto,Billing 30073
+J1882,1,2026-06-26,1200 Accounts Receivable,11198.99,Integration,integration,auto,Billing 46138
+J1882,2,2026-06-26,4100 Services Revenue,-11198.99,Integration,integration,auto,Billing 46138
+J1883,1,2026-06-26,1200 Accounts Receivable,18369.28,Manual,asha,lead_2,Billing 46140
+J1883,2,2026-06-26,4100 Services Revenue,-18369.28,Manual,asha,lead_2,Billing 46140
+J1884,1,2026-06-26,1200 Accounts Receivable,38343.41,Integration,integration,auto,Billing 33925
+J1884,2,2026-06-26,4000 Product Revenue,-38343.41,Integration,integration,auto,Billing 33925
+J1885,1,2026-06-26,5000 Cost of Sales,31146.85,Manual,hana,lead_2,Supplier invoice 3879
+J1885,2,2026-06-26,2000 Accounts Payable,-31146.85,Manual,hana,lead_2,Supplier invoice 3879
+J1886,1,2026-06-26,6100 Salaries,112054.47,Integration,integration,auto,Payroll 5186
+J1886,2,2026-06-26,2100 Accrued Liabilities,-112054.47,Integration,integration,auto,Payroll 5186
+J1887,1,2026-06-26,6300 Software,16567.98,Manual,divya,lead_2,Licence 7274
+J1887,2,2026-06-26,1950 Suspense,-16567.98,Manual,divya,lead_2,Licence 7274
+J1888,1,2026-06-26,6300 Software,26406.61,Manual,divya,lead_2,Licence 6774
+J1888,2,2026-06-26,2000 Accounts Payable,-26406.61,Manual,divya,lead_2,Licence 6774
+J1889,1,2026-06-26,6200 Travel,2082.98,Manual,chen,lead_1,Travel claim 6461
+J1889,2,2026-06-26,2000 Accounts Payable,-2082.98,Manual,chen,lead_1,Travel claim 6461
+J1890,1,2026-06-26,6300 Software,39090.06,Manual,divya,lead_1,Licence 9580
+J1890,2,2026-06-26,2000 Accounts Payable,-39090.06,Manual,divya,lead_1,Licence 9580
+J1891,1,2026-06-27,6100 Salaries,68660.65,Integration,integration,auto,Payroll 7962
+J1891,2,2026-06-27,2100 Accrued Liabilities,-68660.65,Integration,integration,auto,Payroll 7962
+J1892,1,2026-06-27,6500 Marketing,11676.56,Integration,integration,auto,Campaign 4301
+J1892,2,2026-06-27,2000 Accounts Payable,-11676.56,Integration,integration,auto,Campaign 4301
+J1893,1,2026-06-27,6400 Rent,42970.41,Integration,integration,auto,Rent 5410
+J1893,2,2026-06-27,2000 Accounts Payable,-42970.41,Integration,integration,auto,Rent 5410
+J1894,1,2026-06-27,6500 Marketing,19579.89,Integration,integration,auto,Campaign 1500
+J1894,2,2026-06-27,2000 Accounts Payable,-19579.89,Integration,integration,auto,Campaign 1500
+J1895,1,2026-06-27,1200 Accounts Receivable,30733.68,Integration,integration,auto,Billing 17511
+J1895,2,2026-06-27,4100 Services Revenue,-30733.68,Integration,integration,auto,Billing 17511
+J1896,1,2026-06-27,6400 Rent,46987.7,Integration,integration,auto,Rent 5336
+J1896,2,2026-06-27,2000 Accounts Payable,-46987.7,Integration,integration,auto,Rent 5336
+J1897,1,2026-06-27,6500 Marketing,124758.58,Manual,emil,lead_1,Campaign 9164
+J1897,2,2026-06-27,2000 Accounts Payable,-124758.58,Manual,emil,lead_1,Campaign 9164
+J1898,1,2026-06-27,1200 Accounts Receivable,25896.29,Integration,integration,auto,Billing 76015
+J1898,2,2026-06-27,4000 Product Revenue,-25896.29,Integration,integration,auto,Billing 76015
+J1899,1,2026-06-27,1200 Accounts Receivable,65657.39,Integration,integration,auto,Billing 94965
+J1899,2,2026-06-27,4000 Product Revenue,-65657.39,Integration,integration,auto,Billing 94965
+J1900,1,2026-06-27,1200 Accounts Receivable,36778.2,Integration,integration,auto,Billing 23078
+J1900,2,2026-06-27,4000 Product Revenue,-36778.2,Integration,integration,auto,Billing 23078
+J1901,1,2026-06-27,6500 Marketing,27992.57,Integration,integration,auto,Campaign 2724
+J1901,2,2026-06-27,2000 Accounts Payable,-27992.57,Integration,integration,auto,Campaign 2724
+J1902,1,2026-06-27,1200 Accounts Receivable,28430.38,Integration,integration,auto,Billing 12722
+J1902,2,2026-06-27,4000 Product Revenue,-28430.38,Integration,integration,auto,Billing 12722
+J1903,1,2026-06-27,6400 Rent,46616.08,Integration,integration,auto,Rent 1872
+J1903,2,2026-06-27,2000 Accounts Payable,-46616.08,Integration,integration,auto,Rent 1872
+J1904,1,2026-06-27,6100 Salaries,82608.9,Manual,bruno,lead_2,Payroll 1818
+J1904,2,2026-06-27,2100 Accrued Liabilities,-82608.9,Manual,bruno,lead_2,Payroll 1818
+J1905,1,2026-06-27,6100 Salaries,94416.45,Integration,integration,auto,Payroll 3786
+J1905,2,2026-06-27,2100 Accrued Liabilities,-94416.45,Integration,integration,auto,Payroll 3786
+J1906,1,2026-06-27,6300 Software,15184.42,Integration,integration,auto,Licence 7995
+J1906,2,2026-06-27,2000 Accounts Payable,-15184.42,Integration,integration,auto,Licence 7995
+J1907,1,2026-06-27,6500 Marketing,26774.24,Integration,integration,auto,Campaign 3564
+J1907,2,2026-06-27,2000 Accounts Payable,-26774.24,Integration,integration,auto,Campaign 3564
+J1908,1,2026-06-27,6700 Training,3011.33,Integration,integration,auto,Training 2574
+J1908,2,2026-06-27,2000 Accounts Payable,-3011.33,Integration,integration,auto,Training 2574
+J1909,1,2026-06-27,1200 Accounts Receivable,15588.62,Integration,integration,auto,Billing 36256
+J1909,2,2026-06-27,4100 Services Revenue,-15588.62,Integration,integration,auto,Billing 36256
+J1910,1,2026-06-27,6600 Legal Fees,16014.84,Integration,integration,auto,Legal work 3808
+J1910,2,2026-06-27,2100 Accrued Liabilities,-16014.84,Integration,integration,auto,Legal work 3808
+J1911,1,2026-06-28,1200 Accounts Receivable,5322.53,Integration,integration,auto,Billing 69401
+J1911,2,2026-06-28,4100 Services Revenue,-5322.53,Integration,integration,auto,Billing 69401
+J1912,1,2026-06-28,6300 Software,18127.18,Integration,integration,auto,Licence 9897
+J1912,2,2026-06-28,2000 Accounts Payable,-18127.18,Integration,integration,auto,Licence 9897
+J1913,1,2026-06-28,6400 Rent,44167.41,Integration,integration,auto,Rent 3784
+J1913,2,2026-06-28,2000 Accounts Payable,-44167.41,Integration,integration,auto,Rent 3784
+J1914,1,2026-06-28,5000 Cost of Sales,30425.83,Integration,integration,auto,Supplier invoice 7023
+J1914,2,2026-06-28,2000 Accounts Payable,-30425.83,Integration,integration,auto,Supplier invoice 7023
+J1915,1,2026-06-28,6500 Marketing,22994.33,Integration,integration,auto,Campaign 9608
+J1915,2,2026-06-28,2000 Accounts Payable,-22994.33,Integration,integration,auto,Campaign 9608
+J1916,1,2026-06-28,1200 Accounts Receivable,17833.41,Integration,integration,auto,Billing 78106
+J1916,2,2026-06-28,4100 Services Revenue,-17833.41,Integration,integration,auto,Billing 78106
+J1917,1,2026-06-28,1200 Accounts Receivable,84682.93,Integration,integration,auto,Billing 12495
+J1917,2,2026-06-28,4100 Services Revenue,-84682.93,Integration,integration,auto,Billing 12495
+J1918,1,2026-06-28,6900 Office Costs,1683.23,Integration,integration,auto,Office order 2675
+J1918,2,2026-06-28,2000 Accounts Payable,-1683.23,Integration,integration,auto,Office order 2675
+J1919,1,2026-06-28,6800 Utilities,6824.14,Integration,integration,auto,Utilities 8724
+J1919,2,2026-06-28,2000 Accounts Payable,-6824.14,Integration,integration,auto,Utilities 8724
+J1920,1,2026-06-28,6200 Travel,1302.82,Integration,integration,auto,Travel claim 7037
+J1920,2,2026-06-28,2000 Accounts Payable,-1302.82,Integration,integration,auto,Travel claim 7037
+J1921,1,2026-06-28,6700 Training,3001.59,Integration,integration,auto,Training 4159
+J1921,2,2026-06-28,2000 Accounts Payable,-3001.59,Integration,integration,auto,Training 4159
+J1922,1,2026-06-28,6400 Rent,44227.78,Manual,farah,lead_1,Rent 5855
+J1922,2,2026-06-28,2000 Accounts Payable,-44227.78,Manual,farah,lead_1,Rent 5855
+J1923,1,2026-06-28,6900 Office Costs,5329.75,Manual,goran,lead_1,Office order 4284
+J1923,2,2026-06-28,2000 Accounts Payable,-5329.75,Manual,goran,lead_1,Office order 4284
+J1924,1,2026-06-28,1200 Accounts Receivable,19972.22,Integration,integration,auto,Billing 38009
+J1924,2,2026-06-28,4100 Services Revenue,-19972.22,Integration,integration,auto,Billing 38009
+J1925,1,2026-06-28,1200 Accounts Receivable,38090.11,Integration,integration,auto,Billing 61388
+J1925,2,2026-06-28,4000 Product Revenue,-38090.11,Integration,integration,auto,Billing 61388
+J1926,1,2026-06-28,6300 Software,24714.01,Manual,hana,lead_2,Licence 6022
+J1926,2,2026-06-28,2000 Accounts Payable,-24714.01,Manual,hana,lead_2,Licence 6022
+J1927,1,2026-06-28,6800 Utilities,5105.95,Integration,integration,auto,Utilities 7451
+J1927,2,2026-06-28,2000 Accounts Payable,-5105.95,Integration,integration,auto,Utilities 7451
+J1928,1,2026-06-28,6100 Salaries,65773.19,Integration,integration,auto,Payroll 6343
+J1928,2,2026-06-28,2100 Accrued Liabilities,-65773.19,Integration,integration,auto,Payroll 6343
+J1929,1,2026-06-28,5000 Cost of Sales,137373.4,Manual,hana,lead_2,Supplier invoice 1707
+J1929,2,2026-06-28,2000 Accounts Payable,-137373.4,Manual,hana,lead_2,Supplier invoice 1707
+J1930,1,2026-06-28,6400 Rent,45802.62,Integration,integration,auto,Rent 4251
+J1930,2,2026-06-28,2000 Accounts Payable,-45802.62,Integration,integration,auto,Rent 4251
+J1931,1,2026-06-29,6300 Software,10885.38,Integration,integration,auto,Licence 4125
+J1931,2,2026-06-29,2000 Accounts Payable,-10885.38,Integration,integration,auto,Licence 4125
+J1932,1,2026-06-29,6700 Training,705.22,Integration,integration,auto,Training 4231
+J1932,2,2026-06-29,2000 Accounts Payable,-705.22,Integration,integration,auto,Training 4231
+J1933,1,2026-06-29,1200 Accounts Receivable,31848.38,Integration,integration,auto,Billing 40074
+J1933,2,2026-06-29,4100 Services Revenue,-31848.38,Integration,integration,auto,Billing 40074
+J1934,1,2026-06-29,6200 Travel,1003.29,Manual,chen,lead_1,Travel claim 5397
+J1934,2,2026-06-29,2000 Accounts Payable,-1003.29,Manual,chen,lead_1,Travel claim 5397
+J1935,1,2026-06-29,1200 Accounts Receivable,8872.04,Integration,integration,auto,Billing 18888
+J1935,2,2026-06-29,4100 Services Revenue,-8872.04,Integration,integration,auto,Billing 18888
+J1936,1,2026-06-29,5000 Cost of Sales,150000,Manual,hana,lead_2,Accrual June
+J1936,2,2026-06-29,2100 Accrued Liabilities,-150000,Manual,hana,lead_2,Accrual June
+J1937,1,2026-06-29,6900 Office Costs,21135.83,Manual,divya,lead_1,Office order 2696
+J1937,2,2026-06-29,2000 Accounts Payable,-21135.83,Manual,divya,lead_1,Office order 2696
+J1938,1,2026-06-29,6200 Travel,3940.94,Manual,chen,lead_1,Travel claim 7884
+J1938,2,2026-06-29,2000 Accounts Payable,-3940.94,Manual,chen,lead_1,Travel claim 7884
+J1939,1,2026-06-29,6200 Travel,9814.14,Integration,integration,auto,Travel claim 9595
+J1939,2,2026-06-29,2000 Accounts Payable,-9814.14,Integration,integration,auto,Travel claim 9595
+J1940,1,2026-06-29,6700 Training,1293.85,Integration,integration,auto,Training 9293
+J1940,2,2026-06-29,2000 Accounts Payable,-1293.85,Integration,integration,auto,Training 9293
+J1941,1,2026-06-29,6500 Marketing,46591.02,Manual,emil,lead_1,Campaign 5560
+J1941,2,2026-06-29,2000 Accounts Payable,-46591.02,Manual,emil,lead_1,Campaign 5560
+J1942,1,2026-06-29,6600 Legal Fees,26633.47,Integration,integration,auto,Legal work 1796
+J1942,2,2026-06-29,2100 Accrued Liabilities,-26633.47,Integration,integration,auto,Legal work 1796
+J1943,1,2026-06-29,6600 Legal Fees,7838.27,Manual,farah,lead_1,Legal work 5004
+J1943,2,2026-06-29,2100 Accrued Liabilities,-7838.27,Manual,farah,lead_1,Legal work 5004
+J1944,1,2026-06-29,6300 Software,4367.01,Integration,integration,auto,Licence 7426
+J1944,2,2026-06-29,2000 Accounts Payable,-4367.01,Integration,integration,auto,Licence 7426
+J1945,1,2026-06-29,5000 Cost of Sales,150000,Manual,hana,lead_1,Accrual June
+J1945,2,2026-06-29,2100 Accrued Liabilities,-150000,Manual,hana,lead_1,Accrual June
+J1946,1,2026-06-29,6400 Rent,44829.87,Integration,integration,auto,Rent 1351
+J1946,2,2026-06-29,2000 Accounts Payable,-44829.87,Integration,integration,auto,Rent 1351
+J1947,1,2026-06-29,6800 Utilities,7196.64,Integration,integration,auto,Utilities 4778
+J1947,2,2026-06-29,2000 Accounts Payable,-7196.64,Integration,integration,auto,Utilities 4778
+J1948,1,2026-06-29,6300 Software,13024.6,Integration,integration,auto,Licence 2170
+J1948,2,2026-06-29,2000 Accounts Payable,-13024.6,Integration,integration,auto,Licence 2170
+J1949,1,2026-06-29,5000 Cost of Sales,101274.16,Integration,integration,auto,Supplier invoice 5785
+J1949,2,2026-06-29,2000 Accounts Payable,-101274.16,Integration,integration,auto,Supplier invoice 5785
+J1950,1,2026-06-29,6300 Software,181088.43,Manual,divya,lead_2,Licence full year
+J1950,2,2026-06-29,2000 Accounts Payable,-181088.43,Manual,divya,lead_2,Licence full year
+J1951,1,2026-06-29,6400 Rent,46535.32,Manual,farah,lead_1,Rent 1140
+J1951,2,2026-06-29,2000 Accounts Payable,-46535.32,Manual,farah,lead_1,Rent 1140
+J1952,1,2026-06-29,6100 Salaries,94752.72,Manual,bruno,lead_1,Payroll 4848
+J1952,2,2026-06-29,2100 Accrued Liabilities,-94752.72,Manual,bruno,lead_1,Payroll 4848
+J1953,1,2026-06-29,6900 Office Costs,1824.81,Manual,goran,lead_1,Office order 6134
+J1953,2,2026-06-29,2000 Accounts Payable,-1824.81,Manual,goran,lead_1,Office order 6134
+J1954,1,2026-06-29,6200 Travel,4391.5,Manual,goran,lead_2,Travel claim 8069
+J1954,2,2026-06-29,2000 Accounts Payable,-4391.5,Manual,goran,lead_2,Travel claim 8069
+J1955,1,2026-06-29,6800 Utilities,5093.66,Manual,asha,lead_1,Utilities 1475
+J1955,2,2026-06-29,2000 Accounts Payable,-5093.66,Manual,asha,lead_1,Utilities 1475
+J1956,1,2026-06-29,6600 Legal Fees,48587.08,Manual,farah,lead_2,Legal work full year
+J1956,2,2026-06-29,2100 Accrued Liabilities,-48587.08,Manual,farah,lead_2,Legal work full year
+J1957,1,2026-06-29,6600 Legal Fees,10034.27,Integration,integration,auto,Legal work 6129
+J1957,2,2026-06-29,2100 Accrued Liabilities,-10034.27,Integration,integration,auto,Legal work 6129
+J1958,1,2026-06-29,6200 Travel,1553.22,Manual,ivan,lead_2,Travel claim 4048
+J1958,2,2026-06-29,2000 Accounts Payable,-1553.22,Manual,ivan,lead_2,Travel claim 4048
+J1959,1,2026-06-29,6600 Legal Fees,17265.97,Manual,farah,lead_2,Legal work 6790
+J1959,2,2026-06-29,2100 Accrued Liabilities,-17265.97,Manual,farah,lead_2,Legal work 6790
+J1960,1,2026-06-29,6100 Salaries,111519.78,Manual,bruno,lead_2,Payroll 7742
+J1960,2,2026-06-29,2100 Accrued Liabilities,-111519.78,Manual,bruno,lead_2,Payroll 7742
+J1961,1,2026-06-29,6900 Office Costs,747.88,Integration,integration,auto,Office order 9347
+J1961,2,2026-06-29,2000 Accounts Payable,-747.88,Integration,integration,auto,Office order 9347
+J1962,1,2026-06-29,6800 Utilities,5765.93,Integration,integration,auto,Utilities 2450
+J1962,2,2026-06-29,2000 Accounts Payable,-5765.93,Integration,integration,auto,Utilities 2450
+J1963,1,2026-06-29,6100 Salaries,82961.92,Manual,bruno,lead_2,Payroll 4499
+J1963,2,2026-06-29,2100 Accrued Liabilities,-82961.92,Manual,bruno,lead_2,Payroll 4499
+J1964,1,2026-06-29,6200 Travel,17464.72,Manual,chen,lead_1,Travel claim 4741
+J1964,2,2026-06-29,2000 Accounts Payable,-17464.72,Manual,chen,lead_1,Travel claim 4741
+J1965,1,2026-06-29,5000 Cost of Sales,200000,Manual,asha,lead_2,Accrual June
+J1965,2,2026-06-29,2100 Accrued Liabilities,-200000,Manual,asha,lead_2,Accrual June
+J1966,1,2026-06-29,1200 Accounts Receivable,18791.35,Integration,integration,auto,Billing 60356
+J1966,2,2026-06-29,4100 Services Revenue,-18791.35,Integration,integration,auto,Billing 60356
+J1967,1,2026-06-29,6200 Travel,829.95,Manual,ivan,lead_2,Travel claim 9759
+J1967,2,2026-06-29,2000 Accounts Payable,-829.95,Manual,ivan,lead_2,Travel claim 9759
+J1968,1,2026-06-29,6300 Software,30909.19,Manual,divya,lead_1,Licence 9593
+J1968,2,2026-06-29,2000 Accounts Payable,-30909.19,Manual,divya,lead_1,Licence 9593
+J1969,1,2026-06-29,1200 Accounts Receivable,55152.19,Integration,integration,auto,Billing 83313
+J1969,2,2026-06-29,4100 Services Revenue,-55152.19,Integration,integration,auto,Billing 83313
+J1970,1,2026-06-29,6200 Travel,2251.79,Integration,integration,auto,Travel claim 3235
+J1970,2,2026-06-29,2000 Accounts Payable,-2251.79,Integration,integration,auto,Travel claim 3235
+J1971,1,2026-06-29,6100 Salaries,85971.23,Manual,bruno,lead_2,Payroll 7927
+J1971,2,2026-06-29,2100 Accrued Liabilities,-85971.23,Manual,bruno,lead_2,Payroll 7927
+J1972,1,2026-06-29,6200 Travel,3893.5,Manual,chen,lead_2,Travel claim 9793
+J1972,2,2026-06-29,2000 Accounts Payable,-3893.5,Manual,chen,lead_2,Travel claim 9793
+J1973,1,2026-06-30,1200 Accounts Receivable,27222.17,Integration,integration,auto,Billing 72046
+J1973,2,2026-06-30,4000 Product Revenue,-27222.17,Integration,integration,auto,Billing 72046
+J1974,1,2026-06-30,6200 Travel,1178.29,Manual,ivan,lead_1,Travel claim 9888
+J1974,2,2026-06-30,2000 Accounts Payable,-1178.29,Manual,ivan,lead_1,Travel claim 9888
+J1975,1,2026-06-30,1200 Accounts Receivable,31076.61,Integration,integration,auto,Billing 43697
+J1975,2,2026-06-30,4000 Product Revenue,-31076.61,Integration,integration,auto,Billing 43697
+J1976,1,2026-06-30,6600 Legal Fees,28302.04,Integration,integration,auto,Legal work 7190
+J1976,2,2026-06-30,2100 Accrued Liabilities,-28302.04,Integration,integration,auto,Legal work 7190
+J1977,1,2026-06-30,6100 Salaries,100000,Manual,bruno,lead_1,Accrual June
+J1977,2,2026-06-30,2100 Accrued Liabilities,-100000,Manual,bruno,lead_1,Accrual June
+J1978,1,2026-06-30,5000 Cost of Sales,73851.3,Manual,hana,lead_1,Supplier invoice 8670
+J1978,2,2026-06-30,2000 Accounts Payable,-73851.3,Manual,hana,lead_1,Supplier invoice 8670
+J1979,1,2026-06-30,6300 Software,4402.54,Integration,integration,auto,Licence 8458
+J1979,2,2026-06-30,2000 Accounts Payable,-4402.54,Integration,integration,auto,Licence 8458
+J1980,1,2026-06-30,6800 Utilities,5025.25,Integration,integration,auto,Utilities 4420
+J1980,2,2026-06-30,2000 Accounts Payable,-5025.25,Integration,integration,auto,Utilities 4420
+J1981,1,2026-06-30,5000 Cost of Sales,137006.43,Integration,integration,auto,Supplier invoice 6827
+J1981,2,2026-06-30,2000 Accounts Payable,-137006.43,Integration,integration,auto,Supplier invoice 6827
+J1982,1,2026-06-30,1200 Accounts Receivable,24447.93,Integration,integration,auto,Billing 69349
+J1982,2,2026-06-30,4000 Product Revenue,-24447.93,Integration,integration,auto,Billing 69349
+J1983,1,2026-06-30,6500 Marketing,16997.59,Manual,emil,goran,Campaign 4337
+J1983,2,2026-06-30,2000 Accounts Payable,-16997.59,Manual,emil,goran,Campaign 4337
+J1984,1,2026-06-30,6200 Travel,1106.23,Manual,ivan,lead_1,Travel claim 5012
+J1984,2,2026-06-30,2000 Accounts Payable,-1106.23,Manual,ivan,lead_1,Travel claim 5012
+J1985,1,2026-06-30,6900 Office Costs,573.27,Manual,divya,lead_1,Office order 2284
+J1985,2,2026-06-30,2000 Accounts Payable,-573.27,Manual,divya,lead_1,Office order 2284
+J1986,1,2026-06-30,6300 Software,10822.51,Integration,integration,auto,Licence 7727
+J1986,2,2026-06-30,2000 Accounts Payable,-10822.51,Integration,integration,auto,Licence 7727
+J1987,1,2026-06-30,1200 Accounts Receivable,12468.55,Manual,asha,lead_2,Billing 33706
+J1987,2,2026-06-30,4100 Services Revenue,-12468.55,Manual,asha,lead_2,Billing 33706
+J1988,1,2026-06-30,6800 Utilities,4295.99,Integration,integration,auto,Utilities 5294
+J1988,2,2026-06-30,2000 Accounts Payable,-4295.99,Integration,integration,auto,Utilities 5294
+J1989,1,2026-06-30,6200 Travel,8659.01,Manual,chen,lead_2,Travel claim 4465
+J1989,2,2026-06-30,2000 Accounts Payable,-8659.01,Manual,chen,lead_2,Travel claim 4465
+J1990,1,2026-06-30,5000 Cost of Sales,150000,Manual,hana,lead_2,Accrual June
+J1990,2,2026-06-30,2100 Accrued Liabilities,-150000,Manual,hana,lead_2,Accrual June
+J1991,1,2026-06-30,6300 Software,22623.06,Integration,integration,auto,Licence 5767
+J1991,2,2026-06-30,2000 Accounts Payable,-22623.06,Integration,integration,auto,Licence 5767
+J1992,1,2026-06-30,6200 Travel,15884.82,Integration,integration,auto,Travel claim 1035
+J1992,2,2026-06-30,2000 Accounts Payable,-15884.82,Integration,integration,auto,Travel claim 1035
+J1993,1,2026-06-30,1200 Accounts Receivable,10216.35,Integration,integration,auto,Billing 86618
+J1993,2,2026-06-30,4000 Product Revenue,-10216.35,Integration,integration,auto,Billing 86618
+J1994,1,2026-06-30,6100 Salaries,86835.82,Integration,integration,auto,Payroll 3464
+J1994,2,2026-06-30,2100 Accrued Liabilities,-86835.82,Integration,integration,auto,Payroll 3464
+J1995,1,2026-06-30,6200 Travel,11405.26,Manual,goran,lead_2,
+J1995,2,2026-06-30,2000 Accounts Payable,-11405.26,Manual,goran,lead_2,
+J1996,1,2026-06-30,5000 Cost of Sales,150000,Manual,hana,lead_2,Accrual June
+J1996,2,2026-06-30,2100 Accrued Liabilities,-150000,Manual,hana,lead_2,Accrual June
+J1997,1,2026-06-30,5000 Cost of Sales,200000,Manual,asha,lead_2,Accrual June
+J1997,2,2026-06-30,2100 Accrued Liabilities,-200000,Manual,asha,lead_2,Accrual June
+J1998,1,2026-06-30,6900 Office Costs,1049.11,Manual,goran,lead_1,Office order 2514
+J1998,2,2026-06-30,2000 Accounts Payable,-1049.11,Manual,goran,lead_1,Office order 2514
+J1999,1,2026-06-30,6300 Software,32819.23,Integration,integration,auto,Licence 2953
+J1999,2,2026-06-30,2000 Accounts Payable,-32819.23,Integration,integration,auto,Licence 2953
+J2000,1,2026-06-30,5000 Cost of Sales,39335.84,Integration,integration,auto,Supplier invoice 5165
+J2000,2,2026-06-30,2000 Accounts Payable,-39335.84,Integration,integration,auto,Supplier invoice 5165
+J2001,1,2026-06-30,1200 Accounts Receivable,18729.98,Integration,integration,auto,Billing 77172
+J2001,2,2026-06-30,4000 Product Revenue,-18729.98,Integration,integration,auto,Billing 77172
+J2002,1,2026-06-30,5000 Cost of Sales,150000,Manual,asha,lead_2,Accrual June
+J2002,2,2026-06-30,2100 Accrued Liabilities,-150000,Manual,asha,lead_2,Accrual June
+J2003,1,2026-06-30,6900 Office Costs,1910.8,Manual,divya,lead_2,Office order 4990
+J2003,2,2026-06-30,2000 Accounts Payable,-1910.8,Manual,divya,lead_2,Office order 4990
+J2004,1,2026-06-30,1200 Accounts Receivable,24748.22,Integration,integration,auto,Billing 16925
+J2004,2,2026-06-30,4100 Services Revenue,-24748.22,Integration,integration,auto,Billing 16925
+J2005,1,2026-06-30,6100 Salaries,200000,Manual,bruno,lead_1,Accrual June
+J2005,2,2026-06-30,2100 Accrued Liabilities,-200000,Manual,bruno,lead_1,Accrual June
+J2006,1,2026-06-30,6700 Training,3043.92,Manual,chen,lead_2,Training 2397
+J2006,2,2026-06-30,2000 Accounts Payable,-3043.92,Manual,chen,lead_2,Training 2397
+J2007,1,2026-06-30,6600 Legal Fees,7440.21,Integration,integration,auto,Legal work 7612
+J2007,2,2026-06-30,2100 Accrued Liabilities,-7440.21,Integration,integration,auto,Legal work 7612
+J2008,1,2026-06-30,6900 Office Costs,1143.59,Integration,integration,auto,Office order 2720
+J2008,2,2026-06-30,2000 Accounts Payable,-1143.59,Integration,integration,auto,Office order 2720
+J2009,1,2026-06-30,1200 Accounts Receivable,54954.58,Integration,integration,auto,Billing 33184
+J2009,2,2026-06-30,4000 Product Revenue,-54954.58,Integration,integration,auto,Billing 33184
+J2010,1,2026-06-30,1200 Accounts Receivable,18208.67,Integration,integration,auto,Billing 13800
+J2010,2,2026-06-30,4000 Product Revenue,-18208.67,Integration,integration,auto,Billing 13800
+J2011,1,2026-06-30,6100 Salaries,200000,Manual,bruno,lead_2,Accrual June
+J2011,2,2026-06-30,2100 Accrued Liabilities,-200000,Manual,bruno,lead_2,Accrual June
+J2012,1,2026-06-30,6700 Training,3812.33,Integration,integration,auto,Training 5604
+J2012,2,2026-06-30,2000 Accounts Payable,-3812.33,Integration,integration,auto,Training 5604
+J2013,1,2026-06-30,6100 Salaries,200000,Manual,bruno,lead_1,Accrual June
+J2013,2,2026-06-30,2100 Accrued Liabilities,-200000,Manual,bruno,lead_1,Accrual June
+J2014,1,2026-06-30,6600 Legal Fees,8022.37,Integration,integration,auto,Legal work 7001
+J2014,2,2026-06-30,2100 Accrued Liabilities,-8022.37,Integration,integration,auto,Legal work 7001
+J2015,1,2026-06-30,6900 Office Costs,1286.1,Manual,treasury,lead_1,Bank fees
+J2015,2,2026-06-30,1000 Cash,-1286.1,Manual,treasury,lead_1,Bank fees
+J2016,1,2026-06-30,6900 Office Costs,1405.26,Integration,integration,auto,Office order 3476
+J2016,2,2026-06-30,2000 Accounts Payable,-1405.26,Integration,integration,auto,Office order 3476
+J2017,1,2026-06-30,1200 Accounts Receivable,12877.12,Integration,integration,auto,Billing 51342
+J2017,2,2026-06-30,4100 Services Revenue,-12877.12,Integration,integration,auto,Billing 51342
+J2018,1,2026-06-30,5000 Cost of Sales,150000,Manual,hana,lead_1,Accrual June
+J2018,2,2026-06-30,2100 Accrued Liabilities,-150000,Manual,hana,lead_1,Accrual June
+J2019,1,2026-06-30,6800 Utilities,4151.26,Integration,integration,auto,Utilities 6847
+J2019,2,2026-06-30,2000 Accounts Payable,-4151.26,Integration,integration,auto,Utilities 6847
+J2020,1,2026-06-30,1200 Accounts Receivable,55155.46,Integration,integration,auto,Billing 86357
+J2020,2,2026-06-30,4000 Product Revenue,-55155.46,Integration,integration,auto,Billing 86357
+J2021,1,2026-06-30,6800 Utilities,5159.71,Manual,asha,lead_1,Utilities 8932
+J2021,2,2026-06-30,2000 Accounts Payable,-5159.71,Manual,asha,lead_1,Utilities 8932
+J2022,1,2026-06-30,6600 Legal Fees,-8354.06,Manual,farah,lead_1,Legal work 3234
+J2022,2,2026-06-30,2100 Accrued Liabilities,8354.06,Manual,farah,lead_1,Legal work 3234
+J2023,1,2026-06-30,1200 Accounts Receivable,12722.38,Integration,integration,auto,Billing 24000
+J2023,2,2026-06-30,4100 Services Revenue,-12722.38,Integration,integration,auto,Billing 24000
+J2024,1,2026-06-30,6700 Training,10296.15,Integration,integration,auto,Training 9827
+J2024,2,2026-06-30,2000 Accounts Payable,-10296.15,Integration,integration,auto,Training 9827
+J2025,1,2026-06-30,6200 Travel,410.7,Manual,goran,lead_2,Travel claim 5542
+J2025,2,2026-06-30,2000 Accounts Payable,-410.7,Manual,goran,lead_2,Travel claim 5542
