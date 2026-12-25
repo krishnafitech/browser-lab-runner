@@ -29,6 +29,17 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 
 `notebooks/` has every step lab as a Jupyter notebook. Open one in Colab, or download it and run it on your own computer. It loads its data files from this repository and needs no key. `labrunner notebooks labs` makes the files again from `labs/`, so please change a lab there and not in the notebook.
 
+## The same in Excel
+
+`worksheets/` has an Excel file for some labs, for people who do the same job in a spreadsheet. The sheet Work has empty cells and a check next to them, the sheet Solved has the formulas, and the ledger is in the file when the lab needs it. The files so far: `first-python-pnl`, `ledger-to-pnl` and `explain-the-profit-gap`.
+
+`src/labrunner/worksheets.py` builds them, and the tests compare the results with the labs. To build them again you need openpyxl and LibreOffice:
+
+```
+pip install -e ".[worksheets]"
+labrunner worksheets
+```
+
 ## Labs
 
 - `first-python-pnl`: a first lab for a reader who has never coded. Names, arithmetic, a list, a percent and one function, on a one-month P&L.
@@ -97,6 +108,7 @@ labrunner data --out data/company
 - `web/` the page: `lab.js`, `lab.css`, `index.html`
 - `labs/` the labs and `manifest.json`
 - `data/` shared data
+- `worksheets/` the Excel files
 - `src/labrunner/` the data builder, the checker and the runner
 - `tests/` tests
 
