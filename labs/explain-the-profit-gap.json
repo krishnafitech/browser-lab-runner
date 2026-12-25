@@ -11,7 +11,7 @@
     "company/budget_vs_actual.csv",
     "company/ledger_january.csv"
   ],
-  "setup": "import csv\n\n# Budget for January: one amount for each cost center and account.\nbudget = {}\nwith open(\"company/budget_vs_actual.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        if row[\"month\"] == \"2026-01\":\n            budget[row[\"cost_center\"], row[\"account\"]] = float(row[\"budget\"])\n\n# Actual for January: the ledger lines added up, as in lab 3.\nactual = {}\nwith open(\"company/ledger_january.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        key = (row[\"cost_center\"], row[\"account\"])\n        actual[key] = actual.get(key, 0) + float(row[\"debit\"]) - float(row[\"credit\"])\n\n\ndef show(name, amount):\n    print(f\"{name:<32}{amount:>10,.0f}\")\n",
+  "setup": "import csv\n\n# Budget for January: one amount for each cost center and account.\nbudget = {}\nwith open(\"company/budget_vs_actual.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        if row[\"month\"] == \"2026-01\":\n            budget[row[\"cost_center\"], row[\"account\"]] = float(row[\"budget\"])\n\n# Actual for January: the ledger lines added up, as in lab 3.\nactual = {}\nwith open(\"company/ledger_january.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        key = (row[\"cost_center\"], row[\"account\"])\n        actual[key] = actual.get(key, 0) + float(row[\"debit\"]) - float(row[\"credit\"])\n\n\ndef show(name, amount):\n    print(f\"{name:<29}{amount:>8,.0f}\")\n",
   "steps": [
     {
       "title": "Put two files side by side",
