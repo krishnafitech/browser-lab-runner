@@ -21,6 +21,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `first-python-pnl`: a first lab for a reader who has never coded. Names, arithmetic, a list, a percent and one function, on a one-month P&L.
 - `read-a-ledger`: open a ledger export, read rows and columns, and set aside the bad lines with a reason.
 - `ledger-to-pnl`: add up a ledger by account, build a one-month P&L, and find the account the report forgot.
+- `explain-the-profit-gap`: compare the January budget with the ledger, find the line to explain, walk from planned to actual profit, and write the comment from the numbers.
 - `variance-basics`: budget vs actual for a reader who has never coded. Variance, percent, a threshold, and the cost center that is most over budget.
 - `forecast-last-quarter`: forecast a quarter by run rate, year-to-date average and budget, then score each against the actual.
 - `headcount-to-cost`: turn a hiring plan into a salary budget. Headcount against FTE, months paid, and a hiring delay.
@@ -74,7 +75,7 @@ labrunner run labs
 
 ## Take part
 
-The labs, the code and the data are open and free. Use them, change them and share them. To ask a question, report a mistake or suggest a lab, open an issue. To add a lab or fix one, send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
+The labs, the code and the data are open and free. Use them, change them and share them. To report a mistake or suggest a lab, open an issue. To add a lab or fix one, send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
 
 ## Add a lab
 

@@ -1,0 +1,55 @@
+{
+  "id": "explain-the-profit-gap",
+  "title": "Explain the gap between budget and actual",
+  "track": "Learn and Build",
+  "part": "Python for finance",
+  "topic": "FP&A, Budgeting & Forecasting",
+  "level": "After lab 3",
+  "minutes": 30,
+  "summary": "Put the January budget next to the ledger, find the line that needs an explanation, and walk from the planned profit to the actual one.",
+  "data": [
+    "company/budget_vs_actual.csv",
+    "company/ledger_january.csv"
+  ],
+  "setup": "import csv\n\n# Budget for January: one amount for each cost center and account.\nbudget = {}\nwith open(\"company/budget_vs_actual.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        if row[\"month\"] == \"2026-01\":\n            budget[row[\"cost_center\"], row[\"account\"]] = float(row[\"budget\"])\n\n# Actual for January: the ledger lines added up, as in lab 3.\nactual = {}\nwith open(\"company/ledger_january.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        key = (row[\"cost_center\"], row[\"account\"])\n        actual[key] = actual.get(key, 0) + float(row[\"debit\"]) - float(row[\"credit\"])\n\n\ndef show(name, amount):\n    print(f\"{name:<29}{amount:>8,.0f}\")\n",
+  "steps": [
+    {
+      "title": "Put two files side by side",
+      "text": "The budget is in one file and the ledger in another. The setup code reads both into dictionaries, `budget` and `actual`. The name on the left now has two parts: the cost center and the account.\n\nPress Run. Both files answer to the same two-part name, so you can compare them line by line.",
+      "code": "print(\"Budget lines:\", len(budget))\n\nprint(\"IT Software, budget:\", budget[\"IT\", \"Software\"])\nprint(\"IT Software, actual:\", actual[\"IT\", \"Software\"])\n"
+    },
+    {
+      "title": "Work out the variance",
+      "text": "Variance here is actual minus budget. For a cost, a negative number means less was spent than planned.\n\n`key` is the two-part name of the line. Replace the `0` with the actual of this line minus the budget of this line. Then press Check.",
+      "code": "total = 0\nfor key in budget:\n    variance = 0\n    total = total + variance\n\nshow(\"Budget\", sum(budget.values()))\nshow(\"Actual minus budget\", total)\n",
+      "check": "assert total != 0, \"Not yet. Read both values with the same key: actual[key] and budget[key].\"\nassert total == -278, \"The order matters. Take actual minus budget.\"\n",
+      "hint": "variance = actual[key] - budget[key]",
+      "solution": "total = 0\nfor key in budget:\n    variance = actual[key] - budget[key]\n    total = total + variance\n\nshow(\"Budget\", sum(budget.values()))\nshow(\"Actual minus budget\", total)\n"
+    },
+    {
+      "title": "Keep only the lines that matter",
+      "text": "The code flags each line that is 5 percent or more away from budget. Press Run. Three lines come up, but two of them are about very small amounts: 12 and 8.\n\nAdd a second condition with `and`: the variance must also be 50 or more, up or down. `abs(variance)` gives the size without the sign. Then press Check.",
+      "code": "flagged = []\nfor key in budget:\n    variance = actual[key] - budget[key]\n    percent = variance / budget[key] * 100\n    if abs(percent) >= 5:\n        flagged.append(key)\n        print(key[0], key[1], round(variance), \"or\", round(percent, 1), \"percent\")\n\nprint(\"Lines to explain:\", len(flagged))\n",
+      "check": "assert len(flagged) > 0, \"Now no line is left. The limit for the amount is 50.\"\nassert flagged == [(\"IT\", \"Software\")], \"Not yet. One line should be left. Add: and abs(variance) >= 50\"\n",
+      "hint": "if abs(percent) >= 5 and abs(variance) >= 50:",
+      "solution": "flagged = []\nfor key in budget:\n    variance = actual[key] - budget[key]\n    percent = variance / budget[key] * 100\n    if abs(percent) >= 5 and abs(variance) >= 50:\n        flagged.append(key)\n        print(key[0], key[1], round(variance), \"or\", round(percent, 1), \"percent\")\n\nprint(\"Lines to explain:\", len(flagged))\n"
+    },
+    {
+      "title": "Walk from the plan to the actual profit",
+      "text": "Costs are 278 below budget, but the profit is below plan too. This step shows why. It starts at the planned profit and adds the effect of each part.\n\nPress Run. The last two lines should be equal, and they are not. The effect of operating costs has the wrong sign: a lower cost makes the profit higher. Turn the subtraction around. Then press Check.",
+      "code": "planned_profit = 60000 - 36000 - sum(budget.values())\nrevenue = -actual[\"Sales\", \"Revenue\"]\ncost_of_goods = actual[\"Sales\", \"Cost of Goods Sold\"]\noperating_costs = sum(actual[key] for key in budget)\n\nrevenue_effect = revenue - 60000\ngoods_effect = 36000 - cost_of_goods\ncosts_effect = operating_costs - sum(budget.values())\n\nend = planned_profit + revenue_effect + goods_effect + costs_effect\n\nshow(\"Planned profit\", planned_profit)\nshow(\"Effect of revenue\", revenue_effect)\nshow(\"Effect of cost of goods sold\", goods_effect)\nshow(\"Effect of operating costs\", costs_effect)\nshow(\"Profit from this walk\", end)\nshow(\"Profit in the ledger\", revenue - cost_of_goods - operating_costs)\n",
+      "check": "assert costs_effect == 278, \"Not yet. Lower costs must give a positive effect: budget minus actual.\"\nassert end == 2253, \"The effect of costs is right. Put the other lines back as they were. Reset step helps.\"\n",
+      "hint": "costs_effect = sum(budget.values()) - operating_costs",
+      "solution": "planned_profit = 60000 - 36000 - sum(budget.values())\nrevenue = -actual[\"Sales\", \"Revenue\"]\ncost_of_goods = actual[\"Sales\", \"Cost of Goods Sold\"]\noperating_costs = sum(actual[key] for key in budget)\n\nrevenue_effect = revenue - 60000\ngoods_effect = 36000 - cost_of_goods\ncosts_effect = sum(budget.values()) - operating_costs\n\nend = planned_profit + revenue_effect + goods_effect + costs_effect\n\nshow(\"Planned profit\", planned_profit)\nshow(\"Effect of revenue\", revenue_effect)\nshow(\"Effect of cost of goods sold\", goods_effect)\nshow(\"Effect of operating costs\", costs_effect)\nshow(\"Profit from this walk\", end)\nshow(\"Profit in the ledger\", revenue - cost_of_goods - operating_costs)\n"
+    },
+    {
+      "title": "Write the comment from the numbers",
+      "text": "A comment goes with the report. Here the code writes the numbers into the text, so nobody types them by hand. In a text that starts with `f`, a name between curly brackets is replaced by its value.\n\n`share` is still 0. Work out how many percent `line` is of `costs`. Then press Check and read the comment.",
+      "code": "key = (\"IT\", \"Software\")\nline = budget[key] - actual[key]\ncosts = sum(budget.values()) - sum(actual[k] for k in budget)\nshare = 0\n\ncomment = (\n    f\"Operating costs are {costs:,.0f} below budget. \"\n    f\"IT Software is {line:,.0f} of this, or {share:.0f} percent. \"\n    f\"The other 39 lines together make {costs - line:,.0f}.\"\n)\nprint(comment)\n",
+      "check": "assert share != 0, \"Not yet. Divide line by costs and multiply by 100.\"\nassert round(share) == 70, \"Close. It is line divided by costs, times 100.\"\n",
+      "hint": "share = line / costs * 100",
+      "solution": "key = (\"IT\", \"Software\")\nline = budget[key] - actual[key]\ncosts = sum(budget.values()) - sum(actual[k] for k in budget)\nshare = line / costs * 100\n\ncomment = (\n    f\"Operating costs are {costs:,.0f} below budget. \"\n    f\"IT Software is {line:,.0f} of this, or {share:.0f} percent. \"\n    f\"The other 39 lines together make {costs - line:,.0f}.\"\n)\nprint(comment)\n"
+    }
+  ],
+  "finish": "The plan was a profit of 2,575 and the actual is 2,253. Revenue is 600 lower and lower operating costs give 278 back. Of the 40 cost lines, one needs an explanation: IT Software, 195 below budget, which is 70 percent of the cost difference. The code finds the line and writes the numbers. The reason has to come from the people in IT."
+}

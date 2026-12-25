@@ -175,3 +175,23 @@ def test_ledger_to_pnl_numbers():
     plan = 60000 - 36000 - 21425
     assert profit - plan == -322 == (59400 - 60000) + (21425 - costs)
     assert totals["Bank"] + totals["Inventory"] == profit
+
+
+def test_profit_gap_numbers():
+    from labrunner.company import build_ledger
+
+    january = {(r["cost_center"], r["account"]): r for r in build() if r["month"] == "2026-01"}
+    ledger: dict = {}
+    for r in build_ledger():
+        key = (r["cost_center"], r["account"])
+        ledger[key] = ledger.get(key, 0) + r["debit"] - r["credit"]
+    gap = {k: ledger[k] - r["budget"] for k, r in january.items()}
+    pct = {k: v / january[k]["budget"] * 100 for k, v in gap.items()}
+    assert len(gap) == 40 and sum(gap.values()) == -278
+    assert {k: gap[k] for k in gap if abs(pct[k]) >= 5} == {("Sales", "Software"): 12, ("Sales", "Training"): -8, ("IT", "Software"): -195}
+    assert {k for k in gap if abs(pct[k]) >= 1 and abs(gap[k]) >= 20} == {("Marketing", "Salaries"), ("IT", "Salaries"), ("IT", "Software")}
+    assert round(195 / 278 * 100) == 70 and 278 - 195 == 83
+    assert 60000 - 36000 - 21425 - 600 + 278 == 2253
+    year = [r for r in build() if (r["cost_center"], r["account"]) == ("IT", "Software")]
+    assert (min(r["actual"] for r in year), max(r["actual"] for r in year)) == (1044, 1079)
+    assert sum(r["budget"] for r in year) == 15000 and sum(r["actual"] for r in year) == 12681
