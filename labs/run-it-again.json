@@ -1,0 +1,71 @@
+{
+  "id": "run-it-again",
+  "title": "Run it again, and nothing counts twice",
+  "track": "Learn and Build",
+  "part": "Data engineering",
+  "topic": "Finance Systems & Data Engineering",
+  "level": "After lab 13",
+  "minutes": 30,
+  "summary": "Run the same load twice, take in a corrected file and a late one, and survive a file that breaks in the middle, without a line that counts twice.",
+  "data": [
+    "company/monthly/costs_2026_01.csv",
+    "company/monthly/costs_2026_02.csv",
+    "company/monthly/costs_2026_03.csv",
+    "company/monthly/costs_2026_04.csv",
+    "company/monthly/costs_2026_05.csv",
+    "company/monthly/costs_2026_06.csv",
+    "company/monthly/costs_2026_07.csv",
+    "company/monthly/costs_2026_08.csv",
+    "company/monthly/costs_2026_09.csv",
+    "company/monthly/costs_2026_10.csv",
+    "company/monthly/costs_2026_11.csv",
+    "company/monthly/costs_2026_12.csv",
+    "company/monthly/sent_again_2026_11.csv",
+    "company/later/corrected_2026_10.csv",
+    "company/later/broken_2026_12.csv"
+  ],
+  "packages": [
+    "sqlite3"
+  ],
+  "setup": "import csv\nimport hashlib\nimport sqlite3\n\nfolder = \"company/monthly/\"\noctober_corrected = \"company/later/corrected_2026_10.csv\"\ndecember_broken = \"company/later/broken_2026_12.csv\"\n\n# The files of the year, with the right one for November (lab 13).\npaths = {f\"2026-{m:02d}\": f\"{folder}costs_2026_{m:02d}.csv\" for m in range(1, 13)}\npaths[\"2026-11\"] = folder + \"sent_again_2026_11.csv\"\n\nall_names = {\"month\": \"month\", \"period\": \"month\", \"cost_center\": \"cost_center\",\n             \"department\": \"cost_center\", \"account\": \"account\", \"amount\": \"amount\"}\n\n\ndef read_text(path):\n    with open(path, newline=\"\") as f:\n        return f.read()\n\n\ndef rows_of(path):\n    # The clean lines of one file: month, cost center, account, amount as text.\n    text = read_text(path)\n    sep = \";\" if \";\" in text.splitlines()[0] else \",\"\n    rows = []\n    for r in csv.DictReader(text.splitlines(), delimiter=sep):\n        r = {all_names[c]: r[c] for c in r}\n        if r[\"account\"] != \"Total\":\n            rows.append((r[\"month\"], r[\"cost_center\"], r[\"account\"], r[\"amount\"]))\n    return rows\n\n\ndef to_number(text):\n    return int(text.replace(\",\", \"\"))\n\n\ndef new_database(key=False):\n    # An empty table. With key=True each month, cost center and account can be there only once.\n    db = sqlite3.connect(\":memory:\", isolation_level=None)\n    extra = \", PRIMARY KEY (month, cost_center, account)\" if key else \"\"\n    db.execute(\"CREATE TABLE costs (month TEXT, cost_center TEXT, account TEXT, amount INTEGER\" + extra + \")\")\n    return db\n\n\ndef insert(db, rows, how=\"INSERT\"):\n    for month, center, account, amount in rows:\n        db.execute(how + \" INTO costs VALUES (?, ?, ?, ?)\", (month, center, account, to_number(amount)))\n\n\ndef status(db, month=\"%\"):\n    # Lines and total in the table, for one month or for all.\n    lines, total = db.execute(\"SELECT COUNT(*), SUM(amount) FROM costs WHERE month LIKE ?\", (month,)).fetchone()\n    return lines, total or 0\n\n\ndef fingerprint(path):\n    # A short text that changes when anything in the file changes.\n    return hashlib.sha256(read_text(path).encode()).hexdigest()[:12]\n",
+  "steps": [
+    {
+      "title": "The same load, two times",
+      "text": "The table now lives in a database, as in lab 5. It stays there after the run, and the next run finds it.\n\nThe code loads January to March, and then somebody starts it a second time. Press Run and compare the two lines of the output. There is no error, and every cost is there twice.",
+      "code": "db = new_database()\n\nfor run in [\"First run\", \"Second run\"]:\n    for month in [\"2026-01\", \"2026-02\", \"2026-03\"]:\n        insert(db, rows_of(paths[month]))\n    lines, total = status(db)\n    print(f\"{run:<11}{lines:>5} lines{total:>9,}\")\n"
+    },
+    {
+      "title": "Take the month out before you put it in",
+      "text": "A load should give the same table, no matter how often it runs. The simplest way: first delete the month, then insert it.\n\nThe new line always deletes January, also when February and March are loaded. So January is missing at the end, and the other two are there twice. The question mark stands for the value in the brackets. Replace `\"2026-01\"` in the brackets with `month`, without quotes. Then press Check.",
+      "code": "db = new_database()\n\nfor run in [\"First run\", \"Second run\"]:\n    for month in [\"2026-01\", \"2026-02\", \"2026-03\"]:\n        db.execute(\"DELETE FROM costs WHERE month = ?\", (\"2026-01\",))\n        insert(db, rows_of(paths[month]))\n    lines, total = status(db)\n    print(f\"{run:<11}{lines:>5} lines{total:>9,}\")\n",
+      "check": "assert status(db)[0] != 160, \"Not yet. The new line still deletes January in every round.\"\nassert status(db) == (120, 63674), \"The table should have 120 lines after both runs. The value in the brackets is month, followed by a comma: (month,)\"\n",
+      "hint": "db.execute(\"DELETE FROM costs WHERE month = ?\", (month,))",
+      "solution": "db = new_database()\n\nfor run in [\"First run\", \"Second run\"]:\n    for month in [\"2026-01\", \"2026-02\", \"2026-03\"]:\n        db.execute(\"DELETE FROM costs WHERE month = ?\", (month,))\n        insert(db, rows_of(paths[month]))\n    lines, total = status(db)\n    print(f\"{run:<11}{lines:>5} lines{total:>9,}\")\n"
+    },
+    {
+      "title": "A corrected file arrives",
+      "text": "The source sends October again. A small cost of Finance belongs to Marketing. So one line is gone, and one amount is higher. The total is the same as before.\n\nThe code loads the new file on top of the old one in three ways. Press Run and compare each way with the first line, which is the new file itself. Two ways look reasonable and leave something old in the table. Write the name of the right one in place of the empty quotes. Then press Check.",
+      "code": "def load(how):\n    db = new_database(key=True)\n    insert(db, rows_of(paths[\"2026-10\"]))\n    new = rows_of(october_corrected)\n    if how == \"keep the old line\":\n        insert(db, new, \"INSERT OR IGNORE\")\n    if how == \"replace the line\":\n        insert(db, new, \"INSERT OR REPLACE\")\n    if how == \"replace the month\":\n        db.execute(\"DELETE FROM costs WHERE month = '2026-10'\")\n        insert(db, new)\n    return status(db)\n\nnew = rows_of(october_corrected)\nprint(f\"{'The new file':<19}{len(new):>3}{sum(to_number(r[3]) for r in new):>8,}\")\nprint()\nfor how in [\"keep the old line\", \"replace the line\", \"replace the month\"]:\n    lines, total = load(how)\n    print(f\"{how:<19}{lines:>3}{total:>8,}\")\n\nright = \"\"\n",
+      "check": "assert right, \"Not yet. Write one of the three names between the quotes.\"\nassert right != \"keep the old line\", \"The total agrees, but the table has 40 lines and the new file has 39. The old amounts are still there.\"\nassert right != \"replace the line\", \"The line that is gone from the new file is still in the table, so the total is too high.\"\nassert right == \"replace the month\", \"Write the name as it is printed, for example \\\"replace the line\\\".\"\n",
+      "hint": "right = \"replace the month\"",
+      "solution": "def load(how):\n    db = new_database(key=True)\n    insert(db, rows_of(paths[\"2026-10\"]))\n    new = rows_of(october_corrected)\n    if how == \"keep the old line\":\n        insert(db, new, \"INSERT OR IGNORE\")\n    if how == \"replace the line\":\n        insert(db, new, \"INSERT OR REPLACE\")\n    if how == \"replace the month\":\n        db.execute(\"DELETE FROM costs WHERE month = '2026-10'\")\n        insert(db, new)\n    return status(db)\n\nnew = rows_of(october_corrected)\nprint(f\"{'The new file':<19}{len(new):>3}{sum(to_number(r[3]) for r in new):>8,}\")\nprint()\nfor how in [\"keep the old line\", \"replace the line\", \"replace the month\"]:\n    lines, total = load(how)\n    print(f\"{how:<19}{lines:>3}{total:>8,}\")\n\nright = \"replace the month\"\n"
+    },
+    {
+      "title": "A file that breaks in the middle",
+      "text": "The month is deleted first and inserted after that. What if the new file breaks in between? This December file has the text n/a in its 20th cost line.\n\nPress Run. Before, December had 40 lines. After, it has 19. The old month is gone and the new one is half there. `BEGIN` told the database that several steps belong together. If one fails, `ROLLBACK` takes all of them back. Replace `pass` with `db.execute(\"ROLLBACK\")`. Then press Check.",
+      "code": "def load_month(db, month, path):\n    db.execute(\"BEGIN\")\n    try:\n        db.execute(\"DELETE FROM costs WHERE month = ?\", (month,))\n        insert(db, rows_of(path))\n        db.execute(\"COMMIT\")\n        return \"loaded\"\n    except ValueError:\n        pass\n        return \"Stopped: an amount is not a number\"\n\ndb = new_database()\nload_month(db, \"2026-12\", paths[\"2026-12\"])\nprint(\"Before:\", *status(db, \"2026-12\"))\n\nprint(load_month(db, \"2026-12\", december_broken))\nprint(\"After: \", *status(db, \"2026-12\"))\n",
+      "check": "assert status(db, \"2026-12\")[0] != 19, \"Not yet. December still has 19 lines.\"\nassert status(db, \"2026-12\") == (40, 21560) and not db.in_transaction, \"December should be as it was before: 40 lines, 21560.\"\n",
+      "hint": "db.execute(\"ROLLBACK\")",
+      "solution": "def load_month(db, month, path):\n    db.execute(\"BEGIN\")\n    try:\n        db.execute(\"DELETE FROM costs WHERE month = ?\", (month,))\n        insert(db, rows_of(path))\n        db.execute(\"COMMIT\")\n        return \"loaded\"\n    except ValueError:\n        db.execute(\"ROLLBACK\")\n        return \"Stopped: an amount is not a number\"\n\ndb = new_database()\nload_month(db, \"2026-12\", paths[\"2026-12\"])\nprint(\"Before:\", *status(db, \"2026-12\"))\n\nprint(load_month(db, \"2026-12\", december_broken))\nprint(\"After: \", *status(db, \"2026-12\"))\n"
+    },
+    {
+      "title": "Load only what is new",
+      "text": "In the morning eleven files are there. In the evening December has arrived and October is corrected. The run does not have to load everything again. `fingerprint` turns a file into a short text. If one character of the file changes, the text is another one. `log` keeps the fingerprint of the last load for each month.\n\nPress Run. Each run loads all files. Replace `False` with `log.get(month) == mark`, so that a file that is already loaded is skipped. Then press Check.",
+      "code": "db, log = new_database(), {}\n\ndef run(files):\n    done = []\n    for month, path in files.items():\n        mark = fingerprint(path)\n        if False:\n            continue\n        db.execute(\"DELETE FROM costs WHERE month = ?\", (month,))\n        insert(db, rows_of(path))\n        log[month] = mark\n        done.append(month)\n    return done\n\nmorning = {m: p for m, p in paths.items() if m != \"2026-12\"}\nevening = dict(paths)\nevening[\"2026-10\"] = october_corrected\n\nfor name, files in [(\"Morning\", morning), (\"Evening\", evening), (\"Again\", evening)]:\n    done = run(files)\n    lines, total = status(db)\n    print(f\"{name:<8} loaded {len(done):>2} of {len(files)}\")\n    print(f\"         {lines} lines, {total:,}\")\n",
+      "check": "assert len(done) != 12, \"Not yet. The last run still loads all twelve files.\"\nassert done == [] and status(db) == (479, 256158), \"The table should end with 479 lines and 256,158, and the last run should load nothing.\"\nassert log[\"2026-10\"] == fingerprint(october_corrected), \"October should come from the corrected file.\"\n",
+      "hint": "if log.get(month) == mark:",
+      "solution": "db, log = new_database(), {}\n\ndef run(files):\n    done = []\n    for month, path in files.items():\n        mark = fingerprint(path)\n        if log.get(month) == mark:\n            continue\n        db.execute(\"DELETE FROM costs WHERE month = ?\", (month,))\n        insert(db, rows_of(path))\n        log[month] = mark\n        done.append(month)\n    return done\n\nmorning = {m: p for m, p in paths.items() if m != \"2026-12\"}\nevening = dict(paths)\nevening[\"2026-10\"] = october_corrected\n\nfor name, files in [(\"Morning\", morning), (\"Evening\", evening), (\"Again\", evening)]:\n    done = run(files)\n    lines, total = status(db)\n    print(f\"{name:<8} loaded {len(done):>2} of {len(files)}\")\n    print(f\"         {lines} lines, {total:,}\")\n"
+    }
+  ],
+  "finish": "The load can run as often as you like. The evening run took two files of twelve, the corrected October and the late December, and the run after it took none. The table has 479 lines and 256,158. It is 479 and not 480, because the corrected October has one line less, and that is right."
+}

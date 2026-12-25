@@ -281,3 +281,37 @@ def write_monthly_files(out_dir: str | Path) -> list[Path]:
         (out / name).write_text(text, encoding="utf-8", newline="\n")
         paths.append(out / name)
     return paths
+
+
+def later_files() -> dict[str, str]:
+    """Two files that arrive after the first load of the year.
+
+    October corrected: the small Marketing Programs cost of Finance belongs to Marketing. The line is gone and
+    its amount is in the Marketing line, so the total stays the same and there is one line less.
+    December broken: one amount in the middle is not a number.
+    """
+    files = monthly_files()
+    october = files[f"costs_{YEAR}_10.csv"].splitlines()
+    source = f"{YEAR}-10;Finance;Marketing Programs;"
+    target = f"{YEAR}-10;Marketing;Marketing Programs;"
+    moved = next(int(line.split(";")[3]) for line in october if line.startswith(source))
+    corrected = []
+    for line in october:
+        if line.startswith(source):
+            continue
+        if line.startswith(target):
+            line = f"{target}{int(line.split(';')[3].replace(',', '')) + moved:,}"
+        corrected.append(line)
+    december = files[f"costs_{YEAR}_12.csv"].splitlines()
+    december[20] = december[20].rsplit(";", 1)[0] + ";n/a"
+    return {f"corrected_{YEAR}_10.csv": "\n".join(corrected) + "\n", f"broken_{YEAR}_12.csv": "\n".join(december) + "\n"}
+
+
+def write_later_files(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir) / "later"
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, text in later_files().items():
+        (out / name).write_text(text, encoding="utf-8", newline="\n")
+        paths.append(out / name)
+    return paths

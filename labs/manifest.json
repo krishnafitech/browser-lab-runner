@@ -69,6 +69,10 @@
       "file": "twelve-files-one-table.json"
     },
     {
+      "id": "run-it-again",
+      "file": "run-it-again.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",

@@ -1,0 +1,40 @@
+period;department;account;amount
+2026-10;Sales;Salaries;4,171
+2026-10;Sales;Travel;514
+2026-10;Sales;Software;191
+2026-10;Sales;Marketing Programs;149
+2026-10;Sales;Rent;257
+2026-10;Sales;Utilities;59
+2026-10;Sales;Training;82
+2026-10;Sales;Professional Fees;69
+2026-10;Marketing;Salaries;1,889
+2026-10;Marketing;Travel;139
+2026-10;Marketing;Software;222
+2026-10;Marketing;Marketing Programs;1,770
+2026-10;Marketing;Rent;150
+2026-10;Marketing;Utilities;35
+2026-10;Marketing;Training;60
+2026-10;Marketing;Professional Fees;118
+2026-10;Operations;Salaries;3,573
+2026-10;Operations;Travel;158
+2026-10;Operations;Software;141
+2026-10;Operations;Marketing Programs;40
+2026-10;Operations;Rent;515
+2026-10;Operations;Utilities;310
+2026-10;Operations;Training;81
+2026-10;Operations;Professional Fees;59
+2026-10;IT;Salaries;2,423
+2026-10;IT;Travel;90
+2026-10;IT;Software;1,062
+2026-10;IT;Marketing Programs;20
+2026-10;IT;Rent;179
+2026-10;IT;Utilities;140
+2026-10;IT;Training;111
+2026-10;IT;Professional Fees;213
+2026-10;Finance;Salaries;1,692
+2026-10;Finance;Travel;61
+2026-10;Finance;Software;161
+2026-10;Finance;Rent;120
+2026-10;Finance;Utilities;30
+2026-10;Finance;Training;49
+2026-10;Finance;Professional Fees;376
