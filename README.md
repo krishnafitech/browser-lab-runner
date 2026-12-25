@@ -34,10 +34,11 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `measure-the-review`: an assistant looks for bad entries in a ledger, and its answer is scored against a key: found, missed and false alarms, next to simple rules.
 - `test-the-rule`: an assistant writes a ledger rule as a Python function, and eight small tests decide whether it can be used. Four faulty rules show what one good result does not prove.
 - `question-to-sql`: one question in words gives three different totals. A definition fixes the question, an assistant writes the query, and the answer is tied to the P&L.
+- `invoices-to-table`: an assistant copies invoice texts into a table. The sums, the text and the label of each value are checked, and a mistake of the supplier is reported and not repaired.
 
 ## Shared data
 
-All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. `data/company/sales_positions_2027.csv` has the Sales hiring plan for 2027, one row per position. `data/company/ledger_january.csv` is the January 2026 ledger, and `ledger_january_raw.csv` is the same ledger with six bad lines planted in it. `ledger_january_review.csv` has three more mistakes that simple rules do not look for. It is not real company data.
+All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. `data/company/sales_positions_2027.csv` has the Sales hiring plan for 2027, one row per position. `data/company/ledger_january.csv` is the January 2026 ledger, and `ledger_january_raw.csv` is the same ledger with six bad lines planted in it. `ledger_january_review.csv` has three more mistakes that simple rules do not look for. `invoices_january.txt` has four supplier invoices as plain text. It is not real company data.
 
 ```
 labrunner data --out data/company

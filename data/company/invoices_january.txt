@@ -1,0 +1,41 @@
+NORTHLIGHT SOFTWARE
+Invoice number: NL-2041
+Invoice date: 12-01-2026
+Due date: 11-02-2026
+Bill to: Demo Retail Ltd
+For: planning software, January to March
+Net amount: 1,20,000.00
+GST 18%: 21,600.00
+Total: 1,41,600.00
+-----
+RIVERSIDE PRINT WORKS
+Bill number: 778
+Pay by: 18-02-2026
+Bill date: 19-01-2026
+Bill to: Demo Retail Ltd
+For: store posters and price cards
+Taxable value: 48,500.00
+GST 18%: 8,730.00
+Total: 57,230.00
+Advance received: 10,000.00
+Balance due: 47,230.00
+-----
+KAVERI FACILITY SERVICES
+Invoice number: will follow by e-mail
+Invoice date: 23-01-2026
+Due date: 22-02-2026
+Bill to: Demo Retail Ltd
+For: cleaning, January
+Net amount: 35,000.00
+GST 18%: 6,300.00
+Total: 41,300.00
+-----
+MERIDIAN TRAINING
+Invoice number: MT/26/014
+Invoice date: 28-01-2026
+Due date: 27-02-2026
+Bill to: Demo Retail Ltd
+For: sales workshop, 2 days
+Net amount: 82,000.00
+GST 18%: 14,760.00
+Total: 97,660.00

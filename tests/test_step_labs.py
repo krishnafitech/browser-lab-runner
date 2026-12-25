@@ -410,3 +410,36 @@ def test_sql_lab_reads_the_usual_forms_of_an_answer():
     assert "cannot run" in verdict("SELECT cost FROM nothing")
     assert "starts with SELECT" in verdict("DROP TABLE ledger")
     assert "starts with SELECT" in verdict("")
+
+
+def test_invoice_lab_accepts_a_true_copy_and_names_what_differs(tmp_path):
+    from labrunner.company import write_invoices
+
+    path = write_invoices(tmp_path)
+    assert path.read_text(encoding="utf-8") == (DATA / "company" / path.name).read_text(encoding="utf-8")
+    lab = _lab("invoices-to-table")
+    step = lab["steps"][4]
+    good = step["paste"]["solution"]
+    assert step["prompt"].endswith(path.read_text(encoding="utf-8").strip())
+
+    def verdict(text):
+        ok, _, msg = run_step(lab, step, step["code"], text, data_root(LABS))
+        return ok or msg
+
+    table = "| supplier | invoice number | invoice date | net amount | GST | total |\n|---|---|---|---|---|---|\n"
+    assert verdict(good) is True
+    assert verdict(table + "\n".join(f"| {row} |" for row in good.splitlines())) is True
+    assert verdict(good.upper().replace("| 1,20", "| INR 1,20").replace("| 48,500", "| \u20b948,500")) is True
+    for old, new, words in [
+        ("97,660.00", "96,760.00", "Meridian, total"),       # repaired in silence
+        ("19-01-2026", "18-02-2026", "Riverside, date"),     # the date to pay
+        ("57,230.00", "47,230.00", "Riverside, total"),      # the balance after the advance
+        ("19-01-2026", "2026-01-19", "Riverside, date"),     # rewritten
+        ("not stated", "KFS-1", "Kaveri, number"),           # invented
+        ("| 778", "| not stated", "Riverside, number"),      # left out
+        ("1,20,000.00", "20,000.00", "Northlight, net"),     # a part of the amount
+    ]:
+        assert old in good
+        assert words in verdict(good.replace(old, new)), (old, new)
+    assert "Not read: Meridian" in verdict("\n".join(good.splitlines()[:3]))
+    assert "Not read" in verdict("")
