@@ -18,6 +18,9 @@ from pathlib import Path
 
 # Packages the browser runtime can load. Standard library modules are always allowed.
 BROWSER_PACKAGES = {"numpy", "pandas", "matplotlib", "scipy", "sklearn", "statsmodels"}
+# Standard library modules that the browser downloads apart. A lab names them in "packages".
+SEPARATE_MODULES = {"sqlite3"}
+LANGS = {"python", "sql"}
 REQUIRED_KEYS = {"id", "title", "file"}
 STEP_LAB_KEYS = {"id", "title", "track", "part", "topic", "level", "minutes", "summary", "steps"}
 
@@ -77,7 +80,11 @@ def run_step(lab: dict, step: dict, code: str | None, paste: str | None, root: s
             exec(lab.get("setup", ""), ns)
             if step.get("paste"):
                 ns[step["paste"]["var"]] = paste if paste is not None else step["paste"].get("sample", "")
-            exec(code or "", ns)
+            if step.get("lang") == "sql":
+                ns["sql_text"] = code or ""
+                exec("result = run_sql(sql_text)", ns)
+            else:
+                exec(code or "", ns)
             if step.get("check"):
                 exec(step["check"], ns)
     except AssertionError as e:
@@ -113,7 +120,13 @@ def check_step_lab(labs_dir: Path, entry: dict) -> list[str]:
             problems.append(f"step {n}: no title")
         if not (step.get("text") or step.get("code")):
             problems.append(f"step {n}: needs text or code")
-        sources += [(f"step {n} {k}", step.get(k, "")) for k in ("code", "check", "solution")]
+        lang = step.get("lang", "python")
+        if lang not in LANGS:
+            problems.append(f"step {n}: lang {lang!r} is not one of {sorted(LANGS)}")
+        if lang == "sql" and "def run_sql" not in lab.get("setup", ""):
+            problems.append(f"step {n}: a SQL step needs run_sql in the setup code")
+        kinds = ("check",) if lang == "sql" else ("code", "check", "solution")
+        sources += [(f"step {n} {k}", step.get(k, "")) for k in kinds]
     for label, src in sources:
         try:
             bad = _bad_imports(src)
@@ -122,6 +135,9 @@ def check_step_lab(labs_dir: Path, entry: dict) -> list[str]:
             continue
         if bad:
             problems.append(f"{label}: imports not available in the browser: {', '.join(bad)}")
+        apart = sorted((imports_of(src) & SEPARATE_MODULES) - set(lab.get("packages", [])))
+        if apart:
+            problems.append(f"{label}: add {', '.join(apart)} to packages, the browser downloads it apart")
     if problems:
         return problems
     for n, step in enumerate(lab["steps"], 1):
