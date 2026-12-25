@@ -19,9 +19,11 @@ A step lab is one JSON file in `labs/`:
 
 The older one-file labs (`.py`, run top to bottom) still work and open on `web/free-run.html`.
 
-## A benchmark
+## Two benchmarks
 
 `benchmarks/budget_errors` tests whether a method can tell a typing error in a budget from a real change. It has the data, the scoring and a table of first results. You can add your own method.
+
+`benchmarks/journal_review` asks which 50 of 1,030 journals somebody should read. 33 have a risk, and 88 are honest work that looks like one. It works the same way.
 
 ## The same labs as notebooks
 
