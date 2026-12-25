@@ -73,6 +73,10 @@
       "file": "run-it-again.json"
     },
     {
+      "id": "when-names-change",
+      "file": "when-names-change.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",

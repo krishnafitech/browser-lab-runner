@@ -315,3 +315,44 @@ def write_later_files(out_dir: str | Path) -> list[Path]:
         (out / name).write_text(text, encoding="utf-8", newline="\n")
         paths.append(out / name)
     return paths
+
+
+# In July 2026 the names change. Operations is called Stores and Logistics, and the account Software is split into
+# Licences and Cloud Services. The amounts stay the same. The mapping gives the old name for each name in the data.
+# One line is missing on purpose: Cloud Services.
+NEW_CENTER = {"Operations": "Stores and Logistics"}
+LICENCE_SHARE = 0.62
+
+
+def build_new_names() -> list[dict]:
+    """The costs of 2026 with the names of each time: 480 lines and one more for each split."""
+    out = []
+    for r in build():
+        line = {"month": r["month"], "cost_center": r["cost_center"], "account": r["account"], "amount": r["actual"]}
+        if r["month"] < f"{YEAR}-07":
+            out.append(line)
+            continue
+        line["cost_center"] = NEW_CENTER.get(line["cost_center"], line["cost_center"])
+        if line["account"] != "Software":
+            out.append(line)
+            continue
+        licences = round(line["amount"] * LICENCE_SHARE)
+        out.append(dict(line, account="Licences", amount=licences))
+        out.append(dict(line, account="Cloud Services", amount=line["amount"] - licences))
+    return out
+
+
+def write_new_names(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir) / "mapping"
+    out.mkdir(parents=True, exist_ok=True)
+    centers = [{"name": c, "report": c} for c in COST_CENTERS] + [{"name": n, "report": o} for o, n in NEW_CENTER.items()]
+    accounts = [{"name": a, "report": a} for a in ACCOUNTS] + [{"name": "Licences", "report": "Software"}]
+    paths = []
+    for name, rows in (("costs_2026.csv", build_new_names()), ("cost_centers.csv", centers), ("accounts.csv", accounts)):
+        path = out / name
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        paths.append(path)
+    return paths

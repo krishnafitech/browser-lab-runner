@@ -538,3 +538,31 @@ assert table == {(m, c, a, to_number(n)) for path in evening.values() for m, c, 
 assert run(evening) == []
 """, None, data_root(LABS))
     assert ok, msg
+
+
+def test_mapping_brings_the_year_back_to_the_old_names(tmp_path):
+    from labrunner.company import write_new_names
+
+    fresh = write_new_names(tmp_path)
+    for path in fresh:
+        assert path.read_text(encoding="utf-8") == (DATA / "company" / "mapping" / path.name).read_text(encoding="utf-8")
+    lab = _lab("when-names-change")
+    step = lab["steps"][2]
+    code = step["solution"] + """
+def total(accounts):
+    return db.execute("SELECT SUM(amount) FROM costs JOIN center_map ON center_map.name = costs.cost_center "
+                      f"JOIN {accounts} m ON m.name = costs.account").fetchone()[0]
+
+mapped = {(m, c, a): n for m, c, a, n in db.execute(
+    "SELECT month, center_map.report, account_map.report, SUM(amount) FROM costs "
+    "JOIN center_map ON center_map.name = costs.cost_center JOIN account_map ON account_map.name = costs.account "
+    "GROUP BY 1, 2, 3")}
+with open("company/budget_vs_actual.csv", newline="") as f:
+    source = {(r["month"], r["cost_center"], r["account"]): int(r["actual"]) for r in csv.DictReader(f)}
+assert mapped == source
+assert total("account_map") == 256158
+assert total("account_map_new") - 256158 == 12368        # Travel counts twice, as the step says
+assert db.execute("SELECT MIN(p), MAX(p) FROM (SELECT SUM(percent) p FROM split GROUP BY old)").fetchone() == (100, 100)
+"""
+    ok, _, msg = run_step(lab, step, code, None, data_root(LABS))
+    assert ok, msg
