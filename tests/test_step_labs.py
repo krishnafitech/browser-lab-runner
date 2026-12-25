@@ -332,3 +332,81 @@ assert read_answer("J016 looks fine to me.") == {}
 """
     ok, _, msg = run_step(lab, {"check": check}, code, None, data_root(LABS))
     assert ok, msg
+
+
+def _lab(lab_id):
+    return load_lab(LABS, next(e for e in STEP_LABS if e["id"] == lab_id))
+
+
+RULE_WITH_LISTS = """Here is the function:
+```python
+def unbalanced(rows):
+    totals, bad = {}, []
+    for row in rows:
+        entry = row['entry']
+        totals.setdefault(entry, [0.0, 0.0])
+        try:
+            totals[entry][0] += float(row['debit'])
+            totals[entry][1] += float(row['credit'])
+        except (ValueError, TypeError):
+            bad.append(entry)
+    bad += [e for e, (d, c) in totals.items() if abs(d - c) >= 0.005]
+    return sorted(set(bad))
+```
+It returns the entries."""
+
+
+def test_rule_lab_accepts_good_code_and_stops_faulty_code():
+    lab = _lab("test-the-rule")
+    step = lab["steps"][4]
+    good = step["paste"]["solution"]
+
+    def verdict(text):
+        ok, _, msg = run_step(lab, step, step["code"], text, data_root(LABS))
+        return ok or msg
+
+    assert verdict(good) is True
+    assert verdict(RULE_WITH_LISTS) is True
+    assert "0.10 + 0.20" in verdict(good.replace("round(balance[e], 2)", "balance[e]"))
+    assert "and text" in verdict(good.replace("bad.add(r[\"entry\"])\n            continue", "continue"))
+    assert "and empty" in verdict(good.replace('float(r["debit"])', 'float(r["debit"] or 0)'))
+    assert "import" in verdict("import os\n" + good)
+    assert "uses open" in verdict(good + "\nopen('x')")
+    assert "line 1" in verdict("Sure, here it is: " + good)
+    assert "no function" in verdict(good.replace("unbalanced", "check"))
+    assert "tests fail" in verdict(good.replace("    balance = {}", "    balance = {}\n    rows.pop()", 1))
+
+
+def test_every_faulty_rule_is_right_in_january_and_caught_by_a_test():
+    lab = _lab("test-the-rule")
+    step = lab["steps"][3]
+    code = step["solution"] + """
+for name in rules:
+    assert rules[name](review) == {"J020", "J029"}, name
+    assert try_rule(rules[name], correct) == set() or name == "names only"
+    assert any(try_rule(rules[name], t[1]) != t[2] for t in tests), name
+assert not any(try_rule(skips_text, t[1]) != t[2] for t in cases + [cents_case])
+"""
+    ok, _, msg = run_step(lab, step, code, None, data_root(LABS))
+    assert ok, msg
+
+
+def test_sql_lab_reads_the_usual_forms_of_an_answer():
+    lab = _lab("question-to-sql")
+    step = lab["steps"][4]
+    good = step["paste"]["solution"]
+
+    def verdict(text):
+        ok, _, msg = run_step(lab, step, step["code"], text, data_root(LABS))
+        return ok or msg
+
+    assert verdict(good) is True
+    assert verdict("```sql\n" + good + "```") is True
+    assert verdict("```sqlite\n-- cost by center\n" + good + "```\nDone.") is True
+    assert verdict("WITH c AS (SELECT l.cost_center cc, l.debit - l.credit amt FROM ledger l WHERE l.account IN "
+                   "(SELECT account FROM accounts WHERE line = 'Operating costs')) SELECT cc, SUM(amt) FROM c GROUP BY cc") is True
+    assert "Sales" in verdict("SELECT cost_center, SUM(debit) FROM ledger GROUP BY cost_center")
+    assert "5 of 5" in verdict("SELECT cost_center, SUM(debit - credit) FROM ledger GROUP BY cost_center")
+    assert "cannot run" in verdict("SELECT cost FROM nothing")
+    assert "starts with SELECT" in verdict("DROP TABLE ledger")
+    assert "starts with SELECT" in verdict("")
