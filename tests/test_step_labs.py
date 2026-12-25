@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from labrunner.cli import main
-from labrunner.company import ACCOUNTS, COST_CENTERS, annual, build, write_csv
+from labrunner.company import ACCOUNTS, COST_CENTERS, annual, build, build_positions, write_csv, write_positions
 from labrunner.labs import check_step_lab, data_root, is_step_lab, load_lab, load_manifest, run_step
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -115,3 +115,20 @@ def test_every_lab_names_one_of_the_site_topics():
               "Finance Systems & Data Engineering", "Finance AI & Research"}
     for entry in STEP_LABS:
         assert load_lab(LABS, entry)["topic"] in topics, entry["id"]
+
+
+def test_headcount_lab_numbers(tmp_path):
+    fresh = write_positions(tmp_path)
+    assert fresh.read_text() == (DATA / "company" / "sales_positions_2027.csv").read_text()
+    rows = build_positions()
+
+    def cost(slip):
+        return sum((r["end_month"] - r["start_month"] - (slip if r["type"] == "hire" else 0) + 1) * r["fte"] * r["monthly_pay"] for r in rows)
+
+    december = [r for r in rows if r["end_month"] == 12]
+    opening = sum(r["fte"] for r in rows if r["start_month"] == 1)
+    sales_salaries = next(r["budget"] for r in build() if r["cost_center"] == "Sales" and r["account"] == "Salaries")
+    assert opening * 105 == sales_salaries
+    assert len(december) == 46 and sum(r["fte"] for r in december) == 44
+    assert cost(0) == 53445 and cost(2) == 52185 and 46 * 105 * 12 == 57960
+    assert round((57960 - 53445) / 53445 * 100, 1) == 8.4

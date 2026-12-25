@@ -82,3 +82,41 @@ def annual(rows: list[dict], cost_center: str) -> list[dict]:
         sel = [r for r in rows if r["cost_center"] == cost_center and r["account"] == account]
         out.append({"account": account, "budget": sum(r["budget"] for r in sel), "actual": sum(r["actual"] for r in sel)})
     return out
+
+
+# Sales team for the 2027 plan. Every full-time person costs 105 a month, in INR thousand,
+# so the opening team of 40 FTE costs 4,200 a month, the same as the Sales salary budget.
+FULL_TIME_PAY = 105
+PLAN_HIRES = [2, 4, 4, 7, 9, 10]   # start month of each new hire
+PLAN_LEAVERS = [3, 8]              # last month of each leaver
+
+
+def build_positions() -> list[dict]:
+    """Return one row per position: FTE, monthly full-time pay, first and last month paid in 2027."""
+    rows = []
+
+    def add(kind, fte, start, end):
+        rows.append({"position": f"P{len(rows) + 1:02d}", "type": kind, "fte": fte,
+                     "monthly_pay": FULL_TIME_PAY, "start_month": start, "end_month": end})
+
+    for end in PLAN_LEAVERS:
+        add("leaver", 1.0, 1, end)
+    for _ in range(36):
+        add("current", 1.0, 1, 12)
+    for _ in range(4):
+        add("current", 0.5, 1, 12)
+    for start in PLAN_HIRES:
+        add("hire", 1.0, start, 12)
+    return rows
+
+
+def write_positions(out_dir: str | Path) -> Path:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "sales_positions_2027.csv"
+    rows = build_positions()
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return path
