@@ -528,3 +528,109 @@ def write_language_data(out_dir: str | Path) -> list[Path]:
         path.write_text("\n".join(lines) + "\n", encoding="utf-8")
         paths.append(path)
     return paths
+
+
+# 1,200 expense claims of 2026, in INR. Every category has its own usual size, and all of them have a long tail to the right.
+# 18 claims have one zero too many. A second file says which.
+CLAIM_CATEGORIES = {"Meals": (900, 0.45), "Taxi": (450, 0.5), "Hotel": (5200, 0.3), "Flights": (9500, 0.45), "Software": (24000, 0.7)}
+CLAIM_MISTAKES = 18
+
+
+def build_claims(seed: int = 8) -> list[dict]:
+    rng = random.Random(seed)
+    rows = []
+    for n in range(1200):
+        category = rng.choices(list(CLAIM_CATEGORIES), (35, 30, 15, 14, 6))[0]
+        usual, moves = CLAIM_CATEGORIES[category]
+        rows.append({"claim": f"C{n + 1:04d}", "month": f"{YEAR}-{n // 100 + 1:02d}", "category": category,
+                     "amount": round(usual * math.exp(rng.gauss(0, moves))), "mistake": 0})
+    for half in (rows[:600], rows[600:]):
+        for r in rng.sample([r for r in half if r["category"] != "Software"], CLAIM_MISTAKES // 2):
+            r["amount"], r["mistake"] = r["amount"] * 10, 1
+    return rows
+
+
+# January once more, with what the first ledger left out: customers who pay later, goods and a machine that were bought,
+# a loan, and depreciation. The opening balance is that of 1 January 2026. In INR thousand.
+OPENING_BALANCE = {"Bank": 18000, "Receivables": 5200, "Inventory": 40000, "Equipment": 22000,
+                   "Payables": -21000, "Loan": -10000, "Equity": -54200}
+MORE_ENTRIES = [
+    ("2026-01-30", "Receivables", "Bank", "Sales", 7400, "sales of the last week, the customers pay in February"),
+    ("2026-01-12", "Inventory", "Payables", "Operations", 41000, "goods bought from suppliers"),
+    ("2026-01-20", "Payables", "Bank", "Operations", 33500, "suppliers paid"),
+    ("2026-01-15", "Equipment", "Bank", "Operations", 12000, "a sorting machine"),
+    ("2026-01-15", "Bank", "Loan", "Finance", 5000, "a loan for the machine"),
+    ("2026-01-31", "Depreciation", "Equipment", "Operations", 450, "one month of wear"),
+    ("2026-01-31", "Interest", "Bank", "Finance", 60, "interest on the loans"),
+]
+
+
+def write_claims_and_balance(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir)
+    claims = build_claims()
+    more = [dict(zip(("entry", "date", "debit", "credit", "cost_center", "amount", "text"), (f"M{n:02d}", d, a, c, cc, v, t)))
+            for n, (d, a, c, cc, v, t) in enumerate(MORE_ENTRIES, 1)]
+    files = {
+        "expenses/claims_2026.csv": [{k: r[k] for k in ("claim", "month", "category", "amount")} for r in claims],
+        "expenses/claims_2026_mistakes.csv": [{"claim": r["claim"]} for r in claims if r["mistake"]],
+        "balance/opening_balance.csv": [{"account": a, "balance": v} for a, v in OPENING_BALANCE.items()],
+        "balance/more_entries_january.csv": more,
+    }
+    paths = []
+    for name, rows in files.items():
+        path = out / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        paths.append(path)
+    return paths
+
+
+# 1,500 short notes as people write them. Things have two names, one from the policy and one from everyday life, and both
+# names stand in the same company of words. That is all a program needs to find out that they mean the same.
+TWO_NAMES = {
+    "taxi": ("cab", "driver station rain late luggage meter"), "accommodation": ("hotel", "breakfast reception room pillow lobby checkout"),
+    "flights": ("plane", "gate boarding pilot seat luggage delay"), "trains": ("railway", "platform seat station carriage delay window"),
+    "receipts": ("bill", "photo paper scan printed lost folder"), "suppliers": ("vendor", "delivery goods pallet offer quality warehouse"),
+    "gifts": ("present", "festival sweets box ribbon birthday card"), "software": ("program", "screen licence install update password version"),
+    "allowance": ("pocket money", "lunch dinner snack tea day coffee"), "corrections": ("fix", "ledger mistake note wrong booked account"),
+}
+NOTE_FORMS = ("the {a} was fine but the {b} was not", "we had a {b} and a {c} with the {a}", "there is a {b} for the {a} and it is new",
+              "i asked about the {a} and the {b}", "the {b} and the {c} belong to the {a}", "it was a long day and the {a} had no {b}",
+              "is the {a} the one with the {b}", "the {a} came with a {b} and a {c}")
+# Questions in everyday words, and the rule of the policy that answers each of them.
+PLAIN_QUESTIONS = [
+    ("Can I take a taxi at 23:00?", "P5"), ("Can I take a cab after the meeting?", "P5"), ("Who pays my cab?", "P5"),
+    ("How much may the accommodation cost?", "P3"), ("How expensive can the hotel be?", "P3"), ("Which hotel can I take?", "P3"),
+    ("Which class for flights?", "P2"), ("Can I sit in the front of the plane?", "P2"), ("Is the railway better?", "P2"),
+    ("When do I need receipts?", "P6"), ("I lost the bill, what now?", "P6"), ("Is a small bill needed?", "P6"),
+    ("What do new suppliers send us?", "P10"), ("We found a new vendor", "P10"), ("Which papers from a vendor?", "P10"),
+    ("Are gifts allowed?", "P14"), ("Can I send a present to a client?", "P14"), ("A present for Diwali", "P14"),
+    ("Who buys software?", "P13"), ("I need a program for drawings", "P13"), ("Where do corrections go?", "P12"),
+    ("How do I fix an old booking?", "P12"), ("How high is the allowance?", "P4"), ("Do I get pocket money on the trip?", "P4"),
+]
+
+
+def build_plain_notes(count: int = 1500, seed: int = 4) -> list[str]:
+    rng = random.Random(seed)
+    out = []
+    for _ in range(count):
+        thing = rng.choice(list(TWO_NAMES))
+        everyday, company = TWO_NAMES[thing]
+        b, c = rng.sample(company.split(), 2)
+        out.append(rng.choice(NOTE_FORMS).format(a=rng.choice((thing, everyday)), b=b, c=c))
+    return out
+
+
+def write_meaning_data(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir) / "text"
+    out.mkdir(parents=True, exist_ok=True)
+    notes, questions = out / "plain_notes.txt", out / "plain_questions.csv"
+    notes.write_text("\n".join(build_plain_notes()) + "\n", encoding="utf-8")
+    with questions.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["question", "rule"])
+        w.writerows(PLAIN_QUESTIONS)
+    return [notes, questions]

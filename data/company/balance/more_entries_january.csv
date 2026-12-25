@@ -1,0 +1,8 @@
+entry,date,debit,credit,cost_center,amount,text
+M01,2026-01-30,Receivables,Bank,Sales,7400,"sales of the last week, the customers pay in February"
+M02,2026-01-12,Inventory,Payables,Operations,41000,goods bought from suppliers
+M03,2026-01-20,Payables,Bank,Operations,33500,suppliers paid
+M04,2026-01-15,Equipment,Bank,Operations,12000,a sorting machine
+M05,2026-01-15,Bank,Loan,Finance,5000,a loan for the machine
+M06,2026-01-31,Depreciation,Equipment,Operations,450,one month of wear
+M07,2026-01-31,Interest,Bank,Finance,60,interest on the loans

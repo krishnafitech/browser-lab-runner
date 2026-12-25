@@ -1,0 +1,55 @@
+{
+  "id": "find-unusual-expenses",
+  "title": "Find the unusual expenses",
+  "track": "Learn and Build",
+  "part": "Machine learning",
+  "topic": "Audit, Risk & Financial Controls",
+  "level": "After lab 18",
+  "minutes": 35,
+  "summary": "1,200 expense claims, and 18 of them have one zero too many. The usual rule finds four, because it compares a lunch with a licence.",
+  "data": [
+    "company/expenses/claims_2026.csv",
+    "company/expenses/claims_2026_mistakes.csv"
+  ],
+  "setup": "import csv\nimport math\nfrom statistics import mean, median, pstdev\n\nwith open(\"company/expenses/claims_2026.csv\", newline=\"\") as f:\n    claims = [{**r, \"amount\": int(r[\"amount\"])} for r in csv.DictReader(f)]\nwith open(\"company/expenses/claims_2026_mistakes.csv\", newline=\"\") as f:\n    mistakes = {r[\"claim\"] for r in csv.DictReader(f)}    # the answers: only for scoring\n\nfirst_half = [r for r in claims if r[\"month\"] <= \"2026-06\"]    # to choose\nsecond_half = [r for r in claims if r[\"month\"] > \"2026-06\"]    # to measure, once\nCATEGORIES = sorted({r[\"category\"] for r in claims})\n\n\ndef score(flagged, rows):\n    # How many mistakes were found, how many missed, and how many good claims were flagged.\n    bad = {r[\"claim\"] for r in rows if r[\"claim\"] in mistakes}\n    return len(flagged & bad), len(bad - flagged), len(flagged - bad)\n\n\ndef by_category(rows):\n    return {c: [r for r in rows if r[\"category\"] == c] for c in CATEGORIES}\n\n\ndef spread(values):\n    # The usual distance from the middle. 1.4826 makes it comparable with a standard deviation.\n    m = median(values)\n    return 1.4826 * median(abs(v - m) for v in values)\n\n\ndef flag(rows, limit):\n    # Middle and spread of each category, on a scale where ten times as much is one step.\n    out = set()\n    for group in by_category(rows).values():\n        logs = [math.log10(r[\"amount\"]) for r in group]\n        m, s = median(logs), spread(logs)\n        out |= {r[\"claim\"] for r, v in zip(group, logs) if (v - m) / s > limit}\n    return out\n",
+  "steps": [
+    {
+      "title": "The rule that everybody knows",
+      "text": "Here are 600 expense claims, January to June, in INR. Nine of them have one zero too many. The rule from the textbook: flag everything that is more than 3 standard deviations above the mean.\n\nPress Run. It finds two of nine, and flags eight claims that are fine. Look at which ones.",
+      "code": "amounts = [r[\"amount\"] for r in first_half]\nm, s = mean(amounts), pstdev(amounts)\nlimit = m + 3 * s\nflagged = {r[\"claim\"] for r in first_half if r[\"amount\"] > limit}\n\nprint(f\"mean {m:,.0f}, limit {limit:,.0f}\")\nfound, missed, false = score(flagged, first_half)\nprint(f\"found {found}, missed {missed}, false {false}\")\nprint()\nfor r in sorted(first_half, key=lambda r: -r[\"amount\"])[:12]:\n    sign = \"MISTAKE\" if r[\"claim\"] in mistakes else \"\"\n    print(f\"{r['category']:<9}{r['amount']:>9,}  {sign}\")\n"
+    },
+    {
+      "title": "Compare a meal with other meals",
+      "text": "A software licence for 60,000 is normal. A lunch for 9,000 is not, and the first rule never sees it. One limit for all claims finds expensive things and not unusual ones.\n\nThe code does the same for each group. Now the groups are wrong: everything is in one. Replace `{\"all\": first_half}` with `by_category(first_half)`. Then press Check.",
+      "code": "groups = {\"all\": first_half}\n\nflagged = set()\nfor name, rows in groups.items():\n    amounts = [r[\"amount\"] for r in rows]\n    m, s = mean(amounts), pstdev(amounts)\n    print(f\"{name:<9} usual {m:>7,.0f}  limit {m + 3 * s:>8,.0f}\")\n    flagged |= {r[\"claim\"] for r in rows if r[\"amount\"] > m + 3 * s}\n\nfound, missed, false = score(flagged, first_half)\nprint(f\"found {found}, missed {missed}, false {false}\")\n",
+      "solution": "groups = by_category(first_half)\n\nflagged = set()\nfor name, rows in groups.items():\n    amounts = [r[\"amount\"] for r in rows]\n    m, s = mean(amounts), pstdev(amounts)\n    print(f\"{name:<9} usual {m:>7,.0f}  limit {m + 3 * s:>8,.0f}\")\n    flagged |= {r[\"claim\"] for r in rows if r[\"amount\"] > m + 3 * s}\n\nfound, missed, false = score(flagged, first_half)\nprint(f\"found {found}, missed {missed}, false {false}\")\n",
+      "check": "assert len(groups) == 5, \"Not yet. Every category needs its own mean and its own limit.\"\nassert found == 8, \"Keep the limit at 3 standard deviations.\"\n",
+      "hint": "groups = by_category(first_half)"
+    },
+    {
+      "title": "The mistakes hide each other",
+      "text": "One is still missing. It is a meal for 4,820. The meals have six mistakes in this half. They make the mean larger and the standard deviation three times as large, so the limit moves up to 6,514. The big mistakes hide the small one.\n\nThe median does not move when one value is wild. The same holds for `spread`, the usual distance from the median. Press Run to see both for the meals. Then set `m, s` to `median(meals), spread(meals)`. Then press Check.",
+      "code": "meals = [r[\"amount\"] for r in first_half if r[\"category\"] == \"Meals\"]\ngood = [r[\"amount\"] for r in first_half if r[\"category\"] == \"Meals\" and r[\"claim\"] not in mistakes]\n\nprint(\"              with   without mistakes\")\nprint(f\"mean      {mean(meals):>8,.0f}{mean(good):>8,.0f}\")\nprint(f\"deviation {pstdev(meals):>8,.0f}{pstdev(good):>8,.0f}\")\nprint(f\"median    {median(meals):>8,.0f}{median(good):>8,.0f}\")\nprint(f\"spread    {spread(meals):>8,.0f}{spread(good):>8,.0f}\")\n\nm, s = mean(meals), pstdev(meals)\nprint()\nprint(f\"limit {m + 3 * s:,.0f}\")\n",
+      "solution": "meals = [r[\"amount\"] for r in first_half if r[\"category\"] == \"Meals\"]\ngood = [r[\"amount\"] for r in first_half if r[\"category\"] == \"Meals\" and r[\"claim\"] not in mistakes]\n\nprint(\"              with   without mistakes\")\nprint(f\"mean      {mean(meals):>8,.0f}{mean(good):>8,.0f}\")\nprint(f\"deviation {pstdev(meals):>8,.0f}{pstdev(good):>8,.0f}\")\nprint(f\"median    {median(meals):>8,.0f}{median(good):>8,.0f}\")\nprint(f\"spread    {spread(meals):>8,.0f}{spread(good):>8,.0f}\")\n\nm, s = median(meals), spread(meals)\nprint()\nprint(f\"limit {m + 3 * s:,.0f}\")\n",
+      "check": "assert m == median(meals), \"Not yet. Use the median, it does not move with a wild value.\"\nassert s == spread(meals), \"The distance has to be robust as well: spread(meals).\"\n",
+      "hint": "m, s = median(meals), spread(meals)"
+    },
+    {
+      "title": "Money has a long tail",
+      "text": "With median and spread the rule finds all nine. It also flags 22 good claims, and that is a new problem. Amounts of money are not even on both sides. Most taxis cost 300 to 600, some cost 1,200, and none costs minus 300.\n\nThe cure is to count in steps of times and not in steps of rupees: 100, 1,000 and 10,000 are then equally far apart. That is a logarithm. Replace `amount` with `math.log10(amount)` in the function `size`. Then press Check.",
+      "code": "def size(amount):\n    return amount\n\nflagged = set()\nfor rows in by_category(first_half).values():\n    values = [size(r[\"amount\"]) for r in rows]\n    m, s = median(values), spread(values)\n    flagged |= {r[\"claim\"] for r, v in zip(rows, values) if v > m + 3 * s}\n\nfound, missed, false = score(flagged, first_half)\nprint(f\"found {found}, missed {missed}, false {false}\")\n",
+      "solution": "def size(amount):\n    return math.log10(amount)\n\nflagged = set()\nfor rows in by_category(first_half).values():\n    values = [size(r[\"amount\"]) for r in rows]\n    m, s = median(values), spread(values)\n    flagged |= {r[\"claim\"] for r, v in zip(rows, values) if v > m + 3 * s}\n\nfound, missed, false = score(flagged, first_half)\nprint(f\"found {found}, missed {missed}, false {false}\")\n",
+      "check": "assert abs(size(1000) - 3) < 1e-9, \"Not yet. size(1000) should give 3, because 1,000 is ten times ten times ten.\"\nassert (found, false) == (9, 1), \"Keep the limit at 3.\"\n",
+      "hint": "return math.log10(amount)"
+    },
+    {
+      "title": "A good rule in a clean company",
+      "text": "Now the second half of the year, which played no part so far. The rule finds 9 of 9 and flags 3 good claims. So 3 of 4 flags are right. Does that hold in your company?\n\nHere 18 of 1,200 claims are wrong. Think of a company with 50,000 claims, where 1 in 1,000 is wrong. The rule stays the same, and good claims are flagged as often as before. Set `one_in` to 1000 and read the last line. Then press Check.",
+      "code": "flagged = flag(second_half, 3)\nfound, missed, false = score(flagged, second_half)\nprint(f\"found {found}, missed {missed}, false {false}\")\n\ngood = len(second_half) - found - missed\nper_good_claim = false / good\n\nclaims_a_year = 50000\none_in = 67\nwrong = claims_a_year / one_in\nfalse_flags = (claims_a_year - wrong) * per_good_claim\nright_share = wrong / (wrong + false_flags)\n\nprint()\nprint(f\"wrong claims: {wrong:,.0f}\")\nprint(f\"false flags:  {false_flags:,.0f}\")\nprint(f\"right flags:  {right_share:.0%}\")\n",
+      "solution": "flagged = flag(second_half, 3)\nfound, missed, false = score(flagged, second_half)\nprint(f\"found {found}, missed {missed}, false {false}\")\n\ngood = len(second_half) - found - missed\nper_good_claim = false / good\n\nclaims_a_year = 50000\none_in = 1000\nwrong = claims_a_year / one_in\nfalse_flags = (claims_a_year - wrong) * per_good_claim\nright_share = wrong / (wrong + false_flags)\n\nprint()\nprint(f\"wrong claims: {wrong:,.0f}\")\nprint(f\"false flags:  {false_flags:,.0f}\")\nprint(f\"right flags:  {right_share:.0%}\")\n",
+      "check": "assert one_in == 1000, \"Not yet. Set one_in to 1000.\"\n",
+      "hint": "one_in = 1000"
+    }
+  ],
+  "finish": "The textbook rule finds 2 of 9. With a limit for each category it finds 8, with the median 9 and 22 false flags, and on a scale of times 9 and 1. On new data it finds 9 of 9 with 3 false flags. And in a company with few mistakes most flags of the same rule are wrong. That is no fault of the rule. Rare things are hard to find."
+}

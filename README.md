@@ -79,6 +79,10 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `reproduce-a-paper`: Bates and Granger (1969) on combining forecasts, tested on four years of invented revenue.
 - `a-finding-of-my-own`: how many months of errors weights need before they beat a plain average, by simulation.
 - `beat-the-benchmark`: 500 budget lines with 60 typing errors and 100 real changes. Build a method, score it, and compare it with the table in `benchmarks/budget_errors`.
+- `find-unusual-expenses`: 1,200 expense claims, 18 with one zero too many. From the mean and three deviations to a limit for each category on a scale of times.
+- `profit-is-not-cash`: balance sheet and cash flow from the January ledger, and why a month with a profit empties the bank account.
+- `journal-anomaly-detector`: a small network that copies journals and lists the ones it cannot copy, against a checklist and a straight copy.
+- `search-by-meaning`: word vectors from 1,500 notes, so that a question about a cab finds the rule about taxis.
 
 ## Shared data
 

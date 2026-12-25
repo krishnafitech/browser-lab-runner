@@ -1,0 +1,56 @@
+{
+  "id": "profit-is-not-cash",
+  "title": "Profit is not cash",
+  "track": "Learn and Build",
+  "part": "Python and SQL",
+  "topic": "Treasury, Cash Flow & Working Capital",
+  "level": "After lab 6",
+  "minutes": 35,
+  "summary": "January ends with a profit, and the bank account loses 9,707. Build the balance sheet and the cash flow from the ledger, and find out where the money went.",
+  "data": [
+    "company/ledger_january.csv",
+    "company/balance/opening_balance.csv",
+    "company/balance/more_entries_january.csv"
+  ],
+  "setup": "import csv\n\nwith open(\"company/balance/opening_balance.csv\", newline=\"\") as f:\n    opening = {r[\"account\"]: int(r[\"balance\"]) for r in csv.DictReader(f)}   # 1 January, in INR thousand\n\nlines = []    # (account, amount): debit is plus, credit is minus\nwith open(\"company/ledger_january.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        lines.append((r[\"account\"], int(r[\"debit\"]) - int(r[\"credit\"])))\nwith open(\"company/balance/more_entries_january.csv\", newline=\"\") as f:\n    more = list(csv.DictReader(f))\nfor r in more:\n    lines += [(r[\"debit\"], int(r[\"amount\"])), (r[\"credit\"], -int(r[\"amount\"]))]\n\nASSETS = [\"Bank\", \"Receivables\", \"Inventory\", \"Equipment\"]\nOWED = [\"Payables\", \"Loan\", \"Equity\"]          # what the company owes, to others and to its owners\n\nmovement = {}\nfor account, amount in lines:\n    movement[account] = movement.get(account, 0) + amount\nclosing = {a: opening[a] + movement.get(a, 0) for a in opening}\n\n\ndef change(account):\n    # Closing minus opening. Accounts of what the company owes are negative, as credits are.\n    return closing[account] - opening[account]\n\n\n# Everything that is not on the balance sheet belongs to the P&L. Revenue is a credit, so the sign turns.\nprofit = -sum(v for a, v in movement.items() if a not in opening)\n",
+  "steps": [
+    {
+      "title": "A good month, and an empty account",
+      "text": "The ledger of lab 3 was simple: every sale was paid on the same day. Here are seven more entries that a real January has: customers who pay later, goods and a machine that were bought, a loan, and the wear of the machines.\n\nPress Run. The month has a profit of 1,743, in INR thousand. The bank account loses 9,707. Both numbers are right.",
+      "code": "for r in more:\n    print(f\"{int(r['amount']):>7,}  {r['text'][:31]}\")\n\nprint()\nprint(f\"Profit of January:   {profit:>8,}\")\nprint(f\"Bank, 1 January:     {opening['Bank']:>8,}\")\nprint(f\"Bank, 31 January:    {closing['Bank']:>8,}\")\nprint(f\"Change:              {change('Bank'):>8,}\")\n"
+    },
+    {
+      "title": "A balance sheet has to balance",
+      "text": "The P&L tells what happened in a month. The balance sheet tells what is there on the last day: what the company has, and what it owes. Both sides must be equal.\n\nPress Run. They are not, and the gap is 1,743. You know this number. The profit belongs to the owners, so it goes into the equity. Replace the 0 with `profit`. Then press Check.",
+      "code": "has = sum(closing[a] for a in ASSETS)\n\nowes = {a: -closing[a] for a in OWED}\nowes[\"Equity\"] += 0\n\nfor a in ASSETS:\n    print(f\"{a:<14}{closing[a]:>9,}\")\nprint(f\"{'Has':<14}{has:>9,}\")\nprint()\nfor a, v in owes.items():\n    print(f\"{a:<14}{v:>9,}\")\nprint(f\"{'Owes':<14}{sum(owes.values()):>9,}\")\nprint()\nprint(\"Gap:\", has - sum(owes.values()))\n",
+      "solution": "has = sum(closing[a] for a in ASSETS)\n\nowes = {a: -closing[a] for a in OWED}\nowes[\"Equity\"] += profit\n\nfor a in ASSETS:\n    print(f\"{a:<14}{closing[a]:>9,}\")\nprint(f\"{'Has':<14}{has:>9,}\")\nprint()\nfor a, v in owes.items():\n    print(f\"{a:<14}{v:>9,}\")\nprint(f\"{'Owes':<14}{sum(owes.values()):>9,}\")\nprint()\nprint(\"Gap:\", has - sum(owes.values()))\n",
+      "check": "assert has == sum(owes.values()), \"Not yet. The gap is the profit of the month. It belongs into the equity.\"\n",
+      "hint": "owes[\"Equity\"] += profit"
+    },
+    {
+      "title": "From the profit to the cash",
+      "text": "Start with the profit and correct it for everything that is profit but not cash. Depreciation is a cost without a payment, so it comes back. The next three lines are the trap.\n\nReceivables grew by 7,400. These are sales that nobody has paid yet. So the cash is lower than the profit, and the sign is minus. The same goes for goods in stock. `Payables` is stored as a credit, so its sign is right with a minus as well. Change `sign` to `-1`. Then press Check.",
+      "code": "sign = 1\n\nsteps = [(\"Profit\", profit), (\"Depreciation\", movement[\"Depreciation\"])]\nfor a in (\"Receivables\", \"Inventory\", \"Payables\"):\n    steps.append((a, sign * change(a)))\n\nfrom_business = sum(v for _, v in steps)\nfor name, v in steps:\n    print(f\"{name:<18}{v:>8,}\")\nprint(f\"{'From the business':<18}{from_business:>8,}\")\n",
+      "solution": "sign = -1\n\nsteps = [(\"Profit\", profit), (\"Depreciation\", movement[\"Depreciation\"])]\nfor a in (\"Receivables\", \"Inventory\", \"Payables\"):\n    steps.append((a, sign * change(a)))\n\nfrom_business = sum(v for _, v in steps)\nfor name, v in steps:\n    print(f\"{name:<18}{v:>8,}\")\nprint(f\"{'From the business':<18}{from_business:>8,}\")\n",
+      "check": "assert sign == -1, \"Not yet. More receivables mean less cash.\"\nassert from_business == -2707, \"Keep the five lines as they are.\"\n",
+      "hint": "sign = -1"
+    },
+    {
+      "title": "The machine that costs less than it did",
+      "text": "Two parts are missing: what the company bought to keep, and what it borrowed. The end of the list must be the change of the bank account, and that is a check nobody can argue with.\n\nPress Run. It is off by 450. The code takes the change of `Equipment`, 11,550. But the machine cost 12,000, and 450 of wear hides a part of it. Add the depreciation back: replace the 0 with `movement[\"Depreciation\"]`. Then press Check.",
+      "code": "from_business = -2707\nbought = change(\"Equipment\") + 0\nborrowed = -change(\"Loan\")\n\ntotal = from_business - bought + borrowed\nprint(f\"{'From the business':<20}{from_business:>8,}\")\nprint(f\"{'Machines bought':<20}{-bought:>8,}\")\nprint(f\"{'Borrowed':<20}{borrowed:>8,}\")\nprint(f\"{'Change in cash':<20}{total:>8,}\")\nprint()\nprint(\"Bank says:\", change(\"Bank\"))\nprint(\"Gap:\", total - change(\"Bank\"))\n",
+      "solution": "from_business = -2707\nbought = change(\"Equipment\") + movement[\"Depreciation\"]\nborrowed = -change(\"Loan\")\n\ntotal = from_business - bought + borrowed\nprint(f\"{'From the business':<20}{from_business:>8,}\")\nprint(f\"{'Machines bought':<20}{-bought:>8,}\")\nprint(f\"{'Borrowed':<20}{borrowed:>8,}\")\nprint(f\"{'Change in cash':<20}{total:>8,}\")\nprint()\nprint(\"Bank says:\", change(\"Bank\"))\nprint(\"Gap:\", total - change(\"Bank\"))\n",
+      "check": "assert bought == 12000, \"Not yet. The machine cost 12,000. The wear of the month has to come back.\"\nassert total == change(\"Bank\"), \"The end of the list has to be the change of the bank account.\"\n",
+      "hint": "bought = change(\"Equipment\") + movement[\"Depreciation\"]"
+    },
+    {
+      "title": "How many days can you wait?",
+      "text": "The bank account has 8,293 left. The company sells for 59,400 in a month, so every day without a payment is 1,916. If all customers pay one day later, the account is lower by one day of sales.\n\nPress Run. It shows what is left after some days. Set `days` to the highest number at which the account is still above zero. Then press Check.",
+      "code": "sales = -movement[\"Revenue\"]\none_day = sales / 31\n\nfor d in range(0, 7):\n    print(f\"{d} days later: {closing['Bank'] - d * one_day:>8,.0f}\")\n\ndays = 0\nleft = closing[\"Bank\"] - days * one_day\nprint()\nprint(f\"{days} days, {left:,.0f} left\")\n",
+      "solution": "sales = -movement[\"Revenue\"]\none_day = sales / 31\n\nfor d in range(0, 7):\n    print(f\"{d} days later: {closing['Bank'] - d * one_day:>8,.0f}\")\n\ndays = 4\nleft = closing[\"Bank\"] - days * one_day\nprint()\nprint(f\"{days} days, {left:,.0f} left\")\n",
+      "check": "assert days != 0, \"Not yet. Look for the last line that is above zero.\"\nassert left > 0, \"With this number the account is empty.\"\nassert closing[\"Bank\"] - (days + 1) * one_day < 0, \"One more day is still possible.\"\n",
+      "hint": "days = 4"
+    }
+  ],
+  "finish": "A profit of 1,743, and 9,707 less in the bank. Nobody made a mistake. Customers pay later, 5,000 went into goods, and 12,000 into a machine. The cash flow ends at the same number as the bank account, and the balance sheet balances. And if every customer pays five days later, a company with a profit has an empty account."
+}
