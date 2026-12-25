@@ -1,0 +1,54 @@
+{
+  "id": "trend-and-season",
+  "title": "Trend and season, a model you can explain",
+  "track": "Learn and Build",
+  "part": "Machine learning",
+  "topic": "FP&A, Budgeting & Forecasting",
+  "level": "After lab 17",
+  "minutes": 35,
+  "summary": "Build a forecast from a line and twelve season factors, test it at 22 points in time, and give a range with the forecast.",
+  "data": [
+    "company/forecast/revenue_history.csv"
+  ],
+  "setup": "import csv\n\nwith open(\"company/forecast/revenue_history.csv\", newline=\"\") as f:\n    history = list(csv.DictReader(f))\n\nmonths = [r[\"month\"] for r in history]             # 2023-01 to 2026-12\nrevenue = [float(r[\"revenue\"]) for r in history]   # INR thousand\n\n\ndef line(values):\n    # The straight line that is closest to the values: start and step for each month.\n    n = len(values)\n    middle, mean = (n - 1) / 2, sum(values) / n\n    step = sum((t - middle) * (v - mean) for t, v in enumerate(values)) / sum((t - middle) ** 2 for t in range(n))\n    return mean - step * middle, step\n\n\ndef season_of(values):\n    # For each month of the year: the average of revenue divided by the line.\n    start, step = line(values)\n    ratios = [[] for _ in range(12)]\n    for t, v in enumerate(values):\n        ratios[t % 12].append(v / (start + step * t))\n    return [sum(r) / len(r) for r in ratios]\n\n\ndef model(values, ahead):\n    # Take the season out, draw the line, and put the season back in.\n    season = season_of(values)\n    start, step = line([v / season[t % 12] for t, v in enumerate(values)])\n    n = len(values)\n    return [(start + step * t) * season[t % 12] for t in range(n, n + ahead)]\n\n\ndef simple(values, ahead):\n    # Last year times growth, from lab 17.\n    growth = sum(values[-12:]) / sum(values[-24:-12])\n    return [v * growth for v in values[-12:]][:ahead]\n\n\ndef error(forecast, actual):\n    return sum(abs(f - a) / a for f, a in zip(forecast, actual)) / len(actual) * 100\n",
+  "steps": [
+    {
+      "title": "What the season does",
+      "text": "In lab 17 the straight line knew the growth and not the season. The season is what is left when you divide the revenue by the line. A factor of 1.10 means 10 percent above the line, and 0.90 means 10 percent below.\n\nPress Run and compare the three years for each month. The factors are not the same, but they are close. That is a good sign, because then they may also hold for 2026.",
+      "code": "train = revenue[:36]\nstart, step = line(train)\n\nprint(\"Month    2023    2024    2025\")\nfor m in range(12):\n    row = [train[y * 12 + m] / (start + step * (y * 12 + m)) for y in range(3)]\n    print(f\"{m + 1:>5}\" + \"\".join(f\"{v:>8.2f}\" for v in row))\n"
+    },
+    {
+      "title": "One factor for each month",
+      "text": "`ratios` has three values for each month, one from each year. One year alone can be a lucky or an unlucky one. The average of three is steadier.\n\nNow `season` takes only the first value, `r[0]`. Replace it with the average: `sum(r) / len(r)`. Then press Check.",
+      "code": "train = revenue[:36]\nstart, step = line(train)\n\nratios = [[] for _ in range(12)]\nfor t, v in enumerate(train):\n    ratios[t % 12].append(v / (start + step * t))\n\nseason = [r[0] for r in ratios]\n\nfor m in range(12):\n    print(f\"{m + 1:>2}  {season[m]:.3f}  \" + \"#\" * round(season[m] * 20))\n",
+      "solution": "train = revenue[:36]\nstart, step = line(train)\n\nratios = [[] for _ in range(12)]\nfor t, v in enumerate(train):\n    ratios[t % 12].append(v / (start + step * t))\n\nseason = [sum(r) / len(r) for r in ratios]\n\nfor m in range(12):\n    print(f\"{m + 1:>2}  {season[m]:.3f}  \" + \"#\" * round(season[m] * 20))\n",
+      "check": "assert [round(s, 6) for s in season] != [round(r[0], 6) for r in ratios], \"Not yet. The factor still comes from 2023 only.\"\nassert [round(s, 6) for s in season] == [round(s, 6) for s in season_of(train)], \"The average is the sum of the three values divided by how many there are.\"\n",
+      "hint": "sum(r) / len(r)"
+    },
+    {
+      "title": "Put the two together",
+      "text": "The forecast for a month is the line at this month, multiplied by the factor of the month. The code draws the line through the values without their season, so a high November does not bend it.\n\nThe last part is missing. Multiply `start + step * t` by `season[t % 12]`. `t % 12` is the rest of t divided by 12, so it counts the months from 0 to 11 again and again. Keep the brackets. Then press Check.",
+      "code": "train, actual = revenue[:36], revenue[36:]\nseason = season_of(train)\n\nflat = [v / season[t % 12] for t, v in enumerate(train)]\nstart, step = line(flat)\n\nforecast = [(start + step * t) for t in range(36, 48)]\n\nfor month, f, a in zip(months[36:], forecast, actual):\n    print(month, f\"{f:>9,.0f}{a:>9,.0f}\")\nprint(f\"Model:               {error(forecast, actual):.1f} percent\")\nprint(f\"Last year x growth:  {error(simple(train, 12), actual):.1f} percent\")\n",
+      "solution": "train, actual = revenue[:36], revenue[36:]\nseason = season_of(train)\n\nflat = [v / season[t % 12] for t, v in enumerate(train)]\nstart, step = line(flat)\n\nforecast = [(start + step * t) * season[t % 12] for t in range(36, 48)]\n\nfor month, f, a in zip(months[36:], forecast, actual):\n    print(month, f\"{f:>9,.0f}{a:>9,.0f}\")\nprint(f\"Model:               {error(forecast, actual):.1f} percent\")\nprint(f\"Last year x growth:  {error(simple(train, 12), actual):.1f} percent\")\n",
+      "check": "e = round(error(forecast, actual), 1)\nassert e != round(error([start + step * t for t in range(36, 48)], actual), 1), \"Not yet. The forecast is still a straight line.\"\nassert e == 1.4, \"The error should be 1.4 percent. The factor goes after the closing bracket.\"\n",
+      "hint": "(start + step * t) * season[t % 12]"
+    },
+    {
+      "title": "One year can be luck",
+      "text": "1.4 percent against 1.8 percent, in one year. Would the model also have won in other years? You can test that. Stand at the end of a month, forecast the next three months with what was known then, and compare. Then go one month further and do it again.\n\nThe list `starts` has only one point in time, the end of 2025. Press Run: for the next three months the simple forecast wins clearly. With one test you would throw the model away. Replace `[36]` with `range(24, 46)`. That gives 22 tests, from the end of 2024 to October 2026. Then press Check.",
+      "code": "starts = [36]\n\nmodel_errors, simple_errors = [], []\nfor n in starts:\n    known, then = revenue[:n], revenue[n:n + 3]\n    model_errors.append(error(model(known, 3), then))\n    simple_errors.append(error(simple(known, 3), then))\n\nwins = sum(m < s for m, s in zip(model_errors, simple_errors))\nprint(\"Tests:\", len(model_errors))\nprint(f\"Model:              {sum(model_errors) / len(model_errors):.2f} percent\")\nprint(f\"Last year x growth: {sum(simple_errors) / len(simple_errors):.2f} percent\")\nprint(\"The model wins\", wins, \"of\", len(model_errors))\n",
+      "solution": "starts = range(24, 46)\n\nmodel_errors, simple_errors = [], []\nfor n in starts:\n    known, then = revenue[:n], revenue[n:n + 3]\n    model_errors.append(error(model(known, 3), then))\n    simple_errors.append(error(simple(known, 3), then))\n\nwins = sum(m < s for m, s in zip(model_errors, simple_errors))\nprint(\"Tests:\", len(model_errors))\nprint(f\"Model:              {sum(model_errors) / len(model_errors):.2f} percent\")\nprint(f\"Last year x growth: {sum(simple_errors) / len(simple_errors):.2f} percent\")\nprint(\"The model wins\", wins, \"of\", len(model_errors))\n",
+      "check": "assert len(model_errors) != 1, \"Not yet. There is still one test.\"\nassert len(model_errors) == 22 and wins == 14, \"Use range(24, 46). The last start needs three more months after it.\"\n",
+      "hint": "range(24, 46)"
+    },
+    {
+      "title": "Forecast 2027, with a range",
+      "text": "The test is over, so the forecast for 2027 may use everything, also 2026. In lab 17 this was forbidden, because we wanted to measure. Now we want the best forecast.\n\nPress Run. The code still uses `revenue[:36]`, so it forecasts January to March 2026 again. Replace it with `revenue`. The range comes from the 22 tests: 9 of 10 single months were not further away than this. Then press Check.",
+      "code": "known = revenue[:36]\n\n# How far away were the single months in the 22 tests?\nmisses = []\nfor n in range(24, 46):\n    misses += [abs(f - a) / a for f, a in zip(model(revenue[:n], 3), revenue[n:n + 3])]\nmisses.sort()\nwide = misses[int(len(misses) * 0.9)]\n\nforecast = model(known, 3)\nprint(f\"9 of 10 months are within {wide * 100:.1f} percent\")\nfor k, f in enumerate(forecast):\n    t = len(known) + k\n    print(f\"{2023 + t // 12}-{t % 12 + 1:02d}{f:>9,.0f}   {f * (1 - wide):,.0f} to {f * (1 + wide):,.0f}\")\n",
+      "solution": "known = revenue\n\n# How far away were the single months in the 22 tests?\nmisses = []\nfor n in range(24, 46):\n    misses += [abs(f - a) / a for f, a in zip(model(revenue[:n], 3), revenue[n:n + 3])]\nmisses.sort()\nwide = misses[int(len(misses) * 0.9)]\n\nforecast = model(known, 3)\nprint(f\"9 of 10 months are within {wide * 100:.1f} percent\")\nfor k, f in enumerate(forecast):\n    t = len(known) + k\n    print(f\"{2023 + t // 12}-{t % 12 + 1:02d}{f:>9,.0f}   {f * (1 - wide):,.0f} to {f * (1 + wide):,.0f}\")\n",
+      "check": "assert len(known) != 36, \"Not yet. The forecast still starts in 2026.\"\nassert len(known) == 48, \"Use the whole list: known = revenue\"\n",
+      "hint": "known = revenue"
+    }
+  ],
+  "finish": "The model has two numbers for the line and twelve for the season, and you can explain each of them. Over 22 tests it is wrong by 1.66 percent, and last year times growth by 2.00. It wins 14 of 22. That is better, and it is not a landslide. If somebody asks why you use the model, you can show this. If somebody wants the simple one, that is not wrong either."
+}

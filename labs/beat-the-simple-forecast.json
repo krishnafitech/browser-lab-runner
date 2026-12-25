@@ -1,0 +1,46 @@
+{
+  "id": "beat-the-simple-forecast",
+  "title": "Beat the simple forecast first",
+  "track": "Learn and Build",
+  "part": "Machine learning",
+  "topic": "FP&A, Budgeting & Forecasting",
+  "level": "After lab 16",
+  "minutes": 30,
+  "summary": "Forecast the revenue of 2026 from three years of history. Four simple ways compete, and the straight line does not win.",
+  "data": [
+    "company/forecast/revenue_history.csv"
+  ],
+  "setup": "import csv\n\nwith open(\"company/forecast/revenue_history.csv\", newline=\"\") as f:\n    history = list(csv.DictReader(f))\n\nmonths = [r[\"month\"] for r in history]             # 2023-01 to 2026-12\nrevenue = [float(r[\"revenue\"]) for r in history]   # INR thousand\ntrain = revenue[:36]                               # 2023 to 2025, what we know\nactual = revenue[36:]                              # 2026, what we want to forecast\n\n\ndef line(values):\n    # The straight line that is closest to the values: start and step for each month.\n    n = len(values)\n    middle, mean = (n - 1) / 2, sum(values) / n\n    step = sum((t - middle) * (v - mean) for t, v in enumerate(values)) / sum((t - middle) ** 2 for t in range(n))\n    return mean - step * middle, step\n\n\ndef error(forecast):\n    # The average distance from the actual, in percent.\n    return sum(abs(f - a) / a for f, a in zip(forecast, actual)) / len(actual) * 100\n",
+  "steps": [
+    {
+      "title": "Four years of revenue",
+      "text": "The file has the revenue of each month from 2023 to 2026. A forecast looks for something that repeats. Press Run and read the table in two directions: from left to right for the growth, and from top to bottom for the season.\n\nNovember is high in every year and February is low. And each year is a little higher than the one before.",
+      "code": "print(\"Month\" + \"\".join(f\"{year:>8}\" for year in range(2023, 2027)))\nfor m in range(12):\n    row = [revenue[y * 12 + m] for y in range(4)]\n    print(f\"{m + 1:>5}\" + \"\".join(f\"{v:>8,.0f}\" for v in row))\n"
+    },
+    {
+      "title": "Hide the year that you want to forecast",
+      "text": "We want to know how good a forecast for 2026 would have been. So the forecast may only use what was known at the end of 2025.\n\nThe code draws a straight line through the history and continues it. But it uses `revenue`, and that has 2026 in it. The line has seen the answer. Press Run and note the error. Then replace `revenue` in the first line with `train`, which ends in December 2025. Press Check.",
+      "code": "known = revenue\n\nstart, step = line(known)\nforecast = [start + step * t for t in range(36, 48)]\n\nprint(\"Months used:\", len(known))\nprint(f\"Step for each month: {step:,.0f}\")\nprint(f\"Error: {error(forecast):.1f} percent\")\n",
+      "solution": "known = train\n\nstart, step = line(known)\nforecast = [start + step * t for t in range(36, 48)]\n\nprint(\"Months used:\", len(known))\nprint(f\"Step for each month: {step:,.0f}\")\nprint(f\"Error: {error(forecast):.1f} percent\")\n",
+      "check": "assert len(known) != 48, \"Not yet. The line still uses all 48 months.\"\nassert len(known) == 36 and round(error(forecast), 1) == 7.3, \"Use train, the 36 months up to December 2025.\"\n",
+      "hint": "known = train"
+    },
+    {
+      "title": "An error that hides itself",
+      "text": "The error should say how far away the forecast is in a normal month. This code takes the average of the differences. Some months are too high and some too low, and they cancel out. A forecast can be wrong every month and still show 0.\n\nPress Run. Then put `abs(...)` around the difference: `abs(f - a) / a * 100`. It leaves out the minus sign. Press Check.",
+      "code": "start, step = line(train)\nforecast = [start + step * t for t in range(36, 48)]\n\ndistance = [(f - a) / a * 100 for f, a in zip(forecast, actual)]\n\nfor month, d in zip(months[36:], distance):\n    print(month, f\"{d:>6.1f}\")\naverage = sum(distance) / len(distance)\nprint(f\"Average: {average:.1f} percent\")\n",
+      "solution": "start, step = line(train)\nforecast = [start + step * t for t in range(36, 48)]\n\ndistance = [abs(f - a) / a * 100 for f, a in zip(forecast, actual)]\n\nfor month, d in zip(months[36:], distance):\n    print(month, f\"{d:>6.1f}\")\naverage = sum(distance) / len(distance)\nprint(f\"Average: {average:.1f} percent\")\n",
+      "check": "assert min(distance) >= 0, \"Not yet. Some distances are still negative. Use abs(f - a).\"\nassert round(average, 1) == 7.3, \"The average should be 7.3 percent. Keep / a * 100 after abs(f - a).\"\n",
+      "hint": "abs(f - a) / a * 100"
+    },
+    {
+      "title": "Four forecasts in one race",
+      "text": "Now three simple forecasts run against the line. `last month` says that every month is like December 2025. `average` takes the mean of 2025. `last year` repeats 2025 month by month.\n\nThe last one knows the season and not the growth. `growth` is 2025 divided by 2024. Multiply each value by it: replace `v` in the fourth forecast with `v * growth`. Then press Check.",
+      "code": "start, step = line(train)\ngrowth = sum(train[24:36]) / sum(train[12:24])\n\nforecasts = {\n    \"last month\": [train[-1]] * 12,\n    \"average\": [sum(train[24:36]) / 12] * 12,\n    \"straight line\": [start + step * t for t in range(36, 48)],\n    \"last year\": [v for v in train[24:36]],\n}\n\nprint(f\"Growth: {growth:.3f}\")\nfor name in forecasts:\n    print(f\"{name:<14}{error(forecasts[name]):>5.1f} percent\")\n",
+      "solution": "start, step = line(train)\ngrowth = sum(train[24:36]) / sum(train[12:24])\n\nforecasts = {\n    \"last month\": [train[-1]] * 12,\n    \"average\": [sum(train[24:36]) / 12] * 12,\n    \"straight line\": [start + step * t for t in range(36, 48)],\n    \"last year\": [v * growth for v in train[24:36]],\n}\n\nprint(f\"Growth: {growth:.3f}\")\nfor name in forecasts:\n    print(f\"{name:<14}{error(forecasts[name]):>5.1f} percent\")\n",
+      "check": "best = error(forecasts[\"last year\"])\nassert round(best, 1) != 8.2, \"Not yet. The fourth forecast still repeats 2025 without growth.\"\nassert round(best, 1) == 1.8, \"Multiply: v * growth\"\n",
+      "hint": "v * growth"
+    }
+  ],
+  "finish": "Last year times growth is wrong by 1.8 percent in a normal month, the straight line by 7.3. One multiplication beat the line, because it knows the season. This is the number to beat now. A model that cannot do better than 1.8 percent is not worth the work."
+}

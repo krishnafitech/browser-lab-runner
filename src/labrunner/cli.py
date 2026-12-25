@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .company import write_csv, write_invoices, write_later_files, write_ledgers, write_monthly_files, write_new_names, write_pipeline_files, write_positions
+from .company import write_csv, write_forecast_data, write_invoices, write_later_files, write_ledgers, write_monthly_files, write_new_names, write_pipeline_files, write_positions
 from .labs import check_labs, data_root, is_step_lab, load_lab, load_manifest, run_lab, run_step
 
 
@@ -23,7 +23,7 @@ def main(argv: list[str] | None = None) -> int:
         print(write_csv(a.out))
         print(write_positions(a.out))
         print(write_invoices(a.out))
-        for path in write_ledgers(a.out) + write_monthly_files(a.out) + write_later_files(a.out) + write_new_names(a.out) + write_pipeline_files(a.out):
+        for path in write_ledgers(a.out) + write_monthly_files(a.out) + write_later_files(a.out) + write_new_names(a.out) + write_pipeline_files(a.out) + write_forecast_data(a.out):
             print(path)
         return 0
     labs = load_manifest(a.labs_dir)
