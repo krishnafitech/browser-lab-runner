@@ -12,6 +12,8 @@ A step lab is one JSON file in `labs/`:
 - `topic`: the finance topic the lab belongs to.
 - `steps`: each step has a `title`, a `text`, starter `code`, a `check` (Python asserts), a `hint` and a `solution`.
 - A step can also show a `prompt` to copy, and a `paste` box whose text reaches the code as a variable. The AI labs use this: you paste an answer and the code checks it.
+- A step with `"lang": "sql"` holds plain SQL. The setup code defines `run_sql(query)`, which prints the answer and returns the rows. The check reads them as `result`.
+- `packages`: modules the browser downloads apart. SQL labs need `["sqlite3"]`, about 1.4 MB.
 - `data`: files from `data/` that the lab opens by the same relative path.
 
 The older one-file labs (`.py`, run top to bottom) still work and open on `web/free-run.html`.
@@ -22,6 +24,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `read-a-ledger`: open a ledger export, read rows and columns, and set aside the bad lines with a reason.
 - `ledger-to-pnl`: add up a ledger by account, build a one-month P&L, and find the account the report forgot.
 - `explain-the-profit-gap`: compare the January budget with the ledger, find the line to explain, walk from planned to actual profit, and write the comment from the numbers.
+- `report-in-sql`: the January P&L and the budget gap as SQL queries, with a join that drops lines and a join that multiplies them.
 - `variance-basics`: budget vs actual for a reader who has never coded. Variance, percent, a threshold, and the cost center that is most over budget.
 - `forecast-last-quarter`: forecast a quarter by run rate, year-to-date average and budget, then score each against the actual.
 - `headcount-to-cost`: turn a hiring plan into a salary budget. Headcount against FTE, months paid, and a hiring delay.

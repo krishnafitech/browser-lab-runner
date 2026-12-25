@@ -104,7 +104,13 @@
     }));
   }
 
-  /* Keep the part of a Python error a learner can use. */
+  /* Some modules, such as sqlite3, are a separate download. A lab names them in "packages". */
+  function loadPackages(py, lab) {
+    var names = lab.packages || [];
+    return names.length ? Promise.resolve(py.loadPackage(names)) : Promise.resolve();
+  }
+
+  /* Keep the part of a Python error a reader can use. */
   function cleanError(err) {
     var lines = String(err && err.message ? err.message : err).replace(/\s+$/, "").split("\n");
     var from = -1;
@@ -301,7 +307,7 @@
         result.textContent = ""; result.className = "lr-result";
         var lines = [];
         loadPython(function (t) { status.textContent = t; }).then(function (py) {
-          return copyData(py, base, lab).then(function () { return py; });
+          return Promise.all([copyData(py, base, lab), loadPackages(py, lab)]).then(function () { return py; });
         }).then(function (py) {
           status.textContent = "Python is ready.";
           py.setStdout({ batched: function (s) { lines.push(s); } });
@@ -311,10 +317,16 @@
           try {
             if (lab.setup) { py.runPython(lab.setup, { globals: ns }); }
             if (step.paste) { ns.set(step.paste.var, paste.value); }
-            py.runPython(straighten(code.value), { globals: ns });
+            if (step.lang === "sql") {
+              // The setup code defines run_sql. It prints the answer and returns the rows.
+              ns.set("sql_text", straighten(code.value));
+              py.runPython("result = run_sql(sql_text)", { globals: ns });
+            } else {
+              py.runPython(straighten(code.value), { globals: ns });
+            }
             ran = true;
           } catch (e) {
-            lines.push(cleanError(e));
+            lines.push(step.lang === "sql" ? lastLine(e).replace(/^sqlite3\.\w+: /, "SQL error: ") : cleanError(e));
             result.textContent = "The code stopped with an error. Read the last line above, fix it and run again.";
             result.className = "lr-result is-error";
           }

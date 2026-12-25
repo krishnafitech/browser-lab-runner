@@ -1,0 +1,63 @@
+{
+  "id": "report-in-sql",
+  "title": "Build the same report in SQL",
+  "track": "Learn and Build",
+  "part": "SQL for finance",
+  "topic": "Finance Systems & Data Engineering",
+  "level": "After lab 4",
+  "minutes": 30,
+  "summary": "Ask a small database for the January P&L and the budget gap, and catch a join that drops lines and a join that multiplies them.",
+  "data": [
+    "company/budget_vs_actual.csv",
+    "company/ledger_january.csv"
+  ],
+  "packages": [
+    "sqlite3"
+  ],
+  "setup": "import csv\nimport sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE ledger (entry TEXT, date TEXT, account TEXT, cost_center TEXT, debit INTEGER, credit INTEGER)\")\ndb.execute(\"CREATE TABLE budget (cost_center TEXT, account TEXT, amount INTEGER)\")\ndb.execute(\"CREATE TABLE accounts (account TEXT, line TEXT)\")\n\nwith open(\"company/ledger_january.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        db.execute(\"INSERT INTO ledger VALUES (?, ?, ?, ?, ?, ?)\", list(r.values()))\n\nwith open(\"company/budget_vs_actual.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        if r[\"month\"] == \"2026-01\":\n            db.execute(\"INSERT INTO budget VALUES (?, ?, ?)\", (r[\"cost_center\"], r[\"account\"], r[\"budget\"]))\n\n# Which line of the report each account belongs to.\ndb.executemany(\"INSERT INTO accounts VALUES (?, ?)\", [\n    (\"Revenue\", \"Revenue\"),\n    (\"Cost of Goods Sold\", \"Cost of goods sold\"),\n    (\"Salaries\", \"Operating costs\"),\n    (\"Travel\", \"Operating costs\"),\n    (\"Software\", \"Operating costs\"),\n    (\"Marketing Programs\", \"Operating costs\"),\n    (\"Rent\", \"Operating costs\"),\n    (\"Utilities\", \"Operating costs\"),\n    (\"Training\", \"Operating costs\"),\n    (\"Bank\", \"Balance sheet\"),\n    (\"Inventory\", \"Balance sheet\"),\n])\n\n\ndef run_sql(query):\n    # Send the query to the database, print the answer as a table, and return the rows.\n    cursor = db.execute(query)\n    rows = cursor.fetchall()\n    names = [c[0] for c in cursor.description or []]\n\n    def text(value):\n        if value is None:\n            return \"(none)\"\n        return f\"{value:,}\" if isinstance(value, (int, float)) else str(value)\n\n    shown = [names] + [[text(v) for v in row] for row in rows[:12]]\n    width = [max(len(row[i]) for row in shown) for i in range(len(names))]\n    for n, row in enumerate(shown):\n        cells = []\n        for i, cell in enumerate(row):\n            number = rows and isinstance(rows[0][i], (int, float))\n            cells.append(cell.rjust(width[i]) if number else cell.ljust(width[i]))\n        print(\"  \".join(cells).rstrip())\n    print()\n    print(\"Lines in the answer:\", len(rows), \"(the first 12 are shown)\" if len(rows) > 12 else \"\")\n    return rows\n",
+  "steps": [
+    {
+      "title": "Ask for a few lines",
+      "text": "The box holds SQL, not Python. `SELECT` names the columns, `FROM` names the table, and `LIMIT` stops after a number of lines.\n\nPress Run. These are the ledger lines you know from lab 3.",
+      "lang": "sql",
+      "code": "SELECT entry, account, debit, credit\nFROM ledger\nLIMIT 4;\n"
+    },
+    {
+      "title": "Add up one account",
+      "text": "`WHERE` keeps only the lines that match. `SUM` adds them up. Text goes between single quotes, and one equal sign is enough here.\n\nThe query adds up Salaries. Change it to `Travel`. Then press Check.",
+      "lang": "sql",
+      "code": "SELECT SUM(debit) AS total\nFROM ledger\nWHERE account = 'Salaries';\n",
+      "check": "assert result != [(None,)], \"The answer is empty. Check the spelling and the capital letter of Travel.\"\nassert result == [(965,)], \"Not yet. Change Salaries to Travel, and keep the single quotes.\"\n",
+      "hint": "WHERE account = 'Travel';",
+      "solution": "SELECT SUM(debit) AS total\nFROM ledger\nWHERE account = 'Travel';\n"
+    },
+    {
+      "title": "Add up every account at once",
+      "text": "`GROUP BY account` gives one total for each account. It does the work of the dictionary in lab 3.\n\nThe query adds only the debit, so Revenue shows 0. Change `SUM(debit)` so that it adds debit minus credit. Then press Check.",
+      "lang": "sql",
+      "code": "SELECT account, SUM(debit) AS total\nFROM ledger\nGROUP BY account\nORDER BY total;\n",
+      "check": "totals = {row[0]: row[-1] for row in result}\nassert totals.get(\"Revenue\") != 0, \"Not yet. Revenue is still 0. Write debit - credit between the brackets.\"\nassert totals.get(\"Revenue\") == -59400 and len(totals) == 12, \"Use debit minus credit, in this order, and keep the other lines.\"\n",
+      "hint": "SELECT account, SUM(debit - credit) AS total",
+      "solution": "SELECT account, SUM(debit - credit) AS total\nFROM ledger\nGROUP BY account\nORDER BY total;\n"
+    },
+    {
+      "title": "Find the lines that a join drops",
+      "text": "The table `accounts` says which report line each account belongs to. `JOIN` puts the two tables together. Income is positive here and costs are negative.\n\nPress Run and add up the first line and the two cost lines: 59,400 minus 36,000 minus 20,308 is 3,092. You know from lab 3 that the profit is 2,253. `JOIN` keeps only ledger lines that find a partner, and it does not tell you what it left out. Change `JOIN` to `LEFT JOIN`, which keeps every ledger line. Then press Check.",
+      "lang": "sql",
+      "code": "SELECT accounts.line, SUM(credit - debit) AS amount\nFROM ledger\nJOIN accounts ON accounts.account = ledger.account\nGROUP BY accounts.line\nORDER BY amount DESC;\n",
+      "check": "lines = dict(result)\nassert None in lines, \"Not yet. Write LEFT JOIN in place of JOIN.\"\nassert lines[None] == -839 and sum(lines.values()) == 0, \"The line (none) is there, but the amounts changed. Reset step helps.\"\n",
+      "hint": "LEFT JOIN accounts ON accounts.account = ledger.account",
+      "solution": "SELECT accounts.line, SUM(credit - debit) AS amount\nFROM ledger\nLEFT JOIN accounts ON accounts.account = ledger.account\nGROUP BY accounts.line\nORDER BY amount DESC;\n"
+    },
+    {
+      "title": "Stop a join that multiplies lines",
+      "text": "Now the budget. The query should show the cost lines that are 50 or more away from budget. In lab 4 that was one line.\n\nPress Run and look at the number of lines. The tables are joined on the account only, so Software of IT also meets the Software budget of Sales and of every other cost center. Add the second part of the name: `AND budget.cost_center = ledger.cost_center`. Then press Check.",
+      "lang": "sql",
+      "code": "SELECT ledger.cost_center AS center,\n       ledger.account,\n       budget.amount AS budget,\n       debit - credit AS actual,\n       debit - credit - budget.amount AS gap\nFROM ledger\nJOIN budget ON budget.account = ledger.account\nWHERE ABS(debit - credit - budget.amount) >= 50\nORDER BY gap;\n",
+      "check": "assert len(result) == 1, f\"Not yet. The answer has {len(result)} lines and it should have 1. Join on the account and the cost center.\"\nassert result[0] == (\"IT\", \"Software\", 1250, 1055, -195), \"One line is left, but not the right one. Reset step helps.\"\n",
+      "hint": "JOIN budget ON budget.account = ledger.account\n AND budget.cost_center = ledger.cost_center",
+      "solution": "SELECT ledger.cost_center AS center,\n       ledger.account,\n       budget.amount AS budget,\n       debit - credit AS actual,\n       debit - credit - budget.amount AS gap\nFROM ledger\nJOIN budget ON budget.account = ledger.account\n AND budget.cost_center = ledger.cost_center\nWHERE ABS(debit - credit - budget.amount) >= 50\nORDER BY gap;\n"
+    }
+  ],
+  "finish": "SQL gives the same numbers as Python: Travel 965, Revenue 59,400, and one line to explain, IT Software, 195 below budget. You also met the two mistakes to look for in every join. One dropped Professional Fees of 839 without a word. The other matched each cost line with five budgets. In both cases the database did exactly what the query said."
+}

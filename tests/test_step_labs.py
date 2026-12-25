@@ -195,3 +195,45 @@ def test_profit_gap_numbers():
     year = [r for r in build() if (r["cost_center"], r["account"]) == ("IT", "Software")]
     assert (min(r["actual"] for r in year), max(r["actual"] for r in year)) == (1044, 1079)
     assert sum(r["budget"] for r in year) == 15000 and sum(r["actual"] for r in year) == 12681
+
+
+def _sql_lab():
+    return load_lab(LABS, next(e for e in STEP_LABS if e["id"] == "report-in-sql"))
+
+
+def _ask(query, check=""):
+    return run_step(_sql_lab(), {"lang": "sql", "check": check}, query, None, data_root(LABS))
+
+
+def test_sql_lab_numbers():
+    fixed = _sql_lab()["steps"][4]["solution"]
+    ok, out, msg = _ask(fixed.replace(">= 50", ">= 20"), "assert len(result) == 4 and {r[-1] for r in result} == {-195, -26, -22}")
+    assert ok, msg
+    ok, out, msg = _ask("SELECT SUM(debit) AS total FROM ledger WHERE cost_center = 'IT';", "assert result == [(4175,)]")
+    assert ok, msg
+    ok, out, msg = _ask(_sql_lab()["steps"][4]["code"], "assert len(result) == 115")
+    assert ok and "the first 12 are shown" in out, msg
+    joined = "SELECT COUNT(*), SUM(budget.amount) FROM ledger JOIN budget ON budget.account = ledger.account"
+    ok, _, msg = _ask(joined, "assert result == [(200, 107125)]")
+    assert ok, msg
+    ok, _, msg = _ask(joined + " AND budget.cost_center = ledger.cost_center", "assert result == [(40, 21425)]")
+    assert ok, msg
+
+
+def test_sql_error_is_reported():
+    ok, _, msg = _ask("SELECT total FROM ledger;")
+    assert not ok and "no such column: total" in msg
+
+
+def test_sql_lab_needs_its_package_and_run_sql(tmp_path):
+    labs = tmp_path / "labs"
+    labs.mkdir()
+    (tmp_path / "data").mkdir()
+    lab = copy.deepcopy(_sql_lab())
+    del lab["packages"]
+    lab["data"] = []
+    lab["setup"] = "import sqlite3"
+    (labs / "x.json").write_text(json.dumps(lab))
+    problems = check_step_lab(labs, {"id": lab["id"], "file": "x.json"})
+    assert "setup: add sqlite3 to packages, the browser downloads it apart" in problems
+    assert "step 1: a SQL step needs run_sql in the setup code" in problems
