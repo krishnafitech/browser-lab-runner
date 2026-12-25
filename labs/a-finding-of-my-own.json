@@ -1,0 +1,55 @@
+{
+  "id": "a-finding-of-my-own",
+  "title": "A finding of my own: how much history do weights need?",
+  "track": "Engineer and Research",
+  "part": "Original research",
+  "topic": "FP&A, Budgeting & Forecasting",
+  "level": "After lab 42",
+  "minutes": 45,
+  "summary": "Best weights for two forecasts have to be learned from past errors. How many months does that take before they beat a plain average? Ask one question, simulate it, try to break the answer, and write it down.",
+  "data": [],
+  "packages": [
+    "numpy"
+  ],
+  "setup": "import numpy as np\n\n\ndef draw(months, ratio, link, runs, seed, wild=False):\n    # Errors of two forecasts. The second one is wrong by ratio times as much. link: are they wrong together?\n    dice = np.random.default_rng(seed)\n    shape = (runs, months)\n    noise = (lambda: dice.standard_t(3, shape) / np.sqrt(3)) if wild else (lambda: dice.normal(0, 1, shape))\n    a = noise()\n    return a, ratio * (link * a + np.sqrt(1 - link ** 2) * noise())\n\n\ndef learned_weight(a, b, use_link):\n    # The weight of the first forecast, from the errors seen so far (lab 42).\n    a2, b2 = (a * a).mean(1), (b * b).mean(1)\n    ab = (a * b).mean(1) if use_link else 0.0\n    return (b2 - ab) / (a2 + b2 - 2 * ab)\n\n\ndef next_error(k, ratio, link):\n    # The expected squared error of the next month with weight k. An exact formula, no luck in it.\n    return k ** 2 + (1 - k) ** 2 * ratio ** 2 + 2 * k * (1 - k) * link * ratio\n\n\ndef compared(months, ratio, link, use_link=True, runs=4000, seed=0, wild=False):\n    # How much larger is the squared error with learned weights than with a plain average? Below 0: weights win.\n    k = learned_weight(*draw(months, ratio, link, runs, seed, wild), use_link)\n    return next_error(k, ratio, link).mean() / next_error(0.5, ratio, link) - 1\n\n\ndef months_needed(ratio, link, use_link=True, seed=0, wild=False, longest=120):\n    # The first number of months at which learned weights are better than the average.\n    for months in range(2, longest + 1):\n        if compared(months, ratio, link, use_link, seed=seed + 1000 * months, wild=wild) < 0:\n            return months\n    return None\n",
+  "steps": [
+    {
+      "title": "One question",
+      "text": "In lab 42 learned weights were better than a plain average, clearly in two pairs and hardly in the third. Weights come from past errors, and with few of them they are a guess themselves. This is known: Smith and Wallis explained in 2009 why a plain average is so hard to beat.\n\nMy question is more practical: how many months do I need? Press Run. One forecast is wrong by 25 percent more than the other. With 6 months of history the learned weight can be nearly anything.",
+      "code": "a, b = draw(months=6, ratio=1.25, link=0.5, runs=4000, seed=0)\nk = learned_weight(a, b, use_link=True)\n\nbest = (1.25 ** 2 - 0.5 * 1.25) / (1 + 1.25 ** 2 - 2 * 0.5 * 1.25)\nprint(f\"Best weight:    {best:.0%}\")\nprint(f\"Learned weight: {np.quantile(k, 0.05):.0%} to {np.quantile(k, 0.95):.0%}\")\nprint(f\"Against the average: {compared(6, 1.25, 0.5):+.1%} squared error\")\n"
+    },
+    {
+      "title": "Where the lines cross",
+      "text": "With more months the weights get better. At some point they beat the average. That point is what I want to know.\n\nPress Run. Above 0 the average wins, below 0 the weights win. Set `first` to the smallest number of months in the list where the weights win. Then press Check. Look also at how little they win, even after four years.",
+      "code": "table = {}\nfor months in (3, 6, 12, 24, 48):\n    table[months] = compared(months, ratio=1.25, link=0.5)\n    print(f\"{months:>3} months {table[months]:>+7.1%}\")\n\nfirst = 3\n",
+      "solution": "table = {}\nfor months in (3, 6, 12, 24, 48):\n    table[months] = compared(months, ratio=1.25, link=0.5)\n    print(f\"{months:>3} months {table[months]:>+7.1%}\")\n\nfirst = 24\n",
+      "check": "assert first != 3, \"Not yet. With 3 months the weights are far worse than the average.\"\nassert first == min(m for m, v in table.items() if v < 0), \"Take the first line below 0.\"\n",
+      "hint": "first = 24"
+    },
+    {
+      "title": "A simpler weight",
+      "text": "The formula uses three numbers from the history: both squared errors and their product. Each of them is a guess. What if you leave out the product, as in step 3 of lab 42? The weight is then a little wrong for ever, and it shakes less.\n\nPress Run. Change `use_link` from `True` to `False`, and compare the number of months. Then press Check.",
+      "code": "use_link = True\n\nresult = {}\nfor link in (0.0, 0.5, 0.8):\n    result[link] = months_needed(1.25, link, use_link)\n    print(f\"link {link}: weights win after {result[link]} months\")\n",
+      "solution": "use_link = False\n\nresult = {}\nfor link in (0.0, 0.5, 0.8):\n    result[link] = months_needed(1.25, link, use_link)\n    print(f\"link {link}: weights win after {result[link]} months\")\n",
+      "check": "assert use_link is False, \"Not yet. Set use_link to False.\"\nassert result[0.5] < 10, \"Keep the rest of the code as it was.\"\n",
+      "hint": "use_link = False"
+    },
+    {
+      "title": "Is the table stable?",
+      "text": "Now the table that I want to publish. It uses random numbers, so another start could give another table.\n\nPress Run. There is one start only. Change `[0]` to `[0, 1, 2]`, so that each line shows the smallest and the largest result of three starts. Then press Check. A line that moves a lot is no result. A dash means: not within 120 months.",
+      "code": "starts = [0]\n\nlines = {}\nprint(\"one is worse by   months\")\nfor ratio in (1.1, 1.25, 1.5, 2.0):\n    found = [months_needed(ratio, 0.5, False, seed) for seed in starts]\n    lines[ratio] = found\n    known = [m for m in found if m]\n    text = f\"{min(known)} to {max(known)}\" if known else \"-\"\n    print(f\"{ratio - 1:>10.0%}{text:>14}\")\n",
+      "solution": "starts = [0, 1, 2]\n\nlines = {}\nprint(\"one is worse by   months\")\nfor ratio in (1.1, 1.25, 1.5, 2.0):\n    found = [months_needed(ratio, 0.5, False, seed) for seed in starts]\n    lines[ratio] = found\n    known = [m for m in found if m]\n    text = f\"{min(known)} to {max(known)}\" if known else \"-\"\n    print(f\"{ratio - 1:>10.0%}{text:>14}\")\n",
+      "check": "assert len(starts) == 3, \"Not yet. One start is one draw.\"\nassert max(lines[1.5]) <= 4, \"Keep the four ratios.\"\n",
+      "hint": "starts = [0, 1, 2]"
+    },
+    {
+      "title": "Try to break it",
+      "text": "A finding is worth more after you have tried to destroy it. My errors come from a tidy bell curve. Real ones have a few very bad months.\n\nPress Run, then set `wild` to `True`. The size of a typical error stays the same, and now and then there is a very large one. Then press Check. Does the advice still hold?",
+      "code": "wild = False\n\nneeded = {}\nprint(\"worse by  months\")\nfor ratio in (1.1, 1.25, 1.5):\n    needed[ratio] = months_needed(ratio, 0.5, False, wild=wild)\n    print(f\"{ratio - 1:>7.0%}{needed[ratio] or '-':>8}\")\n",
+      "solution": "wild = True\n\nneeded = {}\nprint(\"worse by  months\")\nfor ratio in (1.1, 1.25, 1.5):\n    needed[ratio] = months_needed(ratio, 0.5, False, wild=wild)\n    print(f\"{ratio - 1:>7.0%}{needed[ratio] or '-':>8}\")\n",
+      "check": "assert wild is True, \"Not yet. Set wild to True.\"\nassert needed[1.25] is None or needed[1.25] > 6, \"Keep the rest of the code as it was.\"\n",
+      "hint": "wild = True"
+    }
+  ],
+  "finish": "My finding, in one sentence: if one of two forecasts is off by half as much again as the other, use weights from the start. If it is off by a quarter more, you need about half a year of errors, or longer when there are very bad months. If they differ by a tenth, take the plain average and stop thinking about it. It comes from a simulation, with two forecasts that stay as good as they are. Now you have a question, a test, an attack and a result. Take the next question from your own work."
+}

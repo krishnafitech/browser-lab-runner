@@ -823,3 +823,32 @@ dice = np.random.default_rng(2)
 assert share_that_fits([write(m, dice) for _ in range(200)]) > 0.85
 assert share_that_fits([write_by_counting(count_model(2), 2, dice) for _ in range(200)]) < 0.55
 """)
+
+
+def test_ranges_on_the_page_hold():
+    _runs("is-it-really-better", 0, """
+got = {name: interval([x - y for x, y in zip(costs[name], costs["regression"])]) for name in costs}
+assert got["nobody"] == (16, 133) and got["rule by hand"] == (-11, 43) and got["tree"] == (-21, 46), got
+""")
+    _runs("many-tries-one-winner", 2, "assert honest < 0 < 0.2 < saved(guess(winner), check_set)")
+
+
+def test_combination_formulas():
+    _runs("reproduce-a-paper", 0, """
+def known(t, f):
+    keep, revenue[t:] = revenue[t:], [1e9] * (48 - t)
+    try:
+        return f(t)
+    finally:
+        revenue[t:] = keep
+for f in (last_year, regression, smoothing):
+    for t in (24, 30, 47):
+        assert known(t, f) == f(t), "a forecast knows its own month"
+""")
+    _runs("a-finding-of-my-own", 0, """
+a, b = draw(1, 1.5, 0.5, 400_000, 1)
+for k in (0.2, 0.5, 0.9):
+    assert abs(((k * a + (1 - k) * b) ** 2).mean() / next_error(k, 1.5, 0.5) - 1) < 0.02
+a, b = draw(1, 1.5, 0.5, 400_000, 1, wild=True)
+assert abs((a * a).mean() - 1) < 0.1 and 5 < months_needed(1.25, 0.5, False) < 8
+""")
