@@ -25,6 +25,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `ledger-to-pnl`: add up a ledger by account, build a one-month P&L, and find the account the report forgot.
 - `explain-the-profit-gap`: compare the January budget with the ledger, find the line to explain, walk from planned to actual profit, and write the comment from the numbers.
 - `report-in-sql`: the January P&L and the budget gap as SQL queries, with a join that drops lines and a join that multiplies them.
+- `check-before-you-send`: three checks that tie a report to the ledger, run on four planted mistakes, with what each check finds and misses.
 - `variance-basics`: budget vs actual for a reader who has never coded. Variance, percent, a threshold, and the cost center that is most over budget.
 - `forecast-last-quarter`: forecast a quarter by run rate, year-to-date average and budget, then score each against the actual.
 - `headcount-to-cost`: turn a hiring plan into a salary budget. Headcount against FTE, months paid, and a hiring delay.
