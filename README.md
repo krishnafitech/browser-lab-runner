@@ -75,7 +75,7 @@ labrunner run labs
 
 ## Take part
 
-The labs, the code and the data are open and free. Use them, change them and share them. To ask a question, report a mistake or suggest a lab, open an issue. To add a lab or fix one, send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
+The labs, the code and the data are open and free. Use them, change them and share them. To report a mistake or suggest a lab, open an issue. To add a lab or fix one, send a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
 
 ## Add a lab
 

@@ -1,12 +1,11 @@
 # Take part
 
-Anyone can use these labs, ask about them and add to them. You do not need to be an expert.
+Anyone can use these labs and add to them. You do not need to be an expert.
 
-## Ask, report or suggest
+## Report or suggest
 
-Open an issue and pick one of the three forms:
+Open an issue and pick one of the two forms:
 
-- a question about a lab
 - a mistake in a lab
 - an idea for a new lab
 
