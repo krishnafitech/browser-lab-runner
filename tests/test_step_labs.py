@@ -142,3 +142,19 @@ def test_first_lesson_numbers():
     plan, test = 60000 - 36000 - 21425, 60000 - 36000 * 1.05 - 21425
     assert plan == 2575 and round(test) == 775
     assert round(plan / 60000 * 100, 1) == 4.3 and round((plan - test) / plan * 100) == 70
+
+
+def test_ledger_files_and_lesson_numbers(tmp_path):
+    from labrunner.company import build_ledger, build_raw_ledger, write_ledgers
+
+    for path in write_ledgers(tmp_path):
+        assert path.read_text() == (DATA / "company" / path.name).read_text()
+    clean, raw = build_ledger(), build_raw_ledger()
+    assert len(clean) == 96 and len(raw) == 100
+    assert sum(r["debit"] for r in clean) == sum(r["credit"] for r in clean)
+    january = sum(r["actual"] for r in build() if r["month"] == "2026-01")
+    posted = sum(r["debit"] for r in clean if r["account"] in ACCOUNTS)
+    assert posted == january
+    changed = [i for i, r in enumerate(raw[:96]) if r != clean[i]]
+    assert [raw[i]["entry"] for i in changed] == ["J016", "J029"]
+    assert [r["entry"] for r in raw[96:]] == ["J003", "J003", "J049", "J049"]

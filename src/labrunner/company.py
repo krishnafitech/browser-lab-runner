@@ -120,3 +120,54 @@ def write_positions(out_dir: str | Path) -> Path:
         w.writeheader()
         w.writerows(rows)
     return path
+
+
+# January 2026 ledger. Operating costs are the January actuals of build(). Every entry has two
+# lines, one debit and one credit, so the file balances.
+WEEK_END = ["2026-01-09", "2026-01-16", "2026-01-23", "2026-01-30"]
+WEEK_SALES = [14600, 15100, 14900, 14800]
+WEEK_COST_OF_GOODS = [8900, 9150, 9000, 8950]
+LEDGER_COLUMNS = ["entry", "date", "account", "cost_center", "debit", "credit"]
+
+
+def build_ledger() -> list[dict]:
+    """The correct January ledger: 48 entries, 96 lines, in INR thousand."""
+    rows = []
+
+    def entry(date, debit_account, credit_account, cost_center, amount):
+        number = f"J{len(rows) // 2 + 1:03d}"
+        rows.append(dict(zip(LEDGER_COLUMNS, [number, date, debit_account, cost_center, amount, 0])))
+        rows.append(dict(zip(LEDGER_COLUMNS, [number, date, credit_account, cost_center, 0, amount])))
+
+    for date, sales, goods in zip(WEEK_END, WEEK_SALES, WEEK_COST_OF_GOODS):
+        entry(date, "Bank", "Revenue", "Sales", sales)
+        entry(date, "Cost of Goods Sold", "Inventory", "Sales", goods)
+    for r in build():
+        if r["month"] == f"{YEAR}-01":
+            entry("2026-01-31", r["account"], "Bank", r["cost_center"], r["actual"])
+    return rows
+
+
+def build_raw_ledger() -> list[dict]:
+    """The same ledger as a system might export it: 100 lines, 6 of them bad."""
+    rows = [dict(r) for r in build_ledger()]
+    rows[30]["account"] = ""               # account left blank
+    rows[56]["debit"] = "pending"          # text where a number belongs
+    rows += [dict(r) for r in rows[4:6]]   # one entry exported twice
+    rows += [dict(zip(LEDGER_COLUMNS, ["J049", "2026-02-02", a, "IT", d, c]))
+             for a, d, c in (("Software", 310, 0), ("Bank", 0, 310))]  # belongs to February
+    return rows
+
+
+def write_ledgers(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, rows in (("ledger_january.csv", build_ledger()), ("ledger_january_raw.csv", build_raw_ledger())):
+        path = out / name
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=LEDGER_COLUMNS, lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        paths.append(path)
+    return paths

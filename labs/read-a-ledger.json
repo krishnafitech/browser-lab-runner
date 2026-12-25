@@ -1,0 +1,54 @@
+{
+  "id": "read-a-ledger",
+  "title": "Read a ledger file and find the bad rows",
+  "track": "Learn and Build",
+  "part": "Python for finance",
+  "topic": "Accounting & Financial Reporting",
+  "level": "After lesson 1",
+  "minutes": 30,
+  "summary": "Open one month of ledger lines, read rows and columns, and find the six lines that would spoil a report.",
+  "data": [
+    "company/ledger_january_raw.csv"
+  ],
+  "setup": "import csv\n\n\ndef is_number(text):\n    try:\n        float(text)\n        return True\n    except ValueError:\n        return False\n\n\nwith open(\"company/ledger_january_raw.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n",
+  "steps": [
+    {
+      "title": "Look at the file first",
+      "text": "The setup code has opened the file and stored it in `rows`. Each row is one ledger line. `rows[:5]` means the first five.\n\nPress Run. Read the column names and compare the two lines of entry J001.",
+      "code": "print(\"Lines in the file:\", len(rows))\nprint(\"Columns:\", list(rows[0]))\n\nfor row in rows[:5]:\n    print(row[\"entry\"], row[\"date\"], row[\"account\"], row[\"debit\"], row[\"credit\"])\n"
+    },
+    {
+      "title": "Pick the lines you want",
+      "text": "`for` goes through the lines one by one. `if` keeps only those that match. Two equal signs ask a question: is it the same?\n\nThe code counts the lines of the Sales cost center. Change it to count `IT`. Then press Check.",
+      "code": "count = 0\nfor row in rows:\n    if row[\"cost_center\"] == \"Sales\":\n        count = count + 1\n\nprint(\"Lines:\", count)\n",
+      "check": "assert count == 18, \"Not yet. Change Sales to IT, and keep the quotes and the capital letters.\"\n",
+      "hint": "if row[\"cost_center\"] == \"IT\":",
+      "solution": "count = 0\nfor row in rows:\n    if row[\"cost_center\"] == \"IT\":\n        count = count + 1\n\nprint(\"Lines:\", count)\n"
+    },
+    {
+      "title": "Find blanks and text",
+      "text": "An empty cell in a file is an empty text, written as two quotes with nothing between them: `\"\"`.\n\nThe second `if` already finds amounts that are not numbers. Replace `False` in the first `if`, so it finds lines where `row[\"account\"]` is empty. Then press Check.",
+      "code": "bad = []\nfor row in rows:\n    if False:\n        bad.append(row[\"entry\"])\n        print(\"No account:\", row)\n    if not is_number(row[\"debit\"]) or not is_number(row[\"credit\"]):\n        bad.append(row[\"entry\"])\n        print(\"Not a number:\", row)\n\nprint(\"Lines to fix:\", len(bad))\n",
+      "check": "assert len(bad) == 2, \"Not yet. The question is: is the account the same as an empty text?\"\nassert set(bad) == {\"J016\", \"J029\"}, \"Two lines are found, but not the right two. Look at the first if.\"\n",
+      "hint": "if row[\"account\"] == \"\":",
+      "solution": "bad = []\nfor row in rows:\n    if row[\"account\"] == \"\":\n        bad.append(row[\"entry\"])\n        print(\"No account:\", row)\n    if not is_number(row[\"debit\"]) or not is_number(row[\"credit\"]):\n        bad.append(row[\"entry\"])\n        print(\"Not a number:\", row)\n\nprint(\"Lines to fix:\", len(bad))\n"
+    },
+    {
+      "title": "Find the wrong month and the repeats",
+      "text": "Dates here are written as year, month, day. So every January date starts with `2026-01`.\n\nThe code already finds repeated lines: it remembers each line in `seen` and notices when one comes back. Replace `False` with a question that finds dates that do not start with `2026-01`. Then press Check.",
+      "code": "outside = []\nrepeated = []\nseen = set()\nfor row in rows:\n    if False:\n        outside.append(row[\"entry\"])\n    key = (row[\"entry\"], row[\"account\"])\n    if key in seen:\n        repeated.append(row[\"entry\"])\n    seen.add(key)\n\nprint(\"Not January:\", outside)\nprint(\"Exported twice:\", repeated)\n",
+      "check": "assert outside == [\"J049\", \"J049\"], \"Not yet. Use: not row[\\\"date\\\"].startswith(\\\"2026-01\\\")\"\nassert repeated == [\"J003\", \"J003\"], \"Keep the lines for the repeats as they were.\"\n",
+      "hint": "if not row[\"date\"].startswith(\"2026-01\"):",
+      "solution": "outside = []\nrepeated = []\nseen = set()\nfor row in rows:\n    if not row[\"date\"].startswith(\"2026-01\"):\n        outside.append(row[\"entry\"])\n    key = (row[\"entry\"], row[\"account\"])\n    if key in seen:\n        repeated.append(row[\"entry\"])\n    seen.add(key)\n\nprint(\"Not January:\", outside)\nprint(\"Exported twice:\", repeated)\n"
+    },
+    {
+      "title": "Split the file in two",
+      "text": "Now all four checks run together. Each line gets a `problem`, or an empty text if nothing is wrong.\n\nAt the moment every line counts as good. Replace `True` so that only lines with an empty `problem` go to `good`. Then press Check.",
+      "code": "good = []\nset_aside = []\nseen = set()\nfor row in rows:\n    problem = \"\"\n    key = (row[\"entry\"], row[\"account\"])\n    if row[\"account\"] == \"\":\n        problem = \"no account\"\n    elif not is_number(row[\"debit\"]) or not is_number(row[\"credit\"]):\n        problem = \"not a number\"\n    elif not row[\"date\"].startswith(\"2026-01\"):\n        problem = \"wrong month\"\n    elif key in seen:\n        problem = \"repeated line\"\n    seen.add(key)\n\n    if True:\n        good.append(row)\n    else:\n        set_aside.append((row[\"entry\"], problem))\n\nprint(\"Good lines:\", len(good))\nprint(\"Set aside:\", len(set_aside))\nfor item in set_aside:\n    print(item)\n",
+      "check": "assert len(good) == 94, \"Not yet. A line is good when problem is an empty text.\"\nassert len(set_aside) == 6, \"Every line must go to one of the two lists.\"\n",
+      "hint": "if problem == \"\":",
+      "solution": "good = []\nset_aside = []\nseen = set()\nfor row in rows:\n    problem = \"\"\n    key = (row[\"entry\"], row[\"account\"])\n    if row[\"account\"] == \"\":\n        problem = \"no account\"\n    elif not is_number(row[\"debit\"]) or not is_number(row[\"credit\"]):\n        problem = \"not a number\"\n    elif not row[\"date\"].startswith(\"2026-01\"):\n        problem = \"wrong month\"\n    elif key in seen:\n        problem = \"repeated line\"\n    seen.add(key)\n\n    if problem == \"\":\n        good.append(row)\n    else:\n        set_aside.append((row[\"entry\"], problem))\n\nprint(\"Good lines:\", len(good))\nprint(\"Set aside:\", len(set_aside))\nfor item in set_aside:\n    print(item)\n"
+    }
+  ],
+  "finish": "The file has 100 lines. 94 are good and 6 are set aside, each with a reason: one has no account, one has text in place of an amount, two belong to February and two were exported twice. Nothing was deleted and nothing was guessed. That list is what you send back to the person who owns the ledger."
+}
