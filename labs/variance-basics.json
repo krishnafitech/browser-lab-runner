@@ -1,0 +1,45 @@
+{
+  "id": "variance-basics",
+  "title": "Budget vs actual: find the lines to check",
+  "track": "Learn and Build",
+  "part": "Python for finance",
+  "level": "No coding needed",
+  "minutes": 20,
+  "summary": "Run your first Python on a year of budget and actual numbers. Work out variance, set a threshold, and find the cost center that is most over budget.",
+  "data": [
+    "company/budget_vs_actual.csv"
+  ],
+  "setup": "import csv\n\nrows = []\nwith open(\"company/budget_vs_actual.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        r[\"budget\"] = int(r[\"budget\"])\n        r[\"actual\"] = int(r[\"actual\"])\n        rows.append(r)\n\n# Full-year budget and actual by account for the Sales cost center.\nby_account = {}\nfor r in rows:\n    if r[\"cost_center\"] == \"Sales\":\n        line = by_account.setdefault(r[\"account\"], {\"account\": r[\"account\"], \"budget\": 0, \"actual\": 0})\n        line[\"budget\"] += r[\"budget\"]\n        line[\"actual\"] += r[\"actual\"]\nlines = list(by_account.values())\n\n# Full-year budget and actual for every cost center.\ntotals = {}\nfor r in rows:\n    t = totals.setdefault(r[\"cost_center\"], [0, 0])\n    t[0] += r[\"budget\"]\n    t[1] += r[\"actual\"]\n",
+  "steps": [
+    {
+      "title": "Run the code",
+      "text": "This is real Python and it runs in your browser. Nothing is installed and nothing can break.\n\n`lines` holds the full-year budget and actual for the Sales cost center of an invented company, in INR thousand. The code prints one line per account. Press Run.",
+      "code": "for line in lines:\n    print(line[\"account\"], line[\"budget\"], line[\"actual\"])\n"
+    },
+    {
+      "title": "Work out the variance",
+      "text": "Variance is actual minus budget. A positive number means the line is over budget.\n\nReplace the `0` with the formula. Then press Check.",
+      "code": "for line in lines:\n    variance = 0\n    line[\"variance\"] = variance\n    print(line[\"account\"], variance)\n",
+      "check": "assert all(\"variance\" in l for l in lines), \"Keep the line that stores the variance.\"\nassert all(l[\"variance\"] == l[\"actual\"] - l[\"budget\"] for l in lines), \"Not yet. Variance is actual minus budget.\"\n",
+      "hint": "Change the second line to: variance = line[\"actual\"] - line[\"budget\"]",
+      "solution": "for line in lines:\n    variance = line[\"actual\"] - line[\"budget\"]\n    line[\"variance\"] = variance\n    print(line[\"account\"], variance)\n"
+    },
+    {
+      "title": "Flag the lines that matter",
+      "text": "An amount alone says little. Travel is 721 over on a budget of 6,240, which is 11.6 percent. Salaries is 175 under on a budget of 50,400, which is 0.3 percent.\n\nThe code flags a line when it is 10 percent or more away from budget. Change `threshold` to 5, press Run and see which lines join the list. Then press Check.",
+      "code": "threshold = 10\n\nfor line in lines:\n    variance = line[\"actual\"] - line[\"budget\"]\n    pct = variance / line[\"budget\"] * 100\n    flag = \"check\" if abs(pct) >= threshold else \"\"\n    line[\"flag\"] = flag\n    print(line[\"account\"], round(pct, 1), flag)\n",
+      "check": "assert threshold == 5, \"Set threshold = 5 on the first line.\"\nflagged = [l[\"account\"] for l in lines if l.get(\"flag\")]\nassert flagged == [\"Travel\", \"Software\", \"Training\"], \"The flags changed. Keep the rest of the code as it was.\"\n",
+      "hint": "Only the first line changes: threshold = 5",
+      "solution": "threshold = 5\n\nfor line in lines:\n    variance = line[\"actual\"] - line[\"budget\"]\n    pct = variance / line[\"budget\"] * 100\n    flag = \"check\" if abs(pct) >= threshold else \"\"\n    line[\"flag\"] = flag\n    print(line[\"account\"], round(pct, 1), flag)\n"
+    },
+    {
+      "title": "Compare the cost centers",
+      "text": "`totals` holds the full-year budget and actual for all five cost centers. Press Run and read the percents.\n\nType the name of the cost center that is most over budget between the quotes on the last line. Then press Check.",
+      "code": "for cost_center, (budget, actual) in totals.items():\n    pct = (actual - budget) / budget * 100\n    print(cost_center, round(pct, 1))\n\nanswer = \"\"\n",
+      "check": "assert answer.strip().lower() == \"marketing\", \"Not yet. Look for the highest positive percent.\"\n",
+      "hint": "A negative percent means under budget. The answer is the largest positive one.",
+      "solution": "for cost_center, (budget, actual) in totals.items():\n    pct = (actual - budget) / budget * 100\n    print(cost_center, round(pct, 1))\n\nanswer = \"Marketing\"\n"
+    }
+  ],
+  "finish": "You read a ledger extract, worked out variance and percent, set a threshold and compared cost centers. That is a variance report, and you wrote it in Python."
+}

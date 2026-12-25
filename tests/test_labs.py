@@ -11,6 +11,8 @@ LABS = ROOT / "labs"
 def test_shipped_labs_pass_checks_and_run():
     assert check_labs(LABS) == []
     for lab in load_manifest(LABS):
+        if lab["file"].endswith(".json"):
+            continue  # step labs are covered in test_step_labs.py
         r = run_lab(LABS, lab)
         assert r.returncode == 0, r.stderr
         assert r.stdout.strip()
@@ -60,4 +62,8 @@ def test_cli(capsys):
 def test_web_page_points_at_manifest():
     js = (ROOT / "web" / "app.js").read_text()
     assert '"../labs/"' in js and "manifest.json" in js
-    assert "app.js" in (ROOT / "web" / "index.html").read_text()
+    assert "app.js" in (ROOT / "web" / "free-run.html").read_text()
+    page = (ROOT / "web" / "index.html").read_text()
+    assert "data-lab-runner" in page and "lab.js" in page
+    engine = (ROOT / "web" / "lab.js").read_text()
+    assert "labs/manifest.json" in engine and '"data/"' in engine and "web/lab.css" in engine

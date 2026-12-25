@@ -6,7 +6,8 @@ let pyodide;
 async function loadLabs() {
   const res = await fetch(LABS + "manifest.json");
   const { labs } = await res.json();
-  for (const lab of labs) {
+  // This page runs the one-file labs. Step labs open on index.html.
+  for (const lab of labs.filter((l) => l.file.endsWith(".py"))) {
     const opt = document.createElement("option");
     opt.value = lab.file;
     opt.textContent = `${lab.id}: ${lab.title}`;

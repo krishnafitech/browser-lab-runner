@@ -1,0 +1,96 @@
+"""Step labs: the shared data is reproducible, the planted numbers hold, and every check works."""
+import copy
+import json
+from pathlib import Path
+
+import pytest
+
+from labrunner.cli import main
+from labrunner.company import ACCOUNTS, COST_CENTERS, annual, build, write_csv
+from labrunner.labs import check_step_lab, data_root, is_step_lab, load_lab, load_manifest, run_step
+
+ROOT = Path(__file__).resolve().parents[1]
+LABS = ROOT / "labs"
+DATA = ROOT / "data"
+STEP_LABS = [e for e in load_manifest(LABS) if is_step_lab(e)]
+
+
+def test_company_csv_is_reproducible(tmp_path):
+    fresh = write_csv(tmp_path)
+    assert fresh.read_text() == (DATA / "company" / "budget_vs_actual.csv").read_text()
+    assert len(build()) == 12 * len(COST_CENTERS) * len(ACCOUNTS)
+
+
+def test_planted_numbers():
+    rows = build()
+    sales = {l["account"]: l for l in annual(rows, "Sales")}
+    assert (sales["Travel"]["budget"], sales["Travel"]["actual"]) == (6240, 6961)
+    pct = {a: round((l["actual"] - l["budget"]) / l["budget"] * 100, 1) for a, l in sales.items()}
+    assert pct["Travel"] == 11.6 and pct["Software"] == 5.6 and pct["Training"] == -8.1
+    assert [a for a in ACCOUNTS if abs(pct[a]) >= 10] == ["Travel"]
+    assert [a for a in ACCOUNTS if abs(pct[a]) >= 5] == ["Travel", "Software", "Training"]
+    over = {}
+    for cc in COST_CENTERS:
+        lines = annual(rows, cc)
+        b, a = sum(l["budget"] for l in lines), sum(l["actual"] for l in lines)
+        over[cc] = (a - b) / b
+    assert max(over, key=over.get) == "Marketing"
+    assert sum(l["budget"] for l in sales.values()) == 66360 and sum(l["actual"] for l in sales.values()) == 66934
+
+
+@pytest.mark.parametrize("entry", STEP_LABS, ids=lambda e: e["id"])
+def test_step_lab_has_no_problems(entry):
+    assert check_step_lab(LABS, entry) == []
+
+
+@pytest.mark.parametrize("entry", STEP_LABS, ids=lambda e: e["id"])
+def test_every_check_fails_on_the_starter_and_passes_on_the_solution(entry):
+    lab = load_lab(LABS, entry)
+    checked = 0
+    for step in lab["steps"]:
+        if not step.get("check"):
+            continue
+        paste = step.get("paste") or {}
+        ok, _, msg = run_step(lab, step, step["code"], paste.get("sample"), data_root(LABS))
+        assert not ok and msg, step["title"]
+        ok, _, msg = run_step(lab, step, step.get("solution") or step["code"], paste.get("solution", paste.get("sample")), data_root(LABS))
+        assert ok, f"{step['title']}: {msg}"
+        checked += 1
+    assert checked >= 2
+
+
+def test_commentary_check_finds_the_one_wrong_number():
+    entry = next(e for e in STEP_LABS if e["id"] == "ai-commentary-check")
+    lab = load_lab(LABS, entry)
+    step = lab["steps"][1]
+    ok, out, _ = run_step(lab, step, step["solution"], None, data_root(LABS))
+    assert ok
+    lines = out.strip().splitlines()
+    assert [l for l in lines if "NOT IN THE TABLE" in l] == ["14.2% NOT IN THE TABLE"]
+    assert len(lines) == 14 and "2026" not in out
+    # A commentary Claude might return in another form still has to tie.
+    last = lab["steps"][2]
+    ok, _, msg = run_step(lab, last, last["code"], "Travel is 6,961 against 6,240, 721 over, 11.6 percent. Total is 66,934 vs 66,360.", data_root(LABS))
+    assert ok, msg
+    ok, _, msg = run_step(lab, last, last["code"], "Travel is 6,961 against 6,240, 721 over, or 12%. Software 2,282, Rent 3,111.", data_root(LABS))
+    assert not ok and "12%" in msg
+
+
+def test_a_check_that_passes_on_the_starter_is_reported(tmp_path):
+    labs = tmp_path / "labs"
+    labs.mkdir()
+    (tmp_path / "data").mkdir()
+    lab = copy.deepcopy(load_lab(LABS, STEP_LABS[0]))
+    lab["data"] = []
+    lab["setup"] = "lines = [{'account': 'A', 'budget': 10, 'actual': 12}]\ntotals = {}"
+    lab["steps"] = [{"title": "T", "text": "x", "code": "x = 1", "check": "assert x == 1", "solution": "x = 1"}]
+    (labs / "bad.json").write_text(json.dumps(lab))
+    problems = check_step_lab(labs, {"id": lab["id"], "file": "bad.json"})
+    assert problems == ["step 1: the check already passes on the starter"]
+
+
+def test_cli_runs_step_labs(capsys):
+    assert main(["run", str(LABS), "--id", "variance-basics"]) == 0
+    assert "step 4 ok" in capsys.readouterr().out
+    assert main(["list", str(LABS)]) == 0
+    assert "Budget vs actual: find the lines to check" in capsys.readouterr().out
