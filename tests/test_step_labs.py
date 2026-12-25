@@ -590,3 +590,41 @@ table = {(m, c, a): n for m, c, a, n in db.execute("SELECT month, cost_center, a
 assert table == {(r["month"], r["cost_center"], r["account"]): int(r["actual"]) for r in table_of("company/budget_vs_actual.csv")}
 """, None, data_root(LABS))
     assert ok, msg
+
+
+def _runs(lab_id, step, code):
+    """Run extra asserts after the solution of a step (step 0: after the setup only)."""
+    lab = _lab(lab_id)
+    first = lab["steps"][step - 1].get("solution") or lab["steps"][step - 1]["code"] if step else ""
+    ok, _, msg = run_step(lab, {}, first + "\n" + code, None, data_root(LABS))
+    assert ok, msg
+
+
+def test_forecast_data_is_reproducible(tmp_path):
+    from labrunner.company import write_forecast_data
+
+    for path in write_forecast_data(tmp_path):
+        assert path.read_text(encoding="utf-8") == (DATA / "company" / "forecast" / path.name).read_text(encoding="utf-8")
+
+
+def test_forecast_labs_report_what_the_data_shows():
+    _runs("beat-the-simple-forecast", 4, """
+assert [round(error(forecasts[n]), 1) for n in forecasts] == [8.0, 8.7, 7.3, 1.8]
+assert history[36]["month"] == "2026-01" and revenue[36] == 59400
+""")
+    _runs("trend-and-season", 4, """
+assert round(sum(model_errors) / 22, 2) == 1.66 and round(sum(simple_errors) / 22, 2) == 2.00
+assert model_errors[12] > simple_errors[12]      # January to March 2026 alone says the opposite
+""")
+
+
+def test_invoice_model_uses_no_column_from_the_future():
+    _runs("who-pays-late", 4, """
+assert cost(calls, final) == 112 and cost(lambda r: True, final) == 225 and cost(lambda r: False, final) == 184
+leaky = learn(["amount", "terms", "past_late", "new_customer", "reminders"], past)
+assert cost(lambda r: leaky(r) > 0.5, final) == 25
+""")
+    _runs("know-the-past-by-heart", 4, """
+assert min(cost(calls_with(n), final) for n in sizes) == 111 and report["model of lab 19"] == 110
+assert not {r["invoice"] for r in past} & {r["invoice"] for r in final}
+""")

@@ -7,6 +7,7 @@ rely on them, and PLANTED lists them.
 from __future__ import annotations
 
 import csv
+import math
 import random
 from pathlib import Path
 
@@ -399,4 +400,55 @@ def write_pipeline_files(out_dir: str | Path) -> list[Path]:
     for name, text in pipeline_files().items():
         (out / name).write_text(text, encoding="utf-8", newline="\n")
         paths.append(out / name)
+    return paths
+
+
+# Four years of monthly revenue, in INR thousand: a steady rise, a season with a peak in October and November, and
+# noise of about 2 percent. January 2026 is the revenue of the January ledger.
+SEASON = [0.93, 0.90, 0.97, 0.96, 1.00, 0.95, 0.94, 0.98, 1.02, 1.14, 1.16, 1.05]
+
+
+def build_history(seed: int = 11) -> list[dict]:
+    rng = random.Random(seed)
+    rows = []
+    for t in range(48):
+        year, month = 2023 + t // 12, t % 12
+        revenue = round((48000 + 440 * t) * SEASON[month] * (1 + rng.gauss(0, 0.02)) / 10) * 10
+        rows.append({"month": f"{year}-{month + 1:02d}", "revenue": sum(WEEK_SALES) if (year, month) == (2026, 0) else revenue})
+    return rows
+
+
+# 900 customer invoices of 2025 and 2026. Whether an invoice is paid late depends on the customer's past, the terms and
+# the amount, and partly on chance. The column reminders is filled only after an invoice is late, so a forecast that
+# uses it looks into the future. It is there on purpose.
+def build_customer_invoices(seed: int = 5) -> list[dict]:
+    rng = random.Random(seed)
+    rows = []
+    for i in range(900):
+        month = i * 24 // 900
+        terms = rng.choice([15, 30, 30, 45])
+        amount = round(math.exp(rng.gauss(4.0, 0.8)))
+        past = min(6, max(0, round(rng.gauss(1.4, 1.6))))
+        new = 1 if rng.random() < 0.15 else 0
+        if new:
+            past = 0
+        z = -3.35 + 0.72 * past + 0.03 * (terms - 30) + 0.45 * (math.log(max(amount, 1)) - 4.0) + 1.3 * new
+        late = 1 if rng.random() < 1 / (1 + math.exp(-z)) else 0
+        reminders = rng.choice([1, 1, 2, 3]) if late else (1 if rng.random() < 0.04 else 0)
+        rows.append({"invoice": f"C{i + 1:04d}", "month": f"{2025 + month // 12}-{month % 12 + 1:02d}", "amount": amount,
+                     "terms": terms, "past_late": past, "new_customer": new, "reminders": reminders, "late": late})
+    return rows
+
+
+def write_forecast_data(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir) / "forecast"
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, rows in (("revenue_history.csv", build_history()), ("customer_invoices.csv", build_customer_invoices())):
+        path = out / name
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        paths.append(path)
     return paths

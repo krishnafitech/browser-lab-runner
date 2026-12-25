@@ -81,6 +81,22 @@
       "file": "files-to-report-table.json"
     },
     {
+      "id": "beat-the-simple-forecast",
+      "file": "beat-the-simple-forecast.json"
+    },
+    {
+      "id": "trend-and-season",
+      "file": "trend-and-season.json"
+    },
+    {
+      "id": "who-pays-late",
+      "file": "who-pays-late.json"
+    },
+    {
+      "id": "know-the-past-by-heart",
+      "file": "know-the-past-by-heart.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",

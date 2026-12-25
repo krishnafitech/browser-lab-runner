@@ -1,0 +1,54 @@
+{
+  "id": "who-pays-late",
+  "title": "Which invoices will be paid late?",
+  "track": "Learn and Build",
+  "part": "Machine learning",
+  "topic": "Treasury, Cash Flow & Working Capital",
+  "level": "After lab 18",
+  "minutes": 35,
+  "summary": "Train a small model on 450 invoices, find the column that looks into the future, and choose whom to call by what a mistake costs.",
+  "data": [
+    "company/forecast/customer_invoices.csv"
+  ],
+  "setup": "import csv\nimport math\n\nwith open(\"company/forecast/customer_invoices.csv\", newline=\"\") as f:\n    invoices = [{k: v if k in (\"invoice\", \"month\") else int(v) for k, v in r.items()} for r in csv.DictReader(f)]\n\npast = [r for r in invoices if r[\"month\"] < \"2026-01\"]                  # 2025: the model learns from these\ncheck_set = [r for r in invoices if \"2026-01\" <= r[\"month\"] < \"2026-07\"]   # first half of 2026: to choose\nfinal = [r for r in invoices if r[\"month\"] >= \"2026-07\"]                # second half of 2026: to measure, once\n\nCALL = 1   # what one phone call costs\nMISS = 8   # what a late payment costs that nobody saw coming (my assumption)\n\n\ndef cost(calls, data):\n    # calls says yes or no for one invoice. A call costs 1, a late invoice without a call costs 8.\n    total = 0\n    for r in data:\n        if calls(r):\n            total += CALL\n        elif r[\"late\"]:\n            total += MISS\n    return total\n\n\ndef found(calls, data):\n    # How many late invoices got a call.\n    return sum(1 for r in data if r[\"late\"] and calls(r))\n\n\ndef learn(columns, data):\n    # Logistic regression: one weight for each column, found in 300 small steps.\n    # Returns a function that gives the chance of a late payment for one invoice.\n    mean = {c: sum(r[c] for r in data) / len(data) for c in columns}\n    wide = {c: math.sqrt(sum((r[c] - mean[c]) ** 2 for r in data) / len(data)) for c in columns}\n\n    def inputs(r):\n        return [1] + [(r[c] - mean[c]) / wide[c] for c in columns]\n\n    def chance_of(x):\n        return 1 / (1 + math.exp(-sum(w * v for w, v in zip(weights, x))))\n\n    rows = [(inputs(r), r[\"late\"]) for r in data]\n    weights = [0.0] * (len(columns) + 1)\n    for _ in range(300):\n        slope = [0.0] * len(weights)\n        for x, late in rows:\n            miss = chance_of(x) - late\n            for j, v in enumerate(x):\n                slope[j] += miss * v\n        weights = [w - 0.5 * s / len(rows) for w, s in zip(weights, slope)]\n    return lambda r: chance_of(inputs(r))\n",
+  "steps": [
+    {
+      "title": "90 percent right, and useless",
+      "text": "The file has 900 customer invoices from 2025 and 2026. For each one you see the amount, the days to pay, how often the customer was late with the last six invoices, and whether the customer is new. The last column says whether this invoice was paid late.\n\nHere is the laziest forecast of all: nobody pays late. Press Run. It is right for 9 of 10 invoices, and it does not find a single late one.",
+      "code": "def nobody(r):\n    return False\n\nlate = sum(r[\"late\"] for r in final)\nright = sum(1 for r in final if nobody(r) == bool(r[\"late\"]))\n\nprint(\"Invoices:\", len(final), \"of these late:\", late)\nprint(f\"Right: {right / len(final) * 100:.0f} percent\")\nprint(\"Late ones found:\", found(nobody, final), \"of\", late)\n"
+    },
+    {
+      "title": "Count the cost, not the hits",
+      "text": "A phone call to the customer costs little. A late payment that nobody saw coming costs more. I take 1 for a call and 8 for a late invoice without a call. That is my assumption, and in your company it is another number.\n\nA rule by hand: call when the customer was late at least `limit` times. Press Run and look at the cost for 2025. Set `limit` to the value with the lowest cost. Then press Check.",
+      "code": "for n in range(0, 6):\n    print(\"late\", n, \"times or more:\", cost(lambda r: r[\"past_late\"] >= n, past))\nprint(\"nobody gets a call:    \", cost(lambda r: False, past))\n\nlimit = 0\n\ndef rule(r):\n    return r[\"past_late\"] >= limit\n\nprint()\nprint(\"Second half of 2026:\", cost(rule, final))\n",
+      "solution": "for n in range(0, 6):\n    print(\"late\", n, \"times or more:\", cost(lambda r: r[\"past_late\"] >= n, past))\nprint(\"nobody gets a call:    \", cost(lambda r: False, past))\n\nlimit = 2\n\ndef rule(r):\n    return r[\"past_late\"] >= limit\n\nprint()\nprint(\"Second half of 2026:\", cost(rule, final))\n",
+      "check": "assert limit != 0, \"Not yet. With 0 everybody gets a call. Take the value with the lowest cost in the list.\"\nassert limit == 2, \"Look for the lowest number in the list for 2025.\"\n",
+      "hint": "limit = 2"
+    },
+    {
+      "title": "The column from the future",
+      "text": "Now a model. `learn` finds a weight for each column from the invoices of 2025, and returns the chance of a late payment. It gets five columns, and the result is almost perfect. That should make you suspicious.\n\n`reminders` counts the reminder letters. They are sent when an invoice is already late. On the day when you write the invoice, this number is always 0. The model has read the answer. Take `\"reminders\"` out of the list. Then press Check.",
+      "code": "columns = [\"amount\", \"terms\", \"past_late\", \"new_customer\", \"reminders\"]\n\nchance = learn(columns, past)\n\ndef calls(r):\n    return chance(r) > 0.5\n\nlate = sum(r[\"late\"] for r in final)\nprint(\"Late ones found:\", found(calls, final), \"of\", late)\nprint(\"Cost:\", cost(calls, final))\n",
+      "solution": "columns = [\"amount\", \"terms\", \"past_late\", \"new_customer\"]\n\nchance = learn(columns, past)\n\ndef calls(r):\n    return chance(r) > 0.5\n\nlate = sum(r[\"late\"] for r in final)\nprint(\"Late ones found:\", found(calls, final), \"of\", late)\nprint(\"Cost:\", cost(calls, final))\n",
+      "check": "assert \"reminders\" not in columns, \"Not yet. The model still sees the reminder letters.\"\nassert columns == [\"amount\", \"terms\", \"past_late\", \"new_customer\"], \"Keep the other four columns.\"\n",
+      "hint": "columns = [\"amount\", \"terms\", \"past_late\", \"new_customer\"]"
+    },
+    {
+      "title": "When is a chance high enough?",
+      "text": "Without the reminders the model finds only 3 of 23. It is not broken. We call only when the chance is above 50 percent, and that is the wrong limit. A miss costs 8 and a call costs 1, so a call pays off much earlier.\n\nPress Run. The list has the cost for the first half of 2026 with different limits. Set `limit` to the one with the lowest cost. The last line measures it on the second half, which played no part in the choice. Then press Check.",
+      "code": "chance = learn([\"amount\", \"terms\", \"past_late\", \"new_customer\"], past)\n\nfor limit in [0.05, 0.08, 0.12, 0.20, 0.30, 0.50]:\n    print(f\"{limit:.2f}\", cost(lambda r: chance(r) > limit, check_set))\n\nlimit = 0.50\n\ndef calls(r):\n    return chance(r) > limit\n\nprint()\nprint(\"Second half of 2026\")\nprint(\"  nobody gets a call:\", cost(lambda r: False, final))\nprint(\"  rule by hand:      \", cost(lambda r: r[\"past_late\"] >= 2, final))\nprint(\"  model:             \", cost(calls, final))\n",
+      "solution": "chance = learn([\"amount\", \"terms\", \"past_late\", \"new_customer\"], past)\n\nfor limit in [0.05, 0.08, 0.12, 0.20, 0.30, 0.50]:\n    print(f\"{limit:.2f}\", cost(lambda r: chance(r) > limit, check_set))\n\nlimit = 0.12\n\ndef calls(r):\n    return chance(r) > limit\n\nprint()\nprint(\"Second half of 2026\")\nprint(\"  nobody gets a call:\", cost(lambda r: False, final))\nprint(\"  rule by hand:      \", cost(lambda r: r[\"past_late\"] >= 2, final))\nprint(\"  model:             \", cost(calls, final))\n",
+      "check": "assert limit != 0.50, \"Not yet. Take the limit with the lowest cost in the list.\"\nassert limit == 0.12, \"Look again at the list for the first half of 2026. The lowest cost is not at the top and not at the bottom.\"\n",
+      "hint": "limit = 0.12"
+    },
+    {
+      "title": "Whom do you call first?",
+      "text": "It is the last month and you have time for five calls. The list is sorted by the chance of a late payment. But a small invoice with a high chance is not the biggest problem.\n\nWhat counts is the amount that you can expect to be late: chance times amount. Change the `key` so that it returns `chance(r) * r[\"amount\"]`. Then press Check.",
+      "code": "chance = learn([\"amount\", \"terms\", \"past_late\", \"new_customer\"], past)\nlast_month = [r for r in final if r[\"month\"] == \"2026-12\"]\n\ndef key(r):\n    return chance(r)\n\nfirst_five = sorted(last_month, key=key, reverse=True)[:5]\n\nprint(\"Invoice  amount  chance  at risk\")\nfor r in first_five:\n    c = chance(r)\n    print(f\"{r['invoice']}{r['amount']:>9}{c * 100:>7.0f}%{c * r['amount']:>9.0f}\")\nat_risk = sum(chance(r) * r[\"amount\"] for r in first_five)\nprint(f\"In five calls: {at_risk:,.0f}\")\n",
+      "solution": "chance = learn([\"amount\", \"terms\", \"past_late\", \"new_customer\"], past)\nlast_month = [r for r in final if r[\"month\"] == \"2026-12\"]\n\ndef key(r):\n    return chance(r) * r[\"amount\"]\n\nfirst_five = sorted(last_month, key=key, reverse=True)[:5]\n\nprint(\"Invoice  amount  chance  at risk\")\nfor r in first_five:\n    c = chance(r)\n    print(f\"{r['invoice']}{r['amount']:>9}{c * 100:>7.0f}%{c * r['amount']:>9.0f}\")\nat_risk = sum(chance(r) * r[\"amount\"] for r in first_five)\nprint(f\"In five calls: {at_risk:,.0f}\")\n",
+      "check": "best = sum(sorted((chance(r) * r[\"amount\"] for r in last_month), reverse=True)[:5])\nassert at_risk > 0.999 * best, \"Not yet. Sort by the chance times the amount.\"\n",
+      "hint": "chance(r) * r[\"amount\"]"
+    }
+  ],
+  "finish": "The lazy forecast is right in 90 percent and costs 184. The rule by hand costs 130, and the model 112. The model with the reminder letters would have shown 25, and in real life it would not work at all, because on the day of the invoice nobody has sent a letter. Ask of every column: did we know this on that day?"
+}
