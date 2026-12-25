@@ -9,6 +9,10 @@
       "file": "forecast-last-quarter.json"
     },
     {
+      "id": "headcount-to-cost",
+      "file": "headcount-to-cost.json"
+    },
+    {
       "id": "ai-commentary-check",
       "file": "ai-commentary-check.json"
     },

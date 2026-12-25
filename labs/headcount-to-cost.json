@@ -1,0 +1,46 @@
+{
+  "id": "headcount-to-cost",
+  "title": "46 people at year end: what does the team really cost?",
+  "track": "Learn and Build",
+  "part": "Python for finance",
+  "topic": "Workforce & Cost Planning",
+  "level": "No coding needed",
+  "minutes": 25,
+  "summary": "A hiring plan says the Sales team ends the year at 46 people. Turn the plan into a salary budget, and see why 46 times the average salary is the wrong answer.",
+  "data": [
+    "company/sales_positions_2027.csv"
+  ],
+  "setup": "import csv\n\npositions = []\nwith open(\"company/sales_positions_2027.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        positions.append({\n            \"position\": r[\"position\"],\n            \"type\": r[\"type\"],\n            \"fte\": float(r[\"fte\"]),\n            \"pay\": int(r[\"monthly_pay\"]),\n            \"start\": int(r[\"start_month\"]),\n            \"end\": int(r[\"end_month\"]),\n        })\n",
+  "steps": [
+    {
+      "title": "Count the people two ways",
+      "text": "`positions` holds one row for each position in the 2027 Sales plan of an invented company: the current team, six hires and two leavers. Pay is per month, in INR thousand.\n\nFTE means full-time equivalent. A person who works half the week is 1 in headcount and 0.5 in FTE. Press Run and compare the two counts at the end of the year.",
+      "code": "headcount = 0\nfte = 0\nfor p in positions:\n    if p[\"end\"] == 12:\n        headcount = headcount + 1\n        fte = fte + p[\"fte\"]\n\nprint(\"Headcount in December:\", headcount)\nprint(\"FTE in December:\", fte)\n"
+    },
+    {
+      "title": "The quick budget",
+      "text": "Many plans start with the quick way: people at year end, times monthly pay, times 12 months. Full-time pay is 105 a month.\n\nReplace the `0` with that sum for 46 people. Then press Check.",
+      "code": "quick_budget = 0\nprint(\"Quick budget:\", quick_budget)\n",
+      "check": "assert round(quick_budget) == 57960, \"Not yet. Multiply three numbers: 46 people, 105 a month, 12 months.\"\n",
+      "hint": "Change the first line to: quick_budget = 46 * 105 * 12",
+      "solution": "quick_budget = 46 * 105 * 12\nprint(\"Quick budget:\", quick_budget)\n"
+    },
+    {
+      "title": "Cost each position for the months it is paid",
+      "text": "A person hired in October is paid for three months, not twelve. A half-time person costs half the pay. So the cost of one position is months paid, times FTE, times monthly pay.\n\nThe code already works out `months`. Replace the `0` with the formula. Then press Check.",
+      "code": "total = 0\nfor p in positions:\n    months = p[\"end\"] - p[\"start\"] + 1\n    cost = 0\n    total = total + cost\n\nprint(\"Salary cost for the year:\", round(total))\n",
+      "check": "assert round(total) == 53445, \"Not yet. The cost is months, times p[\\\"fte\\\"], times p[\\\"pay\\\"].\"\n",
+      "hint": "Change the line to: cost = months * p[\"fte\"] * p[\"pay\"]",
+      "solution": "total = 0\nfor p in positions:\n    months = p[\"end\"] - p[\"start\"] + 1\n    cost = months * p[\"fte\"] * p[\"pay\"]\n    total = total + cost\n\nprint(\"Salary cost for the year:\", round(total))\n"
+    },
+    {
+      "title": "What if hiring is late?",
+      "text": "Hires rarely start on the planned date. The code moves the start of every hire by `slip` months. The leavers and the current team do not change.\n\nSet `slip` to 2 and press Run. Read how much the budget falls. Then press Check.",
+      "code": "slip = 0\n\ntotal = 0\nfor p in positions:\n    start = p[\"start\"]\n    if p[\"type\"] == \"hire\":\n        start = start + slip\n    months = p[\"end\"] - start + 1\n    total = total + months * p[\"fte\"] * p[\"pay\"]\n\nprint(\"Hires start later by\", slip, \"months\")\nprint(\"Salary cost for the year:\", round(total))\nprint(\"Change against the plan:\", round(total - 53445))\n",
+      "check": "assert slip == 2, \"Set slip = 2 on the first line.\"\nassert round(total) == 52185, \"The total changed. Keep the rest of the code as it was.\"\n",
+      "hint": "Only the first line changes: slip = 2",
+      "solution": "slip = 2\n\ntotal = 0\nfor p in positions:\n    start = p[\"start\"]\n    if p[\"type\"] == \"hire\":\n        start = start + slip\n    months = p[\"end\"] - start + 1\n    total = total + months * p[\"fte\"] * p[\"pay\"]\n\nprint(\"Hires start later by\", slip, \"months\")\nprint(\"Salary cost for the year:\", round(total))\nprint(\"Change against the plan:\", round(total - 53445))\n"
+    }
+  ],
+  "finish": "The quick budget is 57,960. The real cost of the plan is 53,445. The quick way is 4,515 too high, which is 8.4 percent, and nobody made an arithmetic mistake. It counts half-time people as full, and it pays the October hire from January. Two months of hiring delay takes off another 1,260. Keep one row per position with a start, an end and an FTE, and the months take care of themselves."
+}
