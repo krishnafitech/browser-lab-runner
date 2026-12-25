@@ -479,3 +479,52 @@ def write_daily_costs(out_dir: str | Path) -> list[Path]:
         w.writeheader()
         w.writerows(rows)
     return [path]
+
+
+# Short comments for training a small language model. Each cause belongs to one direction: an audit pushes costs above
+# budget, a renewed contract pushes them below. The two words stand far apart, so a model needs a long memory for them.
+COMMENT_LINES = ("it software", "sales travel", "marketing programs", "sales training", "sales software",
+                 "professional fees", "utilities", "rent", "salaries")
+COMMENT_TIMES = ("in march", "in summer", "in the last quarter", "in the first half")
+COMMENT_CAUSES = {
+    "above": ("because of the audit", "because of the campaign", "because the team bought more seats",
+              "because of the hot weather"),
+    "below": ("because the contract was renewed", "because two workshops were moved",
+              "because new people started later", "because two stores opened late"),
+}
+CAUSE_WORDS = {"audit": "above", "campaign": "above", "seats": "above", "weather": "above",
+               "contract": "below", "workshops": "below", "people": "below", "stores": "below"}
+
+
+def build_comments(count: int, seed: int) -> list[str]:
+    rng = random.Random(seed)
+    out = []
+    for _ in range(count):
+        line, way, time = rng.choice(COMMENT_LINES), rng.choice(("above", "below", "on")), rng.choice(COMMENT_TIMES)
+        if way == "on":
+            out.append(f"{line} is on plan {time}")
+        else:
+            out.append(f"{line} is {way} budget {time} {rng.choice(COMMENT_CAUSES[way])}")
+    return out
+
+
+# The same facts as short notes, in another order: line, time, direction, cause.
+def build_notes(count: int, seed: int) -> list[str]:
+    rng = random.Random(seed)
+    out = []
+    for _ in range(count):
+        cause = rng.choice(list(CAUSE_WORDS))
+        out.append(f"{rng.choice(COMMENT_LINES)} {rng.choice(COMMENT_TIMES)} {CAUSE_WORDS[cause]} cause {cause}")
+    return out
+
+
+def write_language_data(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir) / "language"
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, lines in (("comments_train.txt", build_comments(400, 1)), ("comments_new.txt", build_comments(100, 2)),
+                        ("notes_train.txt", build_notes(20, 5)), ("notes_new.txt", build_notes(200, 6))):
+        path = out / name
+        path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        paths.append(path)
+    return paths

@@ -13,7 +13,7 @@ A step lab is one JSON file in `labs/`:
 - `steps`: each step has a `title`, a `text`, starter `code`, a `check` (Python asserts), a `hint` and a `solution`.
 - A step can also show a `prompt` to copy, and a `paste` box whose text reaches the code as a variable. The AI labs use this: you paste an answer and the code checks it.
 - A step with `"lang": "sql"` holds plain SQL. The setup code defines `run_sql(query)`, which prints the answer and returns the rows. The check reads them as `result`.
-- `packages`: modules the browser downloads apart. SQL labs need `["sqlite3"]`, about 1.4 MB.
+- `packages`: modules the browser downloads apart. SQL labs need `["sqlite3"]`, about 1.4 MB. The labs on neural networks need `["numpy"]`, about 12 MB.
 - `data`: files from `data/` that the lab opens by the same relative path.
 
 The older one-file labs (`.py`, run top to bottom) still work and open on `web/free-run.html`.
@@ -55,10 +55,16 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `regression-without-a-library`: the equations of a regression, elimination, three ways to go wrong, and a standard error. The first lab for people who write code.
 - `grow-a-decision-tree`: find the best cut, repeat it, stop in time, print the rules, and compare with a regression.
 - `many-small-trees`: a random forest and a boosted model from one small tree, with several seeds.
+- `backpropagation-by-hand`: an engine that finds the slope of every weight, about 50 lines, tested against measured slopes.
+- `layers-and-depth`: a network with any number of layers as tables, the size of the first weights, and whether depth helps with late invoices.
+- `attention-step-by-step`: attention as a weighted average, with the scale, the mask and the places.
+- `assemble-a-small-gpt`: words, places, attention and a small network become a language model with 9,936 weights, and each part is tested.
+- `train-the-small-model`: the best loss that is possible, the size of a step, learning by heart, and a rule over many words that counting misses.
+- `fine-tune-for-one-job`: 20 examples for a new form, what the model brings along, what it forgets, and training only a small part.
 
 ## Shared data
 
-All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. `data/company/sales_positions_2027.csv` has the Sales hiring plan for 2027, one row per position. `data/company/ledger_january.csv` is the January 2026 ledger, and `ledger_january_raw.csv` is the same ledger with six bad lines planted in it. `ledger_january_review.csv` has three more mistakes that simple rules do not look for. `invoices_january.txt` has four supplier invoices as plain text. `monthly/` has the 2026 costs as twelve exports that change their form during the year, and the control totals of the source. `later/` has a corrected October and a December file that breaks in the middle. `mapping/` has the year with new names from July, and the mapping back to the old ones. `pipeline/` has the year for a whole pipeline, with three bad files. `forecast/` has four years of monthly revenue and 900 customer invoices. `network/` has 240 days of delivery and energy cost. `text/` has 32 comments and a policy with 14 rules. It is not real company data.
+All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. `data/company/sales_positions_2027.csv` has the Sales hiring plan for 2027, one row per position. `data/company/ledger_january.csv` is the January 2026 ledger, and `ledger_january_raw.csv` is the same ledger with six bad lines planted in it. `ledger_january_review.csv` has three more mistakes that simple rules do not look for. `invoices_january.txt` has four supplier invoices as plain text. `monthly/` has the 2026 costs as twelve exports that change their form during the year, and the control totals of the source. `later/` has a corrected October and a December file that breaks in the middle. `mapping/` has the year with new names from July, and the mapping back to the old ones. `pipeline/` has the year for a whole pipeline, with three bad files. `forecast/` has four years of monthly revenue and 900 customer invoices. `network/` has 240 days of delivery and energy cost. `text/` has 32 comments and a policy with 14 rules. `language/` has 500 generated comments and 220 short notes for a small language model. It is not real company data.
 
 ```
 labrunner data --out data/company
