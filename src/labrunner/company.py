@@ -588,6 +588,91 @@ def write_claims_and_balance(out_dir: str | Path) -> list[Path]:
     return paths
 
 
+# A group of three companies in January 2026, in INR thousand. Demo Retail is the January ledger with MORE_ENTRIES.
+# On 1 January its owners paid in 21,600, and it bought 80 percent of Demo Foods and all of Demo Trucks for exactly
+# their equity, so there is no goodwill. Debit is plus and credit is minus. The partner is the other company of the group.
+GROUP_OPENING = {
+    "Foods": {"Bank": 2500, "Receivables": 3000, "Inventory": 5500, "Equipment": 11000,
+              "Payables": -2000, "Loan": -3000, "Equity": -17000},
+    "Trucks": {"Bank": 1200, "Receivables": 800, "Equipment": 14000, "Payables": -500, "Loan": -7500, "Equity": -8000},
+}
+FOODS_SHARE = 0.80      # the part of Demo Foods that Demo Retail owns
+FOODS_MARKUP = 0.25     # Demo Foods adds 25 percent to its cost, for every customer
+GROUP_ENTRIES = [       # company, debit, credit, partner on the debit side, partner on the credit side, amount
+    ("Foods", "Receivables", "Revenue", "", "", 7000),
+    ("Foods", "Receivables", "Revenue", "Retail", "Retail", 9000),
+    ("Foods", "Cost of Goods Sold", "Inventory", "", "", 12800),
+    ("Foods", "Inventory", "Payables", "", "", 13200),
+    ("Foods", "Bank", "Receivables", "", "", 6900),
+    ("Foods", "Bank", "Receivables", "", "Retail", 4800),
+    ("Foods", "Payables", "Bank", "", "", 11800),
+    ("Foods", "Transport", "Payables", "Trucks", "Trucks", 900),
+    ("Foods", "Salaries", "Bank", "", "", 1400),
+    ("Foods", "Depreciation", "Equipment", "", "", 200),
+    ("Trucks", "Receivables", "Revenue", "", "", 3373),
+    ("Trucks", "Receivables", "Revenue", "Foods", "Foods", 900),
+    ("Trucks", "Bank", "Revenue", "", "Retail", 527),       # the warehouse of Operations, the same 527 as in the ledger
+    ("Trucks", "Bank", "Receivables", "", "", 2900),
+    ("Trucks", "Fuel", "Payables", "", "", 1150),
+    ("Trucks", "Salaries", "Bank", "", "", 2600),
+    ("Trucks", "Depreciation", "Equipment", "", "", 500),
+    ("Trucks", "Payables", "Bank", "", "", 1000),
+]
+# The part of a balance of Demo Retail that belongs to another company of the group.
+RETAIL_WITH_GROUP = [("Inventory", "Foods", 2500), ("Payables", "Foods", -3700),
+                     ("Cost of Goods Sold", "Foods", 6000), ("Rent", "Trucks", 527)]
+RETAIL_INVESTMENTS = {"Foods": 13600, "Trucks": 8000}
+# Goods from Demo Foods to Demo Retail. The last invoice is on the truck: Foods has booked it, Retail has not.
+GROUP_INVOICES = [("F-101", 5, 1500), ("F-102", 9, 1900), ("F-103", 14, 1400), ("F-104", 19, 1300),
+                  ("F-105", 23, 1250), ("F-106", 27, 1150), ("F-107", 30, 500)]
+GROUP_PAID = 3          # the first three are paid
+GROUP_LATE = "F-107"
+
+
+def build_group_balances() -> list[dict]:
+    """One row for each company, account and partner: the balance on 31 January, and the P&L of the month."""
+    books: dict = {}
+
+    def add(company, account, partner, amount):
+        books[company, account, partner] = books.get((company, account, partner), 0) + amount
+
+    for account, balance in OPENING_BALANCE.items():
+        add("Retail", account, "", balance)
+    for r in build_ledger():
+        add("Retail", r["account"], "", r["debit"] - r["credit"])
+    for _, debit, credit, _, amount, _ in MORE_ENTRIES:
+        add("Retail", debit, "", amount)
+        add("Retail", credit, "", -amount)
+    for partner, amount in RETAIL_INVESTMENTS.items():
+        add("Retail", "Investments", partner, amount)
+        add("Retail", "Equity", "", -amount)
+    for account, partner, amount in RETAIL_WITH_GROUP:
+        add("Retail", account, partner, amount)
+        add("Retail", account, "", -amount)
+    for company, opening in GROUP_OPENING.items():
+        for account, balance in opening.items():
+            add(company, account, "", balance)
+    for company, debit, credit, debit_partner, credit_partner, amount in GROUP_ENTRIES:
+        add(company, debit, debit_partner, amount)
+        add(company, credit, credit_partner, -amount)
+    return [{"company": c, "account": a, "partner": p, "balance": v} for (c, a, p), v in books.items() if v]
+
+
+def write_group(out_dir: str | Path) -> list[Path]:
+    invoices = [{"invoice": n, "date": f"{YEAR}-01-{day:02d}", "foods": v, "retail": "" if n == GROUP_LATE else v,
+                 "paid": "yes" if i < GROUP_PAID else "no"} for i, (n, day, v) in enumerate(GROUP_INVOICES)]
+    paths = []
+    for name, rows in (("group/balances_january.csv", build_group_balances()), ("group/invoices_foods_retail.csv", invoices)):
+        path = Path(out_dir) / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+        paths.append(path)
+    return paths
+
+
 # 1,500 short notes as people write them. Things have two names, one from the policy and one from everyday life, and both
 # names stand in the same company of words. That is all a program needs to find out that they mean the same.
 TWO_NAMES = {
