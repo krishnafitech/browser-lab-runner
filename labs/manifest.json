@@ -97,6 +97,18 @@
       "file": "know-the-past-by-heart.json"
     },
     {
+      "id": "one-neuron",
+      "file": "one-neuron.json"
+    },
+    {
+      "id": "a-line-that-bends",
+      "file": "a-line-that-bends.json"
+    },
+    {
+      "id": "network-against-the-simple-model",
+      "file": "network-against-the-simple-model.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",

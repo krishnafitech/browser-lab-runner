@@ -452,3 +452,30 @@ def write_forecast_data(out_dir: str | Path) -> list[Path]:
             w.writerows(rows)
         paths.append(path)
     return paths
+
+
+# 240 working days of two costs, in INR. Delivery grows with the parcels in a straight line. Energy depends on the
+# temperature in the store and bends twice: heating below 16 degrees, cooling above 24, and little in between.
+def build_daily_costs(seed: int = 3) -> list[dict]:
+    rng = random.Random(seed)
+    rows = []
+    for day in range(240):
+        temperature = round(25 - 11 * math.cos(2 * math.pi * day / 240) + rng.gauss(0, 3.5), 1)
+        parcels = max(20, round(rng.gauss(150, 45)))
+        delivery = 900 + 38 * parcels + rng.gauss(0, 350)
+        energy = 2400 + 210 * max(0.0, temperature - 24) + 160 * max(0.0, 16 - temperature) + rng.gauss(0, 220)
+        rows.append({"day": day + 1, "temperature": temperature, "parcels": parcels,
+                     "delivery_cost": round(delivery), "energy_cost": round(energy)})
+    return rows
+
+
+def write_daily_costs(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir) / "network"
+    out.mkdir(parents=True, exist_ok=True)
+    path = out / "daily_costs.csv"
+    rows = build_daily_costs()
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    return [path]

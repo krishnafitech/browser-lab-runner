@@ -1,0 +1,46 @@
+{
+  "id": "network-against-the-simple-model",
+  "title": "A neural forecast against the simple model",
+  "track": "Learn and Build",
+  "part": "Deep learning",
+  "topic": "Finance AI & Research",
+  "level": "After lab 22",
+  "minutes": 30,
+  "summary": "A small neural network forecasts the revenue of 2026. It learns the season by itself, and it still loses to fourteen numbers that you can explain.",
+  "data": [
+    "company/forecast/revenue_history.csv"
+  ],
+  "setup": "import csv\nimport math\nimport random\n\n\ndef scale(values):\n    # Mean and spread. (value - mean) / spread is a number close to 0 that a network can work with.\n    mean = sum(values) / len(values)\n    return mean, math.sqrt(sum((v - mean) ** 2 for v in values) / len(values))\n\n\ndef train_network(inputs, targets, hidden, rounds, rate, seed=1, bend=\"tanh\"):\n    # One hidden layer. Each unit adds up its inputs with weights and bends the sum. The output adds up the units.\n    # In every round each weight goes one small step in the direction that makes the misses smaller.\n    chance = random.Random(seed)\n    n = len(inputs[0]) + 1\n    into = [[chance.gauss(0, 0.5) for _ in range(n)] for _ in range(hidden)]\n    out = [chance.gauss(0, 0.5) for _ in range(hidden + 1)]\n    tanh = bend == \"tanh\"\n\n    def units(x):\n        sums = [sum(w * v for w, v in zip(ws, x)) for ws in into]\n        return [math.tanh(s) for s in sums] + [1.0] if tanh else sums + [1.0]\n\n    rows = [(list(x) + [1.0], y) for x, y in zip(inputs, targets)]\n    for _ in range(rounds):\n        step_in = [[0.0] * n for _ in range(hidden)]\n        step_out = [0.0] * (hidden + 1)\n        for x, y in rows:\n            u = units(x)\n            miss = sum(w * v for w, v in zip(out, u)) - y\n            for j, v in enumerate(u):\n                step_out[j] += miss * v\n            for j in range(hidden):\n                back = miss * out[j] * (1 - u[j] ** 2 if tanh else 1)\n                for i, v in enumerate(x):\n                    step_in[j][i] += back * v\n        out = [w - rate * s / len(rows) for w, s in zip(out, step_out)]\n        into = [[w - rate * s / len(rows) for w, s in zip(ws, ss)] for ws, ss in zip(into, step_in)]\n    return lambda x: sum(w * v for w, v in zip(out, units(list(x) + [1.0])))\n\n\nwith open(\"company/forecast/revenue_history.csv\", newline=\"\") as f:\n    revenue = [float(r[\"revenue\"]) for r in csv.DictReader(f)]\ntrain, actual = revenue[:36], revenue[36:]    # 2023 to 2025, and 2026\n\nr_mean, r_spread = scale(train)\n\n\ndef inputs(t):\n    # What the network sees: how far we are in time, and which month it is (one place out of twelve).\n    return [t / 36 - 0.5] + [1.0 if t % 12 == m else 0.0 for m in range(12)]\n\n\ndef network_forecast(seed, ahead=12, hidden=4):\n    net = train_network([inputs(t) for t in range(36)], [(v - r_mean) / r_spread for v in train], hidden, 600, 0.2, seed)\n    return [net(inputs(t)) * r_spread + r_mean for t in range(36, 36 + ahead)]\n\n\ndef line(values):\n    n = len(values)\n    middle, mean = (n - 1) / 2, sum(values) / n\n    step = sum((t - middle) * (v - mean) for t, v in enumerate(values)) / sum((t - middle) ** 2 for t in range(n))\n    return mean - step * middle, step\n\n\ndef trend_and_season(ahead=12):\n    # The model of lab 18.\n    start, step = line(train)\n    ratios = [[train[t] / (start + step * t) for t in range(m, 36, 12)] for m in range(12)]\n    season = [sum(r) / len(r) for r in ratios]\n    start, step = line([v / season[t % 12] for t, v in enumerate(train)])\n    return [(start + step * t) * season[t % 12] for t in range(36, 36 + ahead)]\n\n\ndef last_year_times_growth():\n    growth = sum(train[24:]) / sum(train[12:24])\n    return [v * growth for v in train[24:]]\n\n\ndef error(forecast):\n    return sum(abs(f - a) / a for f, a in zip(forecast, actual)) / len(actual) * 100\n",
+  "steps": [
+    {
+      "title": "The race of lab 18, with a network",
+      "text": "The network gets the time and the month. Nobody tells it that there is a trend or a season. It has four units with a bend, and it learns from the 36 months of 2023 to 2025.\n\nPress Run. It takes a moment. The network finds the season without help, and that is remarkable. Compare its error for 2026 with the two forecasts that you know.",
+      "code": "print(f\"Network:             {error(network_forecast(seed=1)):.1f} percent\")\nprint(f\"Trend and season:    {error(trend_and_season()):.1f} percent\")\nprint(f\"Last year x growth:  {error(last_year_times_growth()):.1f} percent\")\n"
+    },
+    {
+      "title": "Train it again, get another answer",
+      "text": "A network starts with random weights. `seed` decides which ones. The data is the same, the method is the same, and the result depends on the start.\n\nThe list has only one seed. Replace `[1]` with `range(1, 6)`, so that five networks are trained. Then press Check and look at the lowest and the highest error.",
+      "code": "seeds = [1]\n\nerrors = [error(network_forecast(s)) for s in seeds]\nfor s, e in zip(seeds, errors):\n    print(\"Start\", s, f\"{e:>6.2f} percent\")\nprint(f\"From {min(errors):.2f} to {max(errors):.2f}\")\n",
+      "solution": "seeds = range(1, 6)\n\nerrors = [error(network_forecast(s)) for s in seeds]\nfor s, e in zip(seeds, errors):\n    print(\"Start\", s, f\"{e:>6.2f} percent\")\nprint(f\"From {min(errors):.2f} to {max(errors):.2f}\")\n",
+      "check": "assert len(errors) != 1, \"Not yet. There is still one network.\"\nassert len(errors) == 5, \"Use range(1, 6). It gives 1, 2, 3, 4 and 5.\"\n",
+      "hint": "range(1, 6)"
+    },
+    {
+      "title": "Let five of them vote",
+      "text": "You cannot pick the best of the five, because on the day of the forecast nobody knows which one that is. If you pick it afterwards, you fool yourself, as in lab 20. But you can take the average of all five. Their accidents cancel out in part.\n\n`columns` has five values for each month, one from each network. Now `together` takes the first one. Replace `c[0]` with `sum(c) / len(c)`. Then press Check.",
+      "code": "forecasts = [network_forecast(s) for s in range(1, 6)]\ncolumns = list(zip(*forecasts))\n\ntogether = [c[0] for c in columns]\n\nsingle = [error(f) for f in forecasts]\nprint(f\"One network, on average: {sum(single) / 5:.2f} percent\")\nprint(f\"Together:                {error(together):.2f} percent\")\nprint(f\"Trend and season:        {error(trend_and_season()):.2f} percent\")\n",
+      "solution": "forecasts = [network_forecast(s) for s in range(1, 6)]\ncolumns = list(zip(*forecasts))\n\ntogether = [sum(c) / len(c) for c in columns]\n\nsingle = [error(f) for f in forecasts]\nprint(f\"One network, on average: {sum(single) / 5:.2f} percent\")\nprint(f\"Together:                {error(together):.2f} percent\")\nprint(f\"Trend and season:        {error(trend_and_season()):.2f} percent\")\n",
+      "check": "assert round(error(together), 2) != round(single[0], 2), \"Not yet. This is still the first network alone.\"\nassert round(error(together), 2) == 1.84, \"The average is the sum of the five values divided by five.\"\n",
+      "hint": "sum(c) / len(c)"
+    },
+    {
+      "title": "Look four years ahead",
+      "text": "Growth means that next year is higher than any year before. The network has never seen such values. Its units become flat at both ends, so it cannot go on rising. The line of the simple model can.\n\n`ahead` is 12 months. Replace it with 48 and compare the November of each year. Then press Check. Neither of the two knows the future. But one of them stops growing only because of how it is built.",
+      "code": "ahead = 12\n\nnetwork = network_forecast(1, ahead)\nsimple = trend_and_season(ahead)\n\nprint(\"November  network   simple\")\nfor t in range(10, ahead, 12):\n    print(f\"{2026 + t // 12:>8}{network[t]:>9,.0f}{simple[t]:>9,.0f}\")\n",
+      "solution": "ahead = 48\n\nnetwork = network_forecast(1, ahead)\nsimple = trend_and_season(ahead)\n\nprint(\"November  network   simple\")\nfor t in range(10, ahead, 12):\n    print(f\"{2026 + t // 12:>8}{network[t]:>9,.0f}{simple[t]:>9,.0f}\")\n",
+      "check": "assert ahead != 12, \"Not yet. Set ahead to 48.\"\nassert len(network) == 48, \"48 months are four years, 2026 to 2029.\"\n",
+      "hint": "ahead = 48"
+    }
+  ],
+  "finish": "The network finds trend and season by itself, with an error of 2.09 percent, and 1.84 when five of them work together. The simple model has 1.41. The network has 61 weights and saw 36 months, so it has more weights than data. For a monthly forecast with a few years of history I take the simple model. A network needs more data, or a question that no simple model can answer, like the bends in lab 22."
+}
