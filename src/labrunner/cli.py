@@ -4,7 +4,8 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .labs import check_labs, load_manifest, run_lab
+from .company import write_csv
+from .labs import check_labs, data_root, is_step_lab, load_lab, load_manifest, run_lab, run_step
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -15,12 +16,18 @@ def main(argv: list[str] | None = None) -> int:
         s.add_argument("labs_dir")
         if name == "run":
             s.add_argument("--id", help="run one lab; default runs all")
+    d = sub.add_parser("data", help="write the shared company data")
+    d.add_argument("--out", default="data/company")
     a = p.parse_args(argv)
+    if a.cmd == "data":
+        print(write_csv(a.out))
+        return 0
     labs = load_manifest(a.labs_dir)
 
     if a.cmd == "list":
         for lab in labs:
-            print(f"{lab['id']}: {lab['title']}")
+            title = load_lab(a.labs_dir, lab)["title"] if is_step_lab(lab) else lab["title"]
+            print(f"{lab['id']}: {title}")
         return 0
     if a.cmd == "check":
         issues = check_labs(a.labs_dir)
@@ -31,6 +38,18 @@ def main(argv: list[str] | None = None) -> int:
     failed = 0
     for lab in labs:
         if a.id and lab["id"] != a.id:
+            continue
+        if is_step_lab(lab):
+            # A step lab is run by playing each step's solution through its check.
+            body = load_lab(a.labs_dir, lab)
+            bad = 0
+            for n, step in enumerate(body["steps"], 1):
+                paste = step.get("paste") or {}
+                ok, _, msg = run_step(body, step, step.get("solution") or step.get("code"),
+                                      paste.get("solution", paste.get("sample")), data_root(a.labs_dir))
+                bad += not ok
+                print(f"--- {lab['id']} step {n} {'ok' if ok else 'failed: ' + msg}")
+            failed += bad > 0
             continue
         r = run_lab(a.labs_dir, lab)
         status = "ok" if r.returncode == 0 else "failed"

@@ -1,6 +1,24 @@
 {
   "labs": [
-    {"id": "lab01", "title": "Budget vs actual variance", "file": "lab01_variance.py"},
-    {"id": "lab02", "title": "Three-month moving average forecast", "file": "lab02_moving_average.py"}
+    {
+      "id": "variance-basics",
+      "file": "variance-basics.json"
+    },
+    {
+      "id": "ai-commentary-check",
+      "file": "ai-commentary-check.json"
+    },
+    {
+      "id": "lab01",
+      "title": "Budget vs actual variance",
+      "file": "lab01_variance.py",
+      "listed": false
+    },
+    {
+      "id": "lab02",
+      "title": "Three-month moving average forecast",
+      "file": "lab02_moving_average.py",
+      "listed": false
+    }
   ]
 }

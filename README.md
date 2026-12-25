@@ -1,14 +1,39 @@
 # browser-lab-runner
 
-Runs short Python finance labs in a web browser, with nothing to install. The page loads Python through Pyodide (Python compiled to WebAssembly), shows the lab code, lets the learner edit it, and prints the output.
+Runs short finance labs in a web browser, with nothing to install. The page loads Python through Pyodide (Python compiled to WebAssembly). A lab is a list of small steps. In each step the learner reads a task, changes a few lines of code, presses Run, and presses Check to see whether the result is right.
 
-A small command line tool checks the labs before they go on the page: every lab in the manifest exists, parses, and only imports modules the browser runtime can load.
+Nothing is sent to a server. Progress is kept in the learner's own browser.
+
+## What is in a lab
+
+A step lab is one JSON file in `labs/`:
+
+- `setup`: Python that runs before every step. It reads the data and defines the names the steps use. The learner can open it.
+- `steps`: each step has a `title`, a `text`, starter `code`, a `check` (Python asserts), a `hint` and a `solution`.
+- A step can also show a `prompt` to copy, and a `paste` box whose text reaches the code as a variable. The AI labs use this: the learner pastes an answer and the code checks it.
+- `data`: files from `data/` that the lab opens by the same relative path.
+
+The older one-file labs (`.py`, run top to bottom) still work and open on `web/free-run.html`.
+
+## Labs
+
+- `variance-basics`: budget vs actual for a reader who has never coded. Variance, percent, a threshold, and the cost center that is most over budget.
+- `ai-commentary-check`: an AI assistant writes variance commentary, and the learner ties every number in the text back to the table.
+
+## Shared data
+
+All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. It is not real company data.
+
+```
+labrunner data --out data/company
+```
 
 ## Layout
 
-- `web/` the page (`index.html`, `app.js`)
+- `web/` the page: `lab.js`, `lab.css`, `index.html`
 - `labs/` the labs and `manifest.json`
-- `src/labrunner/` the checker and runner
+- `data/` shared data
+- `src/labrunner/` the data builder, the checker and the runner
 - `tests/` tests
 
 ## Run the page locally
@@ -19,7 +44,16 @@ From the repo root:
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000/web/`. The first load downloads the Python runtime (around 10 MB), so it takes a little time on a slow connection. After that the browser caches it.
+Then open `http://localhost:8000/web/`. The first Run downloads the Python runtime (around 10 MB), so it takes a little time on a slow connection. After that the browser caches it.
+
+## Put the labs on another page
+
+```
+<div data-lab-runner></div>
+<script src="https://cdn.jsdelivr.net/gh/krishnafitech/browser-lab-runner@main/web/lab.js"></script>
+```
+
+The script finds the labs and the data from its own address. Add `data-lab="variance-basics"` to show one lab instead of the list. The styles use the page's own colour variables when it defines them.
 
 ## Check and run labs from the command line
 
@@ -30,18 +64,21 @@ labrunner check labs
 labrunner run labs
 ```
 
+`check` fails when a lab file is missing a field, imports a module the browser cannot load, opens a data file that is not there, or has a step whose check already passes on the starter code or does not pass on the solution.
+
 ## Add a lab
 
-1. Put a `.py` file in `labs/`.
-2. Add an entry with `id`, `title` and `file` to `labs/manifest.json`.
+1. Put a `.json` file in `labs/`.
+2. Add an entry with `id` and `file` to `labs/manifest.json`. `"listed": false` keeps a lab off the page.
 3. Run `labrunner check labs` and `pytest -q`.
 
-Labs may use the standard library and numpy, pandas, matplotlib, scipy, scikit-learn and statsmodels. Plots and file access need extra work in the browser and are not handled yet.
+Labs may use the standard library and numpy, pandas, matplotlib, scipy, scikit-learn and statsmodels. The two step labs use the standard library only, so they load fast. Charts are not handled yet.
 
 ## Limits
 
 - Needs a modern browser and an internet connection for the first load.
-- Labs run in the learner's own browser; nothing is sent to a server.
+- Code runs on the page itself. A loop that never ends freezes the tab until it is reloaded.
+- The page has been tested in desktop Chromium at phone and desktop sizes, not yet on a real phone.
 
 ## License
 
