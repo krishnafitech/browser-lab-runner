@@ -22,6 +22,7 @@ F1 for each file: `2 x caught / (2 x caught + false flags + missed)`. The result
 |---|---|---|---|---|
 | One rule each | 0.853 | 0.80 to 0.90 | 89% | 11.5 |
 | The same without comments | 0.805 | 0.74 to 0.84 | 89% | 18.9 |
+| Budget Submission Checker 1.3.0, errors only | 0.778 | 0.71 to 0.81 | 87% | 22.1 |
 | Z-score | 0.605 | 0.53 to 0.67 | 48% | 6.5 |
 | Budget Submission Checker 1.2.0, errors only | 0.542 | 0.49 to 0.59 | 51% | 21.7 |
 | Robust z | 0.524 | 0.48 to 0.56 | 76% | 68.1 |
@@ -29,7 +30,8 @@ F1 for each file: `2 x caught / (2 x caught + false flags + missed)`. The result
 | Fixed 50% rule | 0.358 | 0.34 to 0.37 | 96% | 205.8 |
 
 - I wrote the data and the first method. It knows which mistakes to look for, and that is an advantage which no other method has. Read its number in that light.
-- The checker was built for four of the eight errors. It finds 96 to 100 percent of those four, and next to nothing of the other four. It is not part of this folder, so `score.py` does not run it.
+- [Budget Submission Checker](https://github.com/krishnafitech/budget-submission-checker) 1.2.0 was built for four of the eight errors. It finds 96 to 100 percent of those four, and next to nothing of the other four. Version 1.3.0 got the four missing checks after this first result, so it too knows what to look for. It does not read the comments. The checker is not part of this folder, so `score.py` does not run it; its own `bench/budget_errors.py` does.
+- Of the pasted lines, about three of ten have no twin left in the file, because the line that was copied has a mistake or a change of its own. Nobody can find those by comparing lines.
 - The settings were chosen on the practice files. The test files were scored once.
 - A one-time cost without a comment that is about ten times the usual month looks the same as an extra zero. So a score of 1.0 is not possible.
 
