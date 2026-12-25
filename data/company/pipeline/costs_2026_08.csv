@@ -1,0 +1,46 @@
+period,department,account,amount
+2026-08,Sales,Salaries,"4,194"
+2026-08,Sales,Travel,703
+2026-08,Sales,Licences,118
+2026-08,Sales,Cloud Services,73
+2026-08,Sales,Marketing Programs,152
+2026-08,Sales,Rent,262
+2026-08,Sales,Utilities,61
+2026-08,Sales,Training,84
+2026-08,Sales,Professional Fees,69
+2026-08,Marketing,Salaries,"1,903"
+2026-08,Marketing,Travel,142
+2026-08,Marketing,Licences,138
+2026-08,Marketing,Cloud Services,84
+2026-08,Marketing,Marketing Programs,"1,434"
+2026-08,Marketing,Rent,148
+2026-08,Marketing,Utilities,35
+2026-08,Marketing,Training,59
+2026-08,Marketing,Professional Fees,119
+2026-08,stores and logistics,Salaries,"3,554"
+2026-08,stores and logistics,Travel,161
+2026-08,stores and logistics,Licences,87
+2026-08,stores and logistics,Cloud Services,54
+2026-08,stores and logistics,Marketing Programs,40
+2026-08,stores and logistics,Rent,515
+2026-08,stores and logistics,Utilities,312
+2026-08,stores and logistics,Training,80
+2026-08,stores and logistics,Professional Fees,59
+2026-08,IT,Salaries,"2,428"
+2026-08,IT,Travel,91
+2026-08,IT,Licences,652
+2026-08,IT,Cloud Services,400
+2026-08,IT,Marketing Programs,20
+2026-08,IT,Rent,179
+2026-08,IT,Utilities,140
+2026-08,IT,Training,112
+2026-08,IT,Professional Fees,212
+2026-08,Finance,Salaries,"1,683"
+2026-08,Finance,Travel,60
+2026-08,Finance,Licences,99
+2026-08,Finance,Cloud Services,61
+2026-08,Finance,Marketing Programs,10
+2026-08,Finance,Rent,119
+2026-08,Finance,Utilities,30
+2026-08,Finance,Training,50
+2026-08,Finance,Professional Fees,375

@@ -1,0 +1,46 @@
+period;department;account;amount
+2026-12;Sales;Salaries;4,227
+2026-12;Sales;Travel;526
+2026-12;Sales;Licences;118
+2026-12;Sales;Cloud Services;72
+2026-12;Sales;Marketing Programs;149
+2026-12;Sales;Rent;264
+2026-12;Sales;Utilities;59
+2026-12;Sales;Training;83
+2026-12;Sales;Professional Fees;70
+2026-12;Marketing;Salaries;1,874
+2026-12;Marketing;Travel;141
+2026-12;Marketing;Licences;138
+2026-12;Marketing;Cloud Services;85
+2026-12;Marketing;Marketing Programs;1,775
+2026-12;Marketing;Rent;151
+2026-12;Marketing;Utilities;35
+2026-12;Marketing;Training;59
+2026-12;Marketing;Professional Fees;120
+2026-12;Stores and Logistics;Salaries;3,600
+2026-12;Stores and Logistics;Travel;162
+2026-12;Stores and Logistics;Licences;87
+2026-12;Stores and Logistics;Cloud Services;54
+2026-12;Stores and Logistics;Marketing Programs;40
+2026-12;Stores and Logistics;Rent;521
+2026-12;Stores and Logistics;Utilities;314
+2026-12;Stores and Logistics;Training;80
+2026-12;Stores and Logistics;Professional Fees;60
+2026-12;IT;Salaries;2,381
+2026-12;IT;Travel;89
+2026-12;IT;Licences;650
+2026-12;IT;Cloud Services;399
+2026-12;IT;Marketing Programs;20
+2026-12;IT;Rent;178
+2026-12;IT;Utilities;141
+2026-12;IT;Training;110
+2026-12;IT;Professional Fees;211
+2026-12;Finance;Salaries;1,706
+2026-12;Finance;Travel;60
+2026-12;Finance;Licences;99
+2026-12;Finance;Cloud Services;61
+2026-12;Finance;Marketing Programs;10
+2026-12;Finance;Rent;121
+2026-12;Finance;Utilities;30
+2026-12;Finance;Training;50
+2026-12;Finance;Professional Fees;380

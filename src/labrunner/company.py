@@ -356,3 +356,47 @@ def write_new_names(out_dir: str | Path) -> list[Path]:
             w.writerows(rows)
         paths.append(path)
     return paths
+
+
+# The year once more for a whole pipeline: the form changes as in monthly_files(), and the names change in July as in
+# build_new_names(). Three files are bad on purpose: May is cut off after 25 lines, August writes the new cost center in
+# small letters, and November holds October. May and November are sent again.
+def pipeline_files() -> dict[str, str]:
+    rows = build_new_names()
+
+    def export(month: int, form: int) -> str:
+        lines = [r for r in rows if r["month"] == f"{YEAR}-{month:02d}"]
+        head = ["month", "cost_center", "account", "amount"] if form < 4 else ["period", "department", "account", "amount"]
+        sep = "," if form < 9 else ";"
+        text = [sep.join(head)]
+        for r in lines:
+            shown = str(r["amount"])
+            if form >= 7 and r["amount"] >= 1000:
+                shown = f"{r['amount']:,}" if sep == ";" else f'"{r["amount"]:,}"'
+            text.append(sep.join([r["month"], r["cost_center"], r["account"], shown]))
+        if form == 6:
+            text.append(f"{YEAR}-06,,Total,{sum(r['amount'] for r in lines)}")
+        return "\n".join(text) + "\n"
+
+    files = {f"costs_{YEAR}_{m:02d}.csv": export(m, m) for m in range(1, 13)}
+    files[f"costs_{YEAR}_05.csv"] = "\n".join(files[f"costs_{YEAR}_05.csv"].splitlines()[:26]) + "\n"
+    files[f"costs_{YEAR}_08.csv"] = files[f"costs_{YEAR}_08.csv"].replace("Stores and Logistics", "stores and logistics")
+    files[f"costs_{YEAR}_11.csv"] = export(10, 11)
+    files[f"sent_again_{YEAR}_05.csv"] = export(5, 5)
+    files[f"sent_again_{YEAR}_11.csv"] = export(11, 11)
+    control = ["month,lines,total"]
+    for m in range(1, 13):
+        amounts = [r["amount"] for r in rows if r["month"] == f"{YEAR}-{m:02d}"]
+        control.append(f"{YEAR}-{m:02d},{len(amounts)},{sum(amounts)}")
+    files["control_totals.csv"] = "\n".join(control) + "\n"
+    return files
+
+
+def write_pipeline_files(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir) / "pipeline"
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, text in pipeline_files().items():
+        (out / name).write_text(text, encoding="utf-8", newline="\n")
+        paths.append(out / name)
+    return paths
