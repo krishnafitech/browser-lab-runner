@@ -1,0 +1,25 @@
+question,rule
+Can I take a taxi at 23:00?,P5
+Can I take a cab after the meeting?,P5
+Who pays my cab?,P5
+How much may the accommodation cost?,P3
+How expensive can the hotel be?,P3
+Which hotel can I take?,P3
+Which class for flights?,P2
+Can I sit in the front of the plane?,P2
+Is the railway better?,P2
+When do I need receipts?,P6
+"I lost the bill, what now?",P6
+Is a small bill needed?,P6
+What do new suppliers send us?,P10
+We found a new vendor,P10
+Which papers from a vendor?,P10
+Are gifts allowed?,P14
+Can I send a present to a client?,P14
+A present for Diwali,P14
+Who buys software?,P13
+I need a program for drawings,P13
+Where do corrections go?,P12
+How do I fix an old booking?,P12
+How high is the allowance?,P4
+Do I get pocket money on the trip?,P4

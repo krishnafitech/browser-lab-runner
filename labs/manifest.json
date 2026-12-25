@@ -193,6 +193,22 @@
       "file": "beat-the-benchmark.json"
     },
     {
+      "id": "find-unusual-expenses",
+      "file": "find-unusual-expenses.json"
+    },
+    {
+      "id": "profit-is-not-cash",
+      "file": "profit-is-not-cash.json"
+    },
+    {
+      "id": "journal-anomaly-detector",
+      "file": "journal-anomaly-detector.json"
+    },
+    {
+      "id": "search-by-meaning",
+      "file": "search-by-meaning.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",

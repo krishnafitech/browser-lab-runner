@@ -1,0 +1,60 @@
+{
+  "id": "journal-anomaly-detector",
+  "title": "A network that looks for odd journals",
+  "track": "Engineer and Research",
+  "part": "Neural architectures",
+  "topic": "Audit, Risk & Financial Controls",
+  "level": "After lab 33",
+  "minutes": 45,
+  "summary": "Nobody tells the network what a risk is. It learns to copy normal journals, and what it cannot copy goes to the top of the list. Then compare it with a plain checklist.",
+  "data": [
+    "company/journal_review/practice.csv",
+    "company/journal_review/practice_answers.csv",
+    "company/journal_review/test.csv",
+    "company/journal_review/test_answers.csv"
+  ],
+  "packages": [
+    "numpy"
+  ],
+  "setup": "import csv\nfrom datetime import date\n\nimport numpy as np\n\nREAD = 50    # somebody has time to read 50 journals\n\n\ndef load(name):\n    journals = {}\n    with open(f\"company/journal_review/{name}.csv\", newline=\"\") as f:\n        for r in csv.DictReader(f):\n            journals.setdefault(r[\"Journal_ID\"], []).append({**r, \"Amount\": float(r[\"Amount\"])})\n    with open(f\"company/journal_review/{name}_answers.csv\", newline=\"\") as f:\n        answers = {r[\"Journal_ID\"]: r for r in csv.DictReader(f)}\n    return journals, answers\n\n\ndef to_numbers(journals):\n    # One row for each journal. A name becomes a set of columns with 0 and 1.\n    first = [j[0] for j in journals.values()]\n    second = [j[1] for j in journals.values()]\n    columns, names = [], []\n\n    def add(title, values):\n        for v in sorted(set(values)):\n            columns.append([float(x == v) for x in values])\n            names.append(f\"{title}: {v}\")\n\n    add(\"debit\", [r[\"Ledger_Account\"] for r in first])\n    add(\"credit\", [r[\"Ledger_Account\"] for r in second])\n    add(\"created\", [r[\"Created_By\"] for r in first])\n    add(\"approved\", [r[\"Approved_By\"] for r in first])\n    for title, values in ((\"wrong side\", [r[\"Amount\"] < 0 for r in first]),\n                          (\"weekend\", [date.fromisoformat(r[\"Posted_Date\"]).weekday() >= 5 for r in first]),\n                          (\"month end\", [r[\"Posted_Date\"][-2:] >= \"25\" for r in first]),\n                          (\"no memo\", [r[\"Memo\"] == \"\" for r in first])):\n        columns.append([float(v) for v in values])\n        names.append(title)\n    # The size, compared with the usual size of the same account.\n    account = np.array([r[\"Ledger_Account\"] for r in first])\n    logs, size = np.log([abs(r[\"Amount\"]) for r in first]), np.zeros(len(first))\n    for a in set(account):\n        m = account == a\n        middle = np.median(logs[m])\n        size[m] = (logs[m] - middle) / max(0.2, 1.4826 * np.median(abs(logs[m] - middle)))\n    columns.append(np.clip(size, -6, 6) / 3)\n    names.append(\"size\")\n    return np.array(columns).T, names\n\n\ndef copy_errors(X, width, steps, seed=0, rate=0.01):\n    # A network with one narrow layer in the middle. It has to give back what it gets.\n    # Returns the squared miss for each journal and column.\n    dice, (n, d) = np.random.default_rng(seed), X.shape\n    Z = X - X.mean(0)\n    net = [dice.normal(0, 1 / np.sqrt(d), (d, width)), np.zeros(width), dice.normal(0, 1 / np.sqrt(width), (width, d)), np.zeros(d)]\n    mean, wide = [0] * 4, [0] * 4\n    for t in range(1, steps + 1):\n        middle = np.tanh(Z @ net[0] + net[1])\n        miss = 2 * (middle @ net[2] + net[3] - Z) / n\n        back = miss @ net[2].T * (1 - middle ** 2)\n        for i, g in enumerate((Z.T @ back, back.sum(0), middle.T @ miss, miss.sum(0))):     # Adam, as in lab 33\n            mean[i] = 0.9 * mean[i] + 0.1 * g\n            wide[i] = 0.99 * wide[i] + 0.01 * g * g\n            net[i] = net[i] - rate * (mean[i] / (1 - 0.9 ** t)) / (np.sqrt(wide[i] / (1 - 0.99 ** t)) + 1e-8)\n    return (np.tanh(Z @ net[0] + net[1]) @ net[2] + net[3] - Z) ** 2\n\n\ndef top(points):\n    # The names of the 50 journals with the most points.\n    return [ids[i] for i in np.argsort(-np.asarray(points), kind=\"stable\")[:READ]]\n\n\ndef found(names):\n    return sum(answers[j][\"label\"] == \"risk\" for j in names)\n\n\ndef checklist():\n    # One point each: weekend, round amount, no memo, own approval, revenue by hand. The larger one first.\n    points = []\n    for j in journals.values():\n        r, manual = j[0], j[0][\"Source\"] == \"Manual\"\n        points.append(manual * ((date.fromisoformat(r[\"Posted_Date\"]).weekday() >= 5) + (abs(r[\"Amount\"]) % 1000 == 0)\n                                + (r[\"Memo\"] == \"\") + (r[\"Created_By\"].lower() == r[\"Approved_By\"].lower())\n                                + any(x[\"Ledger_Account\"][0] == \"4\" for x in j)) + abs(r[\"Amount\"]) / 1e9)\n    return points\n\n\njournals, answers = load(\"practice\")\nids = list(journals)\nX, columns = to_numbers(journals)\n",
+  "steps": [
+    {
+      "title": "A journal as a row of numbers",
+      "text": "The file has 1,026 journals of one month, and 33 of them have a risk. You have time to read 50. Nobody tells the program what a risk is.\n\nPress Run. Each journal becomes a row of numbers, mostly 0 and 1. The last lines are the marks to beat: picking by chance, and a checklist as many teams use it.",
+      "code": "print(X.shape[0], \"journals,\", X.shape[1], \"columns\")\nprint()\nfor i in np.flatnonzero(X[0]):\n    print(f\"  {columns[i][:28]:<30}{X[0][i]:>5.1f}\")\n\nprint()\nprint(f\"by chance: {33 * READ / len(ids):.0f} of 33\")\nprint(f\"checklist: {found(top(checklist()))} of 33\")\n"
+    },
+    {
+      "title": "Copy what is normal",
+      "text": "The network gets a journal and has to give it back. In between there is a layer with only 5 numbers, so it cannot simply pass everything on. It has to learn what journals have in common. A usual journal comes back nearly the same. An odd one comes back wrong.\n\nSo the miss is the score. Add up the misses of all columns for each journal: replace `miss[:, 0]` with `miss.sum(axis=1)`. Then press Check.",
+      "code": "miss = copy_errors(X, width=5, steps=600)\n\npoints = miss[:, 0]\n\nlist_50 = top(points)\nprint(f\"network: {found(list_50)} of 33\")\n",
+      "solution": "miss = copy_errors(X, width=5, steps=600)\n\npoints = miss.sum(axis=1)\n\nlist_50 = top(points)\nprint(f\"network: {found(list_50)} of 33\")\n",
+      "check": "assert len(points) == len(ids), \"One number for each journal, please.\"\nassert np.allclose(points, miss.sum(axis=1)), \"Not yet. Now it looks at the first column only. Add up all of them.\"\n",
+      "hint": "points = miss.sum(axis=1)"
+    },
+    {
+      "title": "Too much memory",
+      "text": "A bigger network must be better? Press Run. With 60 numbers in the middle and 1,500 steps the copy is almost perfect, and the list gets worse. The network has learned everything by heart, the odd journals as well. When everything comes back right, nothing stands out.\n\nA detector needs a network that is too small for the odd ones. Set `width` to 5 and compare. Then press Check.",
+      "code": "width = 60\n\nmiss = copy_errors(X, width, steps=1500)\nprint(f\"average miss: {miss.sum(axis=1).mean():.3f}\")\nprint(f\"found: {found(top(miss.sum(axis=1)))} of 33\")\n",
+      "solution": "width = 5\n\nmiss = copy_errors(X, width, steps=1500)\nprint(f\"average miss: {miss.sum(axis=1).mean():.3f}\")\nprint(f\"found: {found(top(miss.sum(axis=1)))} of 33\")\n",
+      "check": "assert width == 5, \"Not yet. Set width to 5.\"\n",
+      "hint": "width = 5"
+    },
+    {
+      "title": "Say why",
+      "text": "A list without reasons does not help the person who has to read it. The miss is known for each column, so the network can say what it did not expect.\n\nThe code prints one reason for each journal. Now it always names the first column. Take the column with the largest miss: replace `0` with `miss[i].argmax()`. Then press Check, and look for treasury. This colleague posts seldom, and that is all the network has to say about five good journals.",
+      "code": "miss = copy_errors(X, width=5, steps=600)\nreasons = {}\nfor name in top(miss.sum(axis=1))[:12]:\n    i = ids.index(name)\n    worst = 0\n    reasons[name] = columns[worst]\n    sign = {\"risk\": \"RISK\", \"honest\": \"honest\", \"usual\": \"\"}[answers[name][\"label\"]]\n    print(f\"{name}  {columns[worst][:18]:<19}{sign}\")\n",
+      "solution": "miss = copy_errors(X, width=5, steps=600)\nreasons = {}\nfor name in top(miss.sum(axis=1))[:12]:\n    i = ids.index(name)\n    worst = miss[i].argmax()\n    reasons[name] = columns[worst]\n    sign = {\"risk\": \"RISK\", \"honest\": \"honest\", \"usual\": \"\"}[answers[name][\"label\"]]\n    print(f\"{name}  {columns[worst][:18]:<19}{sign}\")\n",
+      "check": "assert len(set(reasons.values())) > 1, \"Not yet. Every journal has the same reason.\"\nassert all(reasons[n] == columns[miss[ids.index(n)].argmax()] for n in reasons), \"Take the column with the largest miss.\"\n",
+      "hint": "worst = miss[i].argmax()"
+    },
+    {
+      "title": "Against something simple, on a new month",
+      "text": "Now a month that played no part so far. And a rival with three lines: the best straight copy with 5 numbers, straight from linear algebra, without any training. Statisticians have used it for a hundred years, under the name of principal components.\n\nThe rival is not finished. It copies each journal but does not measure the miss. Replace `copy` with `(Z - copy) ** 2`. Then press Check.",
+      "code": "journals, answers = load(\"test\")\nids = list(journals)\nX, columns = to_numbers(journals)\n\nnetwork = copy_errors(X, width=5, steps=600).sum(axis=1)\n\nZ = X - X.mean(axis=0)\ndirections = np.linalg.svd(Z, full_matrices=False)[2][:5]\ncopy = Z @ directions.T @ directions\nstraight = (copy).sum(axis=1)\n\nprint(f\"checklist:     {found(top(checklist()))} of 33\")\nprint(f\"network:       {found(top(network))} of 33\")\nprint(f\"straight copy: {found(top(straight))} of 33\")\nboth = set(top(network)) & set(top(straight))\nprint(f\"same journals: {len(both)} of {READ}\")\n",
+      "solution": "journals, answers = load(\"test\")\nids = list(journals)\nX, columns = to_numbers(journals)\n\nnetwork = copy_errors(X, width=5, steps=600).sum(axis=1)\n\nZ = X - X.mean(axis=0)\ndirections = np.linalg.svd(Z, full_matrices=False)[2][:5]\ncopy = Z @ directions.T @ directions\nstraight = ((Z - copy) ** 2).sum(axis=1)\n\nprint(f\"checklist:     {found(top(checklist()))} of 33\")\nprint(f\"network:       {found(top(network))} of 33\")\nprint(f\"straight copy: {found(top(straight))} of 33\")\nboth = set(top(network)) & set(top(straight))\nprint(f\"same journals: {len(both)} of {READ}\")\n",
+      "check": "assert np.allclose(straight, ((Z - copy) ** 2).sum(axis=1)), \"Not yet. The score is the difference between the journal and its copy, squared.\"\n",
+      "hint": "straight = ((Z - copy) ** 2).sum(axis=1)"
+    }
+  ],
+  "finish": "The network was never told what a risk is, and it finds 12 of 33. The checklist finds 6 to 8. That is the good part. A straight copy without any training finds the same 50 journals, so the network adds nothing here. Honest work fills most of the list, because rare is not wrong. And a payment that was booked twice never shows up, because each half of the pair looks normal."
+}
