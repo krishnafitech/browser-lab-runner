@@ -21,6 +21,10 @@
       "file": "report-in-sql.json"
     },
     {
+      "id": "check-before-you-send",
+      "file": "check-before-you-send.json"
+    },
+    {
       "id": "variance-basics",
       "file": "variance-basics.json"
     },

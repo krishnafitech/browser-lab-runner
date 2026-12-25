@@ -237,3 +237,25 @@ def test_sql_lab_needs_its_package_and_run_sql(tmp_path):
     problems = check_step_lab(labs, {"id": lab["id"], "file": "x.json"})
     assert "setup: add sqlite3 to packages, the browser downloads it apart" in problems
     assert "step 1: a SQL step needs run_sql in the setup code" in problems
+
+
+def test_report_checks_find_one_mistake_each():
+    lab = load_lab(LABS, next(e for e in STEP_LABS if e["id"] == "check-before-you-send"))
+    code = """
+found = {}
+lost = [r for r in ledger if r["entry"] != "J003"]
+for name, (rows, accounts) in {"right": (ledger, costs), "list": (ledger, short_list), "crossed": (crossed, costs),
+                               "twice": (twice, costs), "lost": (lost, costs), "moved": (moved, costs)}.items():
+    found[name] = [c.__name__ for c in (entries_balance, mirror, control_total) if not c(rows, accounts)]
+gap = {}
+for r in moved:
+    gap[r["cost_center"], r["account"]] = gap.get((r["cost_center"], r["account"]), 0) + r["debit"] - r["credit"]
+"""
+    check = """
+assert found == {"right": [], "list": ["mirror"], "crossed": ["entries_balance"], "twice": ["control_total"],
+                 "lost": ["control_total"], "moved": []}, found
+assert gap["Sales", "Software"] == 1247 and ("IT", "Software") not in gap
+assert len(ledger) == 96 and len(lost) == 94 and profit_of(twice, costs) == 2253 + 15100
+"""
+    ok, _, msg = run_step(lab, {"check": check}, code, None, data_root(LABS))
+    assert ok, msg

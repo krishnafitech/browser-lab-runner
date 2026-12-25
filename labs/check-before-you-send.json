@@ -1,0 +1,54 @@
+{
+  "id": "check-before-you-send",
+  "title": "Check the report before you send it",
+  "track": "Learn and Build",
+  "part": "Python for finance",
+  "topic": "Audit, Risk & Financial Controls",
+  "level": "After lab 5",
+  "minutes": 30,
+  "summary": "Build three checks that tie a report to the ledger, run them on four planted mistakes, and see what each check finds and what it misses.",
+  "data": [
+    "company/ledger_january.csv"
+  ],
+  "setup": "import csv\n\nledger = []\nwith open(\"company/ledger_january.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        r[\"debit\"], r[\"credit\"] = int(r[\"debit\"]), int(r[\"credit\"])\n        ledger.append(r)\n\ncosts = [\"Salaries\", \"Travel\", \"Software\", \"Marketing Programs\",\n         \"Rent\", \"Utilities\", \"Training\", \"Professional Fees\"]\n\n\ndef add_up(rows):\n    totals = {}\n    for row in rows:\n        totals[row[\"account\"]] = totals.get(row[\"account\"], 0) + row[\"debit\"] - row[\"credit\"]\n    return totals\n\n\ndef profit_of(rows, accounts):\n    totals = add_up(rows)\n    return -totals[\"Revenue\"] - totals[\"Cost of Goods Sold\"] - sum(totals[a] for a in accounts)\n\n\ndef changed(entry, account, **new):\n    # A copy of the ledger with one thing changed.\n    return [{**r, **{k: (r[k] + v if k == \"debit\" else v) for k, v in new.items()}}\n            if r[\"entry\"] == entry and account in (r[\"account\"], \"all\") else r for r in ledger]\n\n\n# Four ways a January report goes wrong. Each one is a ledger and a list of cost accounts.\nshort_list = costs[:-1]\ncrossed = [b if a[\"entry\"] == \"J010\" else a for a, b in\n           zip(changed(\"J035\", \"Software\", debit=100), changed(\"J010\", \"Travel\", debit=-100))]\ntwice = ledger + [r for r in ledger if r[\"entry\"] == \"J003\"]\nmoved = changed(\"J035\", \"all\", cost_center=\"Sales\")\n\n\ndef entries_balance(rows, accounts):\n    by_entry = {}\n    for r in rows:\n        by_entry[r[\"entry\"]] = by_entry.get(r[\"entry\"], 0) + r[\"debit\"] - r[\"credit\"]\n    return all(v == 0 for v in by_entry.values())\n\n\ndef mirror(rows, accounts):\n    totals = add_up(rows)\n    return profit_of(rows, accounts) == totals[\"Bank\"] + totals[\"Inventory\"]\n\n\ndef control_total(rows, accounts):\n    return len(rows) == 96 and sum(r[\"debit\"] for r in rows) == 116547\n\n\ndef show(name, amount):\n    print(f\"{name:<24}{amount:>10,}\")\n",
+  "steps": [
+    {
+      "title": "Start from a report that is right",
+      "text": "The setup code has the January ledger, the list of cost accounts, and the additions from lab 3. It also has four wrong versions, each with a mistake that I planted.\n\nPress Run. The last two lines are the same number. Step 3 uses that.",
+      "code": "totals = add_up(ledger)\n\nshow(\"Ledger lines\", len(ledger))\nshow(\"All accounts\", sum(totals.values()))\nshow(\"Operating profit\", profit_of(ledger, costs))\nshow(\"Bank and Inventory\", totals[\"Bank\"] + totals[\"Inventory\"])\n"
+    },
+    {
+      "title": "Balance each entry, not only the total",
+      "text": "In the ledger `crossed`, one amount is 100 too high and another is 100 too low. The two mistakes cancel, so the total is 0 and looks fine.\n\nThe code puts every line under one key, `\"all\"`. Change the key to `row[\"entry\"]`, so that each entry gets its own balance. Then press Check.",
+      "code": "balance = {}\nfor row in crossed:\n    key = \"all\"\n    balance[key] = balance.get(key, 0) + row[\"debit\"] - row[\"credit\"]\n\noff = [key for key in balance if balance[key] != 0]\nfor key in balance:\n    if key in off or len(balance) == 1:\n        show(key, balance[key])\nprint(\"Out of balance:\", len(off))\n",
+      "check": "assert len(balance) > 1, \"Not yet. All lines still share one key. Use the entry number of the row.\"\nassert sorted(off) == [\"J010\", \"J035\"], \"The key is not the entry number. Use the entry of the row, as in the hint.\"\n",
+      "hint": "key = row[\"entry\"]",
+      "solution": "balance = {}\nfor row in crossed:\n    key = row[\"entry\"]\n    balance[key] = balance.get(key, 0) + row[\"debit\"] - row[\"credit\"]\n\noff = [key for key in balance if balance[key] != 0]\nfor key in balance:\n    if key in off or len(balance) == 1:\n        show(key, balance[key])\nprint(\"Out of balance:\", len(off))\n"
+    },
+    {
+      "title": "Get the profit from the other side",
+      "text": "The ledger adds up to 0. So the accounts that are not in the P&L must add up to the profit. In this company they are Bank and Inventory.\n\nThe report here was made with a list that forgot one account, as in lab 3. Replace the `0` with the total of Bank plus the total of Inventory. Then press Check.",
+      "code": "reported = profit_of(ledger, short_list)\ntotals = add_up(ledger)\n\nother_side = 0\ndifference = reported - other_side\n\nshow(\"Profit in the report\", reported)\nshow(\"Bank and Inventory\", other_side)\nshow(\"Difference\", difference)\n",
+      "check": "assert other_side != 0, \"Not yet. Read the totals of Bank and of Inventory, and add them.\"\nassert other_side == 2253 and difference == 839, \"Add the two totals. The other side should be 2,253.\"\n",
+      "hint": "other_side = totals[\"Bank\"] + totals[\"Inventory\"]",
+      "solution": "reported = profit_of(ledger, short_list)\ntotals = add_up(ledger)\n\nother_side = totals[\"Bank\"] + totals[\"Inventory\"]\ndifference = reported - other_side\n\nshow(\"Profit in the report\", reported)\nshow(\"Bank and Inventory\", other_side)\nshow(\"Difference\", difference)\n"
+    },
+    {
+      "title": "Compare with the source",
+      "text": "An entry that comes twice balances, and both sides of the ledger grow by the same amount. The first two checks do not see it. You need numbers from outside your file. The owner of the ledger tells you: 96 lines, total debit 116,547.\n\nThe function always answers `True`. Replace `True` with a test: `lines` is 96 and `debit` is 116547. Then press Check.",
+      "code": "def same_as_source(rows):\n    lines = len(rows)\n    debit = sum(row[\"debit\"] for row in rows)\n    return True\n\nfor name, rows in [(\"Ledger as sent\", ledger), (\"With J003 twice\", twice)]:\n    print(name)\n    show(\"Lines\", len(rows))\n    show(\"Total debit\", sum(row[\"debit\"] for row in rows))\n    print(\"Same as the source:\", same_as_source(rows))\n    print()\n",
+      "check": "assert same_as_source(ledger), \"The right ledger must pass. Compare lines with 96 and debit with 116547, without a comma.\"\nassert not same_as_source(twice), \"Not yet. The ledger with J003 twice still passes.\"\nassert not same_as_source(crossed[:-2]), \"Test both numbers, joined with and.\"\n",
+      "hint": "return lines == 96 and debit == 116547",
+      "solution": "def same_as_source(rows):\n    lines = len(rows)\n    debit = sum(row[\"debit\"] for row in rows)\n    return lines == 96 and debit == 116547\n\nfor name, rows in [(\"Ledger as sent\", ledger), (\"With J003 twice\", twice)]:\n    print(name)\n    show(\"Lines\", len(rows))\n    show(\"Total debit\", sum(row[\"debit\"] for row in rows))\n    print(\"Same as the source:\", same_as_source(rows))\n    print()\n"
+    },
+    {
+      "title": "Run all checks on every mistake",
+      "text": "The checks of steps 2 to 4 are now functions with a name. The code runs them on five reports and prints which check stops the report.\n\nPress Run. Two of the wrong reports still pass. Add the third check, `control_total`, to the list `checks`. Then press Check, and look at the last line.",
+      "code": "checks = [entries_balance, mirror]\n\nreports = {\n    \"Right report\": (ledger, costs),\n    \"Account not in list\": (ledger, short_list),\n    \"Two amounts wrong\": (crossed, costs),\n    \"Entry sent twice\": (twice, costs),\n    \"Wrong cost center\": (moved, costs),\n}\n\npassed = []\nfor name in reports:\n    rows, accounts = reports[name]\n    failed = [c.__name__ for c in checks if not c(rows, accounts)]\n    if not failed:\n        passed.append(name)\n    print(f\"{name:<20}\", failed[0] if failed else \"passes\")\n",
+      "check": "assert len(checks) == 3, \"Not yet. Add control_total to the list, with a comma before it.\"\nassert passed == [\"Right report\", \"Wrong cost center\"], \"The list has three checks, but not the right three.\"\n",
+      "hint": "checks = [entries_balance, mirror, control_total]",
+      "solution": "checks = [entries_balance, mirror, control_total]\n\nreports = {\n    \"Right report\": (ledger, costs),\n    \"Account not in list\": (ledger, short_list),\n    \"Two amounts wrong\": (crossed, costs),\n    \"Entry sent twice\": (twice, costs),\n    \"Wrong cost center\": (moved, costs),\n}\n\npassed = []\nfor name in reports:\n    rows, accounts = reports[name]\n    failed = [c.__name__ for c in checks if not c(rows, accounts)]\n    if not failed:\n        passed.append(name)\n    print(f\"{name:<20}\", failed[0] if failed else \"passes\")\n"
+    }
+  ],
+  "finish": "Three checks stop three of the four wrong reports, and each mistake is found by a different one. The fourth passes them all: a software cost of 1,055 sits in Sales in place of IT. Every total is right, so no total can show it. The budget comparison of lab 4 does, because two lines are suddenly far off. A report that passes the checks is tied to the ledger. It is not proven right."
+}
