@@ -14,9 +14,14 @@ A step lab is one JSON file in `labs/`:
 - A step can also show a `prompt` to copy, and a `paste` box whose text reaches the code as a variable. The AI labs use this: you paste an answer and the code checks it.
 - A step with `"lang": "sql"` holds plain SQL. The setup code defines `run_sql(query)`, which prints the answer and returns the rows. The check reads them as `result`.
 - `packages`: modules the browser downloads apart. SQL labs need `["sqlite3"]`, about 1.4 MB. The labs on neural networks need `["numpy"]`, about 12 MB.
+- `notebook`: optional code that a step needs in a notebook, where earlier steps leave their values behind.
 - `data`: files from `data/` that the lab opens by the same relative path.
 
 The older one-file labs (`.py`, run top to bottom) still work and open on `web/free-run.html`.
+
+## The same labs as notebooks
+
+`notebooks/` has every step lab as a Jupyter notebook. Open one in Colab, or download it and run it on your own computer. It loads its data files from this repository and needs no key. `labrunner notebooks labs` makes the files again from `labs/`, so please change a lab there and not in the notebook.
 
 ## Labs
 
