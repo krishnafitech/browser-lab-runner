@@ -1,0 +1,63 @@
+{
+  "id": "measure-the-prompt",
+  "title": "Commentary at scale, and measure the prompt",
+  "track": "Learn and Build",
+  "part": "Generative AI",
+  "topic": "FP&A, Budgeting & Forecasting",
+  "level": "After lab 25",
+  "minutes": 35,
+  "summary": "Choose the cost lines that deserve a comment, score two prompts with the same checks, and let a plain sentence step in when the model fails.",
+  "data": [
+    "company/budget_vs_actual.csv"
+  ],
+  "setup": "import csv\nimport re\n\n# Budget, actual and gap of 2026 for each cost line. INR thousand.\ntable = {}\nwith open(\"company/budget_vs_actual.csv\", newline=\"\") as f:\n    for r in csv.DictReader(f):\n        name = r[\"account\"] + \", \" + r[\"cost_center\"]\n        b, a = table.get(name, (0, 0))\n        table[name] = (b + int(r[\"budget\"]), a + int(r[\"actual\"]))\n\n\ndef gap(name):\n    budget, actual = table[name]\n    return actual - budget\n\n\ndef percent(name):\n    return gap(name) / table[name][0] * 100\n\n\n# The lines that get a comment: at least 5 percent and at least 50 away from budget.\nlines = [n for n in table if abs(percent(n)) >= 5 and abs(gap(n)) >= 50]\nlines.sort(key=lambda n: -abs(gap(n)))\n\n\ndef template(name):\n    # A comment without any AI: always right, always the same.\n    direction = \"above\" if gap(name) > 0 else \"below\"\n    return f\"{name}: {abs(gap(name)):,} {direction} budget.\"\n\n\nUP = [\"above\", \"over\", \"higher\", \"more than\", \"exceed\"]\nDOWN = [\"below\", \"under\", \"lower\", \"less than\", \"saved\"]\nREASONS = [\"because\", \"due to\", \"driven by\", \"caused by\", \"as a result\", \"thanks to\", \"owing to\"]\n\n\ndef direction_ok(name, text):\n    low = text.lower()\n    up, down = any(w in low for w in UP), any(w in low for w in DOWN)\n    return (up and not down) if gap(name) > 0 else (down and not up)\n\n\ndef numbers_ok(name, text):\n    # The gap has to be in the text. Every other number has to be budget, actual or percent of this line.\n    budget, actual = table[name]\n    allowed = {budget, actual, abs(gap(name)), round(abs(percent(name)), 1), round(abs(percent(name))), 2026}\n    found = [float(n.replace(\",\", \"\")) for n in re.findall(r\"\\d[\\d,]*(?:\\.\\d+)?\", text)]\n    return abs(gap(name)) in found and all(n in allowed for n in found)\n\n\ndef no_reason(name, text):\n    return not any(w in text.lower() for w in REASONS)\n\n\nchecks = {\"direction\": direction_ok, \"numbers\": numbers_ok, \"no reason\": no_reason}\n\n\ndef failed(name, text):\n    return [c for c in checks if not checks[c](name, text)]\n\n\ndef read_answer(text):\n    # Lines of the form: cost line | comment\n    found = {}\n    for row in text.replace(\"*\", \"\").replace(\"`\", \"\").splitlines():\n        cells = [c.strip() for c in row.strip().strip(\"|\").split(\"|\")]\n        name = next((n for n in lines if cells and cells[0].lower() == n.lower()), None)\n        if name and len(cells) == 2:\n            found[name] = cells[1]\n    return found\n\n\n# Two sample answers, written for this lab. They show what a short and a longer prompt can give.\n# They are not a measurement of any AI tool.\nshort_prompt = {\n    \"Software, IT\": \"Software saved 2,319 thanks to a better contract.\",\n    \"Marketing Programs, Marketing\": \"Marketing Programs ended 910 above budget, a rise of 5.2 percent.\",\n    \"Travel, Sales\": \"Travel was 721 higher than planned, driven by customer visits.\",\n    \"Software, Sales\": \"Software of Sales is slightly above budget by about 6 percent.\",\n    \"Training, Sales\": \"Training is 78 below budget.\",\n}\nlong_prompt = {\n    \"Software, IT\": \"Software is 2,319 below the budget of 15,000, or 15.5 percent.\",\n    \"Marketing Programs, Marketing\": \"Marketing Programs is 910 above budget, or 5.2 percent.\",\n    \"Travel, Sales\": \"Travel is 721 above budget, the largest rise in percent with 11.6.\",\n    \"Software, Sales\": \"Software of Sales is 122 above budget, or 5.6 percent.\",\n    \"Training, Sales\": \"Training is 87 above budget, or 8.1 percent.\",\n}\n",
+  "steps": [
+    {
+      "title": "Which lines deserve a comment?",
+      "text": "The company has 40 cost lines. Nobody reads 40 comments. A line should get one when it is far from budget, both in rupees and in percent. Half a percent of a large salary line is many rupees and no news.\n\nThe code asks only for the rupees. Press Run and look at the salaries. Add the second condition before the closing bracket: `and abs(percent(n)) >= 5`. Then press Check.",
+      "code": "chosen = [n for n in table if abs(gap(n)) >= 50]\n\nchosen.sort(key=lambda n: -abs(gap(n)))\nfor n in chosen:\n    print(f\"{n[:25]:<26}{gap(n):>6,}{percent(n):>6.1f}\")\nprint()\nprint(\"Lines:\", len(chosen), \"of\", len(table))\n",
+      "solution": "chosen = [n for n in table if abs(gap(n)) >= 50 and abs(percent(n)) >= 5]\n\nchosen.sort(key=lambda n: -abs(gap(n)))\nfor n in chosen:\n    print(f\"{n[:25]:<26}{gap(n):>6,}{percent(n):>6.1f}\")\nprint()\nprint(\"Lines:\", len(chosen), \"of\", len(table))\n",
+      "check": "assert len(chosen) != 11, \"Not yet. The salaries are still in the list.\"\nassert chosen == lines, \"Use the absolute percent, abs(percent(n)), and keep the rupees.\"\n",
+      "hint": "if abs(gap(n)) >= 50 and abs(percent(n)) >= 5]"
+    },
+    {
+      "title": "A sentence without AI",
+      "text": "For these five lines a comment can be written by a fixed sentence. It costs nothing, and it is never wrong, if the code is right.\n\nPress Run. All five say above, also the lines that saved money. In the line of `direction` replace `\"above\"` with `\"above\" if gap(name) > 0 else \"below\"`. Then press Check.",
+      "code": "def sentence(name):\n    direction = \"above\"\n    return f\"{name}: {abs(gap(name)):,} {direction} budget.\"\n\nfor n in lines:\n    print(sentence(n))\n    print(\"   \", \", \".join(failed(n, sentence(n))) or \"ok\")\n",
+      "solution": "def sentence(name):\n    direction = \"above\" if gap(name) > 0 else \"below\"\n    return f\"{name}: {abs(gap(name)):,} {direction} budget.\"\n\nfor n in lines:\n    print(sentence(n))\n    print(\"   \", \", \".join(failed(n, sentence(n))) or \"ok\")\n",
+      "check": "assert not all(\"above\" in sentence(n) for n in lines), \"Not yet. All sentences still say above.\"\nassert all(not failed(n, sentence(n)) for n in lines), \"Above when the gap is larger than 0, otherwise below.\"\n",
+      "hint": "direction = \"above\" if gap(name) > 0 else \"below\""
+    },
+    {
+      "title": "Score two prompts",
+      "text": "A model writes nicer sentences. Which prompt is better? Not the one with the nicest example. Send both for the same lines, run the same checks on both, and count.\n\nThe two answers are samples that I wrote for this lab. Now a comment counts as right in any case. Replace `True` with `not failed(name, text)`. Then press Check and read what each prompt gets wrong.",
+      "code": "def score(answers):\n    right = 0\n    for name, text in answers.items():\n        ok = True\n        right += ok\n        if not ok:\n            print(\"  \", \", \".join(failed(name, text)), \"|\", text[:24])\n    return right\n\nprint(\"Short prompt\")\na = score(short_prompt)\nprint(\"Long prompt\")\nb = score(long_prompt)\nprint()\nprint(\"Right:\", a, \"and\", b, \"of\", len(lines))\n",
+      "solution": "def score(answers):\n    right = 0\n    for name, text in answers.items():\n        ok = not failed(name, text)\n        right += ok\n        if not ok:\n            print(\"  \", \", \".join(failed(name, text)), \"|\", text[:24])\n    return right\n\nprint(\"Short prompt\")\na = score(short_prompt)\nprint(\"Long prompt\")\nb = score(long_prompt)\nprint()\nprint(\"Right:\", a, \"and\", b, \"of\", len(lines))\n",
+      "check": "assert (a, b) != (5, 5), \"Not yet. Every comment still counts as right.\"\nassert (a, b) == (1, 4), \"A comment is right when failed(name, text) is an empty list.\"\n",
+      "hint": "ok = not failed(name, text)"
+    },
+    {
+      "title": "A plain sentence steps in",
+      "text": "Even the better prompt has one mistake in five. You could correct it by hand. In a monthly run there is another way: when a comment fails, the fixed sentence takes its place. The report is always right, and mostly well written.\n\nNow the code takes the text of the model in any case. Replace `text` after `final[name] =` with `template(name) if failed(name, text) else text`. Then press Check.",
+      "code": "final = {}\nfor name, text in long_prompt.items():\n    final[name] = text\n\nfor name in final:\n    print(\"-\", final[name])\nreplaced = sum(final[n] != long_prompt[n] for n in final)\nprint()\nprint(\"Replaced:\", replaced)\nprint(\"Wrong:\", sum(bool(failed(n, final[n])) for n in final))\n",
+      "solution": "final = {}\nfor name, text in long_prompt.items():\n    final[name] = template(name) if failed(name, text) else text\n\nfor name in final:\n    print(\"-\", final[name])\nreplaced = sum(final[n] != long_prompt[n] for n in final)\nprint()\nprint(\"Replaced:\", replaced)\nprint(\"Wrong:\", sum(bool(failed(n, final[n])) for n in final))\n",
+      "check": "assert replaced != 0, \"Not yet. The wrong comment is still in the report.\"\nassert replaced == 1 and not any(failed(n, final[n]) for n in final), \"Only the failed comment should be replaced.\"\n",
+      "hint": "final[name] = template(name) if failed(name, text) else text"
+    },
+    {
+      "title": "Now score Claude",
+      "text": "Copy the prompt, send it to Claude and paste the answer. The code reads one comment for each line, runs the three checks and builds the final report. Send the same prompt three times in new chats, and write down the three scores. One run says little, as in lab 8.\n\nThe box has only two comments. The step is done when all five lines have a comment and at least four of them pass.",
+      "code": "answers = read_answer(answer)\nright = 0\nfor name in lines:\n    text = answers.get(name)\n    if text and not failed(name, text):\n        right += 1\n        print(\"-\", text)\n    else:\n        why = \", \".join(failed(name, text)) if text else \"no comment\"\n        print(\"-\", template(name), \"[\" + why + \"]\")\nprint()\nprint(\"From the model:\", right, \"of\", len(lines))\n",
+      "check": "assert len(answers) == len(lines), f\"{len(answers)} of {len(lines)} lines found. Each line needs the name exactly as in the table, a bar and the comment.\"\nassert right >= 4, f\"Only {right} of 5 pass. Read the words in brackets, and send the rule again.\"\n",
+      "hint": "Each line: name as in the table | comment",
+      "prompt": "Write one comment for each cost line of this table. Year 2026, amounts in INR thousand. Gap is actual minus budget.\n\nCost line                      Budget  Actual     Gap      %\nSoftware, IT                   15,000  12,681  -2,319  -15.5\nMarketing Programs, Marketing  17,400  18,310     910    5.2\nTravel, Sales                   6,240   6,961     721   11.6\nSoftware, Sales                 2,160   2,282     122    5.6\nTraining, Sales                 1,080     993     -87   -8.1\n\nRules:\n1. One line for each cost line, in this form, and nothing else:\ncost line | comment\nThe cost line is written exactly as in the table.\n2. One sentence for each comment, with the gap and the words above budget or below budget.\n3. Use only numbers from the same row, without a minus sign.\n4. Do not give reasons. The table does not have any.",
+      "paste": {
+        "var": "answer",
+        "label": "Paste the comments here",
+        "sample": "Software, IT | Software is 2,319 below budget.\nTravel, Sales | Travel is 721 above budget because of more visits.",
+        "solution": "Software, IT | Software is 2,319 below budget, or 15.5 percent.\nMarketing Programs, Marketing | Marketing Programs is 910 above budget, or 5.2 percent.\nTravel, Sales | Travel is 721 above budget, or 11.6 percent.\nSoftware, Sales | Software is 122 above budget, or 5.6 percent.\nTraining, Sales | Training is 87 below budget, or 8.1 percent."
+      }
+    }
+  ],
+  "finish": "You have a way to say which prompt is better: the same lines, the same checks, and a count. In the samples the short prompt passes in 1 of 5 cases and the long one in 4 of 5. And you have a report that is never wrong, because a plain sentence takes the place of a comment that fails."
+}
