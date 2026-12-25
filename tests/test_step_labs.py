@@ -297,3 +297,38 @@ def test_claims_lab_reads_answers_in_other_forms():
     assert problems(right.replace("2,253", "2,263", 1)) == ["number without a claim: 2,263", "claim that is not in the text: 2,253"]
     assert problems(right.replace("What is behind the lower cost of IT Software", "The gap is thanks to IT"))[0].startswith("gives a reason")
     assert problems(comment) != [] and problems("") != []
+
+
+def test_review_lab_scores():
+    from labrunner.company import build_ledger, build_raw_ledger, build_review_ledger
+
+    raw, review = build_raw_ledger(), build_review_ledger()
+    assert len(review) == 100
+    assert {b["entry"] for a, b in zip(raw, review) if a != b} == {"J020", "J030", "J047"}
+    lab = load_lab(LABS, next(e for e in STEP_LABS if e["id"] == "measure-the-review"))
+    # The prompt holds the whole file, and does not give the number of mistakes away.
+    prompt = lab["steps"][4]["prompt"]
+    assert prompt.endswith((DATA / "company" / "ledger_january_review.csv").read_text().strip())
+    assert "seven" not in prompt.lower() and not any(w in prompt for w in (" 7 ", "J016 |"))
+    accounts = sorted({r["account"] for r in build_ledger()})
+    code = f"""
+known = {accounts!r}
+extra = {{r["entry"] for r in rows if r["account"] not in known}}
+balance = {{}}
+for r in rows:
+    if is_number(r["debit"]) and is_number(r["credit"]):
+        balance[r["entry"]] = balance.get(r["entry"], 0) + float(r["debit"]) - float(r["credit"])
+extra |= {{e for e in balance if balance[e] != 0}}
+everything = {{r["entry"] for r in rows}}
+"""
+    check = """
+assert by_rules == {"J003", "J016", "J029", "J049"} and by_rules & flagged == {"J016", "J029"}
+assert truth - (by_rules | extra) == {"J047"} and not (by_rules | extra) - truth
+assert len(everything) == 49 and round(len(truth) / len(everything) * 100, 1) == 14.3
+forms = ["| entry | problem |\\n|---|---|\\n| J016 | empty |\\n| J018, J027 | same |", "- **J016** | empty\\n1. J018 | same\\nj027 | same"]
+for text in forms:
+    assert set(read_answer(text)) == {"J016", "J018", "J027"}, read_answer(text)
+assert read_answer("J016 looks fine to me.") == {}
+"""
+    ok, _, msg = run_step(lab, {"check": check}, code, None, data_root(LABS))
+    assert ok, msg

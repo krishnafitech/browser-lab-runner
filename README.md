@@ -31,10 +31,11 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `headcount-to-cost`: turn a hiring plan into a salary budget. Headcount against FTE, months paid, and a hiring delay.
 - `ai-commentary-check`: an AI assistant writes variance commentary, and you tie every number in the text back to the table.
 - `check-every-claim`: a comment that uses only real numbers and is still wrong. The assistant returns its claims with the text, and each one is checked in its own place in the table.
+- `measure-the-review`: an assistant looks for bad entries in a ledger, and its answer is scored against a key: found, missed and false alarms, next to simple rules.
 
 ## Shared data
 
-All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. `data/company/sales_positions_2027.csv` has the Sales hiring plan for 2027, one row per position. `data/company/ledger_january.csv` is the January 2026 ledger, and `ledger_january_raw.csv` is the same ledger with six bad lines planted in it. It is not real company data.
+All labs use one invented company, Demo Retail Ltd. `data/company/budget_vs_actual.csv` has 12 months, 5 cost centers and 8 accounts, in INR thousand. `src/labrunner/company.py` builds it from a fixed seed, and lists the effects planted in it on purpose. `data/company/sales_positions_2027.csv` has the Sales hiring plan for 2027, one row per position. `data/company/ledger_january.csv` is the January 2026 ledger, and `ledger_january_raw.csv` is the same ledger with six bad lines planted in it. `ledger_january_review.csv` has three more mistakes that simple rules do not look for. It is not real company data.
 
 ```
 labrunner data --out data/company

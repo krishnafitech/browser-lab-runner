@@ -159,11 +159,26 @@ def build_raw_ledger() -> list[dict]:
     return rows
 
 
+def build_review_ledger() -> list[dict]:
+    """The raw ledger with three more mistakes that simple rules do not look for: 7 bad entries in all."""
+    rows = build_raw_ledger()
+
+    def line(entry, account):
+        return next(r for r in rows if r["entry"] == entry and r["account"] == account)
+
+    line("J030", "Utilities")["account"] = "Utilites"          # misspelled account
+    line("J020", "Marketing Programs")["debit"] = 1342         # digits swapped, the Bank line has 1432
+    for r in (line("J047", "Training"), line("J047", "Bank")):
+        r["debit"], r["credit"] = r["credit"], r["debit"]      # debit and credit on the wrong sides
+    return rows
+
+
 def write_ledgers(out_dir: str | Path) -> list[Path]:
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     paths = []
-    for name, rows in (("ledger_january.csv", build_ledger()), ("ledger_january_raw.csv", build_raw_ledger())):
+    for name, rows in (("ledger_january.csv", build_ledger()), ("ledger_january_raw.csv", build_raw_ledger()),
+                       ("ledger_january_review.csv", build_review_ledger())):
         path = out / name
         with path.open("w", newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=LEDGER_COLUMNS, lineterminator="\n")
