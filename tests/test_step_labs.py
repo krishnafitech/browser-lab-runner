@@ -259,3 +259,41 @@ assert len(ledger) == 96 and len(lost) == 94 and profit_of(twice, costs) == 2253
 """
     ok, _, msg = run_step(lab, {"check": check}, code, None, data_root(LABS))
     assert ok, msg
+
+
+def test_claims_lab_reads_answers_in_other_forms():
+    lab = load_lab(LABS, next(e for e in STEP_LABS if e["id"] == "check-every-claim"))
+    step = lab["steps"][4]
+    right, wrong = step["paste"]["solution"], step["paste"]["sample"]
+
+    def problems(answer):
+        ok, _, msg = run_step(lab, {"paste": {"var": "answer"}, "check": "assert not problems_in(answer), problems_in(answer)"},
+                              "", answer, data_root(LABS))
+        return [] if ok else eval(msg)
+
+    # The table in the prompt is the table the code prints.
+    ok, out, _ = run_step(lab, lab["steps"][0], lab["steps"][0]["code"], None, data_root(LABS))
+    assert ok and out.strip() in step["prompt"]
+
+    comment, claims = right.split("CLAIMS\n")
+    rows = claims.strip().splitlines()
+    forms = {
+        "bullets": comment + "**CLAIMS**\n" + "\n".join("- " + r for r in rows),
+        "numbered": comment + "Claims:\n" + "\n".join(f"{i}. {r}" for i, r in enumerate(rows, 1)),
+        "table": comment + "### CLAIMS\n| line | column | number |\n|---|---|---|\n" + "\n".join(f"| {r} |" for r in rows),
+        "long minus": right.replace("-", "\u2212"),
+        "small letters": comment + "CLAIMS\n" + claims.lower(),
+        "no commas": right.replace(",", ""),
+        "code block": comment + "CLAIMS\n```\n" + claims + "\n```",
+    }
+    for name, answer in forms.items():
+        assert problems(answer) == [], name
+
+    assert len(problems(wrong)) == 4
+    # Only the claims are corrected, the text is not.
+    half = wrong.replace("gap | -278\nRevenue", "gap | -322\nRevenue").replace("gap | 600", "gap | -600")
+    assert "claim that is not in the text: 322" in problems(half)
+    assert problems(right.replace("ends 600 below", "ends 600 above")) == ["wrong direction: Revenue is 59,400 and ends 600 above plan."]
+    assert problems(right.replace("2,253", "2,263", 1)) == ["number without a claim: 2,263", "claim that is not in the text: 2,253"]
+    assert problems(right.replace("What is behind the lower cost of IT Software", "The gap is thanks to IT"))[0].startswith("gives a reason")
+    assert problems(comment) != [] and problems("") != []
