@@ -19,6 +19,10 @@ A step lab is one JSON file in `labs/`:
 
 The older one-file labs (`.py`, run top to bottom) still work and open on `web/free-run.html`.
 
+## A benchmark
+
+`benchmarks/budget_errors` tests whether a method can tell a typing error in a budget from a real change. It has the data, the scoring and a table of first results. You can add your own method.
+
 ## The same labs as notebooks
 
 `notebooks/` has every step lab as a Jupyter notebook. Open one in Colab, or download it and run it on your own computer. It loads its data files from this repository and needs no key. `labrunner notebooks labs` makes the files again from `labs/`, so please change a lab there and not in the notebook.
@@ -72,6 +76,7 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `many-tries-one-winner`: the best of many useless rules looks good. Tuning without fooling yourself.
 - `reproduce-a-paper`: Bates and Granger (1969) on combining forecasts, tested on four years of invented revenue.
 - `a-finding-of-my-own`: how many months of errors weights need before they beat a plain average, by simulation.
+- `beat-the-benchmark`: 500 budget lines with 60 typing errors and 100 real changes. Build a method, score it, and compare it with the table in `benchmarks/budget_errors`.
 
 ## Shared data
 

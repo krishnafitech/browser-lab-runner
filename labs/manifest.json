@@ -189,6 +189,10 @@
       "file": "a-finding-of-my-own.json"
     },
     {
+      "id": "beat-the-benchmark",
+      "file": "beat-the-benchmark.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
