@@ -505,3 +505,36 @@ assert sum(r["amount"] for r in load(good)) - sum(r["amount"] for r in load(file
 """
     ok, _, msg = run_step(lab, {}, code, None, data_root(LABS))
     assert ok, msg
+
+
+def test_a_second_run_changes_nothing(tmp_path):
+    from labrunner.company import write_later_files
+
+    fresh = write_later_files(tmp_path)
+    assert {p.name for p in fresh} == {"corrected_2026_10.csv", "broken_2026_12.csv"}
+    for path in fresh:
+        assert path.read_text(encoding="utf-8") == (DATA / "company" / "later" / path.name).read_text(encoding="utf-8")
+    lab = _lab("run-it-again")
+    code = """
+old, new = rows_of(paths["2026-10"]), rows_of(october_corrected)
+assert len(old) == 40 and len(new) == 39 and len(set(old) - set(new)) == 2
+assert sum(to_number(r[3]) for r in old) == sum(to_number(r[3]) for r in new)
+assert [r[3] for r in rows_of(december_broken)].index("n/a") == 19
+assert fingerprint(paths["2026-10"]) != fingerprint(october_corrected)
+"""
+    ok, _, msg = run_step(lab, {}, code, None, data_root(LABS))
+    assert ok, msg
+    # The numbers that the page shows for the three ways.
+    step = lab["steps"][2]
+    ok, _, msg = run_step(lab, step, step["solution"] + """
+assert [load(h) for h in ("keep the old line", "replace the line", "replace the month")] == [(40, 21479), (40, 21489), (39, 21479)]
+""", None, data_root(LABS))
+    assert ok, msg
+    # After the load the table equals the files, line by line.
+    step = lab["steps"][4]
+    ok, _, msg = run_step(lab, step, step["solution"] + """
+table = set(db.execute("SELECT month, cost_center, account, amount FROM costs"))
+assert table == {(m, c, a, to_number(n)) for path in evening.values() for m, c, a, n in rows_of(path)}
+assert run(evening) == []
+""", None, data_root(LABS))
+    assert ok, msg
