@@ -1,0 +1,41 @@
+month,cost_center,account,amount
+2026-03,Sales,Salaries,4158
+2026-03,Sales,Travel,514
+2026-03,Sales,Software,188
+2026-03,Sales,Marketing Programs,151
+2026-03,Sales,Rent,257
+2026-03,Sales,Utilities,60
+2026-03,Sales,Training,83
+2026-03,Sales,Professional Fees,71
+2026-03,Marketing,Salaries,1876
+2026-03,Marketing,Travel,140
+2026-03,Marketing,Software,220
+2026-03,Marketing,Marketing Programs,1467
+2026-03,Marketing,Rent,151
+2026-03,Marketing,Utilities,35
+2026-03,Marketing,Training,60
+2026-03,Marketing,Professional Fees,120
+2026-03,Operations,Salaries,3585
+2026-03,Operations,Travel,162
+2026-03,Operations,Software,142
+2026-03,Operations,Marketing Programs,40
+2026-03,Operations,Rent,515
+2026-03,Operations,Utilities,308
+2026-03,Operations,Training,79
+2026-03,Operations,Professional Fees,60
+2026-03,IT,Salaries,2406
+2026-03,IT,Travel,89
+2026-03,IT,Software,1044
+2026-03,IT,Marketing Programs,20
+2026-03,IT,Rent,179
+2026-03,IT,Utilities,140
+2026-03,IT,Training,111
+2026-03,IT,Professional Fees,211
+2026-03,Finance,Salaries,1701
+2026-03,Finance,Travel,60
+2026-03,Finance,Software,161
+2026-03,Finance,Marketing Programs,10
+2026-03,Finance,Rent,121
+2026-03,Finance,Utilities,30
+2026-03,Finance,Training,51
+2026-03,Finance,Professional Fees,535

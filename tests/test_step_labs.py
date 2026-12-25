@@ -482,3 +482,26 @@ for i in range(6):
     assert verdict(good + "\nEntries corrected | actual | 7") is True
     assert "1 left" in verdict(good.replace("600 below", "600 above"))
     assert "not mentioned" in verdict(good.replace("7 entries", "Some entries"))
+
+
+def test_twelve_files_give_the_actuals_of_the_year(tmp_path):
+    from labrunner.company import write_monthly_files
+
+    fresh = write_monthly_files(tmp_path)
+    assert len(fresh) == 14
+    for path in fresh:
+        assert path.read_text(encoding="utf-8") == (DATA / "company" / "monthly" / path.name).read_text(encoding="utf-8")
+    lab = _lab("twelve-files-one-table")
+    assert {f"company/monthly/{p.name}" for p in fresh} == set(lab["data"])
+    code = """
+good = [p for p in files if "11" not in p[-6:]] + [folder + "sent_again_2026_11.csv"]
+table = {(r["month"], r["cost_center"], r["account"]): r["amount"] for r in load(good)}
+source = {(r["month"], r["cost_center"], r["account"]): int(r["actual"]) for r in read_file("company/budget_vs_actual.csv")}
+assert table == source and len(load(good)) == 480
+assert all(lines_and_total(load(good), m) == control[m] for m in control)
+assert len(files) == 12 and len(load(files)) == 480
+# Without the right file the year is off by 14 only.
+assert sum(r["amount"] for r in load(good)) - sum(r["amount"] for r in load(files)) == 14
+"""
+    ok, _, msg = run_step(lab, {}, code, None, data_root(LABS))
+    assert ok, msg

@@ -1,0 +1,75 @@
+{
+  "id": "twelve-files-one-table",
+  "title": "Twelve files, one table",
+  "track": "Learn and Build",
+  "part": "Data engineering",
+  "topic": "Finance Systems & Data Engineering",
+  "level": "After lab 12",
+  "minutes": 35,
+  "summary": "Load twelve monthly cost files whose form changes during the year, and prove with control totals that nothing is missing and nothing counts twice.",
+  "data": [
+    "company/monthly/costs_2026_01.csv",
+    "company/monthly/costs_2026_02.csv",
+    "company/monthly/costs_2026_03.csv",
+    "company/monthly/costs_2026_04.csv",
+    "company/monthly/costs_2026_05.csv",
+    "company/monthly/costs_2026_06.csv",
+    "company/monthly/costs_2026_07.csv",
+    "company/monthly/costs_2026_08.csv",
+    "company/monthly/costs_2026_09.csv",
+    "company/monthly/costs_2026_10.csv",
+    "company/monthly/costs_2026_11.csv",
+    "company/monthly/costs_2026_12.csv",
+    "company/monthly/sent_again_2026_11.csv",
+    "company/monthly/control_totals.csv"
+  ],
+  "setup": "import csv\nimport glob\n\nfolder = \"company/monthly/\"\nfiles = sorted(glob.glob(folder + \"costs_2026_??.csv\"))\n\n\ndef read_file(path):\n    # Read one file. The first line shows whether the columns are parted by a comma or a semicolon.\n    with open(path, newline=\"\") as f:\n        text = f.read()\n    sep = \";\" if \";\" in text.splitlines()[0] else \",\"\n    return list(csv.DictReader(text.splitlines(), delimiter=sep))\n\n\ndef month_of(path):\n    # costs_2026_03.csv belongs to 2026-03.\n    return path[-11:-4].replace(\"_\", \"-\")\n\n\n# Every column name that a file may use, and the name in the clean table.\nall_names = {\"month\": \"month\", \"period\": \"month\", \"cost_center\": \"cost_center\",\n             \"department\": \"cost_center\", \"account\": \"account\", \"amount\": \"amount\"}\n\n\ndef renamed(paths):\n    # Step 2: one list with the same four column names.\n    return [{all_names[c]: row[c] for c in row} for path in paths for row in read_file(path)]\n\n\ndef with_numbers(rows):\n    # Step 3: the amounts as numbers.\n    return [dict(r, amount=int(r[\"amount\"].replace(\",\", \"\"))) for r in rows]\n\n\ndef load(paths):\n    # Steps 2, 3 and 4 together.\n    return [r for r in with_numbers(renamed(paths)) if r[\"account\"] != \"Total\"]\n\n\n# What the source system says it sent: lines and total for each month.\ncontrol = {r[\"month\"]: (int(r[\"lines\"]), int(r[\"total\"])) for r in read_file(folder + \"control_totals.csv\")}\n\n\ndef lines_and_total(table, month):\n    amounts = [r[\"amount\"] for r in table if r[\"month\"] == month]\n    return len(amounts), sum(amounts)\n",
+  "steps": [
+    {
+      "title": "Look at all files at once",
+      "text": "The folder has one cost file for each month of 2026. `files` is the list of their names. The loop opens each one and prints the month, the number of lines and the first line of the file.\n\nPress Run and look down the list. The names of the columns change in April. The commas become semicolons in September. Two files have one line more than the others.",
+      "code": "for path in files:\n    with open(path) as f:\n        lines = f.read().splitlines()\n    print(month_of(path)[-2:], len(lines) - 1, lines[0])\n"
+    },
+    {
+      "title": "One name for each column",
+      "text": "`read_file` takes care of commas and semicolons. The column names are your work. `names` says how each column of a file is called in the clean table. The cost center is called `department` from April on, and that is in the list already.\n\nPress Run. One column is unknown, so many lines have no month. Add a line to `names` that turns `period` into `month`. Then press Check.",
+      "code": "names = {\n    \"month\": \"month\",\n    \"cost_center\": \"cost_center\",\n    \"department\": \"cost_center\",\n    \"account\": \"account\",\n    \"amount\": \"amount\",\n}\n\ntable, unknown = [], {}\nfor path in files:\n    for row in read_file(path):\n        clean = {}\n        for column in row:\n            if column in names:\n                clean[names[column]] = row[column]\n            else:\n                unknown[column] = unknown.get(column, 0) + 1\n        table.append(clean)\n\nprint(\"Lines:\", len(table))\nprint(\"Lines without a month:\", sum(\"month\" not in r for r in table))\nprint(\"Unknown columns:\", unknown or \"none\")\n",
+      "check": "assert \"period\" not in unknown, \"Not yet. Add a line for period, with a comma at the end.\"\nassert all(r.get(\"month\", \"\").startswith(\"2026-\") for r in table), \"Every line should have a month now. The new line is: \\\"period\\\": \\\"month\\\",\"\nassert len(table) == 482, \"The number of lines changed. Reset step helps.\"\n",
+      "hint": "\"period\": \"month\",",
+      "solution": "names = {\n    \"month\": \"month\",\n    \"cost_center\": \"cost_center\",\n    \"department\": \"cost_center\",\n    \"account\": \"account\",\n    \"amount\": \"amount\",\n    \"period\": \"month\",\n}\n\ntable, unknown = [], {}\nfor path in files:\n    for row in read_file(path):\n        clean = {}\n        for column in row:\n            if column in names:\n                clean[names[column]] = row[column]\n            else:\n                unknown[column] = unknown.get(column, 0) + 1\n        table.append(clean)\n\nprint(\"Lines:\", len(table))\nprint(\"Lines without a month:\", sum(\"month\" not in r for r in table))\nprint(\"Unknown columns:\", unknown or \"none\")\n"
+    },
+    {
+      "title": "Amounts that are text",
+      "text": "From July on, large amounts have a comma: 4,170. Python does not read this as a number. The code puts such lines aside in `bad` and goes on, so nothing is lost without a word.\n\nPress Run and see how many lines are not read. In `to_number`, take the comma out before `int` reads the text: replace `text` between the brackets with `text.replace(\",\", \"\")`. Then press Check.",
+      "code": "def to_number(text):\n    return int(text)\n\ntable, bad = [], []\nfor r in renamed(files):\n    try:\n        table.append(dict(r, amount=to_number(r[\"amount\"])))\n    except ValueError:\n        bad.append(r)\n\nprint(\"Read:\", len(table))\nprint(\"Not read:\", len(bad))\nfor r in bad[:3]:\n    print(\" \", r[\"month\"], r[\"account\"], r[\"amount\"])\n",
+      "check": "assert len(bad) != 42, \"Not yet. 42 lines are still not read. Write int(text.replace(\\\",\\\", \\\"\\\"))\"\nassert not bad and len(table) == 482, \"Some lines are not read. Look at the amounts in the list.\"\nassert to_number(\"4,170\") == 4170, \"4,170 should become 4170. Replace the comma with nothing, two quotes without a space.\"\n",
+      "hint": "return int(text.replace(\",\", \"\"))",
+      "solution": "def to_number(text):\n    return int(text.replace(\",\", \"\"))\n\ntable, bad = [], []\nfor r in renamed(files):\n    try:\n        table.append(dict(r, amount=to_number(r[\"amount\"])))\n    except ValueError:\n        bad.append(r)\n\nprint(\"Read:\", len(table))\nprint(\"Not read:\", len(bad))\nfor r in bad[:3]:\n    print(\" \", r[\"month\"], r[\"account\"], r[\"amount\"])\n"
+    },
+    {
+      "title": "A total is not a cost",
+      "text": "May and June have 41 lines. The last one is a line with the total of the file. Somebody added it for people who read the file. In a table it counts every cost of the month a second time.\n\nPress Run and compare May with April. Then keep only the lines whose account is not Total: write `if r[\"account\"] != \"Total\"` in front of the closing bracket. Then press Check.",
+      "code": "rows = with_numbers(renamed(files))\n\ntable = [r for r in rows]\n\nfor month in [\"2026-04\", \"2026-05\", \"2026-06\", \"2026-07\"]:\n    lines, total = lines_and_total(table, month)\n    print(month, f\"{lines:>4}{total:>9,}\")\nprint()\nprint(\"Lines:\", len(table))\nprint(\"12 files x 40 lines:\", 12 * 40)\n",
+      "check": "assert len(table) != 482, \"Not yet. The two total lines are still in the table.\"\nassert len(table) == 480 and lines_and_total(table, \"2026-05\") == (40, 21334), \"Only the two lines with the account Total should go. Total has a capital T.\"\n",
+      "hint": "table = [r for r in rows if r[\"account\"] != \"Total\"]",
+      "solution": "rows = with_numbers(renamed(files))\n\ntable = [r for r in rows if r[\"account\"] != \"Total\"]\n\nfor month in [\"2026-04\", \"2026-05\", \"2026-06\", \"2026-07\"]:\n    lines, total = lines_and_total(table, month)\n    print(month, f\"{lines:>4}{total:>9,}\")\nprint()\nprint(\"Lines:\", len(table))\nprint(\"12 files x 40 lines:\", 12 * 40)\n"
+    },
+    {
+      "title": "480 lines, and still wrong",
+      "text": "12 files with 40 lines are 480 lines, and the table has 480. It looks complete. The source system also sent a small file that says how many lines and which total each month has. That is a control total.\n\nNow `ok` is always `True`. Each month in `control` has two numbers, the lines and the total, and `here` has the same two for the table. Replace `True` with `here == control[month]`. Then press Check.",
+      "code": "table = load(files)\n\nwrong = []\nfor month in control:\n    here = lines_and_total(table, month)\n    ok = True\n    if not ok:\n        wrong.append(month)\n    mark = \"ok\" if ok else \"WRONG\"\n    print(month, f\"{here[0]:>4}{here[1]:>8,}{control[month][1]:>8,}\", mark)\n\nprint()\nprint(\"Months that differ:\", len(wrong))\n",
+      "check": "assert wrong, \"Not yet. Compare the two: here == control[month]\"\nassert wrong == [\"2026-10\", \"2026-11\"], \"Two months should differ, October and November.\"\n",
+      "hint": "ok = here == control[month]",
+      "solution": "table = load(files)\n\nwrong = []\nfor month in control:\n    here = lines_and_total(table, month)\n    ok = here == control[month]\n    if not ok:\n        wrong.append(month)\n    mark = \"ok\" if ok else \"WRONG\"\n    print(month, f\"{here[0]:>4}{here[1]:>8,}{control[month][1]:>8,}\", mark)\n\nprint()\nprint(\"Months that differ:\", len(wrong))\n"
+    },
+    {
+      "title": "Take the right file",
+      "text": "October is in the table twice and November is not in it. The file with the name of November holds October. Somebody exported the wrong month, and the source system has sent the right file: `sent_again_2026_11.csv`.\n\nThe old file stays in the folder. `instead` says which file to take in its place. Write `\"2026-11\": folder + \"sent_again_2026_11.csv\"` between the curly brackets. Then press Check.",
+      "code": "instead = {}\n\npaths = [instead.get(month_of(p), p) for p in files]\n\nfor p in paths:\n    months = {r[\"month\"] for r in load([p])}\n    if months != {month_of(p)}:\n        print(\"Look at:\", p.split(\"/\")[-1], \"holds\", *months)\n\ntable = load(paths)\nwrong = [m for m in control if lines_and_total(table, m) != control[m]]\n\nprint(\"Lines:\", len(table))\nprint(\"Total:\", f\"{sum(r['amount'] for r in table):,}\")\nprint(\"Months that differ:\", \" \".join(wrong) or \"none\")\n",
+      "check": "assert wrong != [\"2026-10\", \"2026-11\"], \"Not yet. instead is still empty.\"\nassert not wrong and len(table) == 480, \"The table still differs from the control totals. Look at the month and the file name.\"\nassert sum(r[\"amount\"] for r in table) == 256158, \"The year should give 256,158.\"\n",
+      "hint": "instead = {\"2026-11\": folder + \"sent_again_2026_11.csv\"}",
+      "solution": "instead = {\"2026-11\": folder + \"sent_again_2026_11.csv\"}\n\npaths = [instead.get(month_of(p), p) for p in files]\n\nfor p in paths:\n    months = {r[\"month\"] for r in load([p])}\n    if months != {month_of(p)}:\n        print(\"Look at:\", p.split(\"/\")[-1], \"holds\", *months)\n\ntable = load(paths)\nwrong = [m for m in control if lines_and_total(table, m) != control[m]]\n\nprint(\"Lines:\", len(table))\nprint(\"Total:\", f\"{sum(r['amount'] for r in table):,}\")\nprint(\"Months that differ:\", \" \".join(wrong) or \"none\")\n"
+    }
+  ],
+  "finish": "Twelve files are one table: 480 lines, four columns, 256,158 in total, and every month agrees with the source. No step gave an error for the November file. The names were right, the amounts were right, and even the number of lines was right. The total of the year was off by 14. Only the control total for each month saw it."
+}

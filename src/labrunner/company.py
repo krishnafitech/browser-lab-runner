@@ -240,3 +240,44 @@ def write_invoices(out_dir: str | Path) -> Path:
     path = out / "invoices_january.txt"
     path.write_text(INVOICES, encoding="utf-8", newline="\n")
     return path
+
+
+# Twelve monthly cost exports. The numbers are the actuals of build(). The form changes during the year, on
+# purpose: column names from April, thousands with a comma from July, semicolons from September, a line with
+# the total in May and June, and a November file that holds October again. The right November file came later.
+def monthly_files() -> dict[str, str]:
+    """File name and content of the twelve exports, the file sent again and the control totals."""
+    rows = build()
+
+    def export(month: int, form: int) -> str:
+        lines = [(r["month"], r["cost_center"], r["account"], r["actual"]) for r in rows if r["month"] == f"{YEAR}-{month:02d}"]
+        if form in (5, 6):
+            lines.append((f"{YEAR}-{month:02d}", "", "Total", sum(line[3] for line in lines)))
+        head = ["month", "cost_center", "account", "amount"] if form < 4 else ["period", "department", "account", "amount"]
+        sep = "," if form < 9 else ";"
+        text = [sep.join(head)]
+        for period, center, account, amount in lines:
+            shown = str(amount)
+            if form >= 7 and amount >= 1000:
+                shown = f"{amount:,}" if sep == ";" else f'"{amount:,}"'
+            text.append(sep.join([period, center, account, shown]))
+        return "\n".join(text) + "\n"
+
+    files = {f"costs_{YEAR}_{m:02d}.csv": export(10 if m == 11 else m, m) for m in range(1, 13)}
+    files[f"sent_again_{YEAR}_11.csv"] = export(11, 11)
+    control = ["month,lines,total"]
+    for m in range(1, 13):
+        amounts = [r["actual"] for r in rows if r["month"] == f"{YEAR}-{m:02d}"]
+        control.append(f"{YEAR}-{m:02d},{len(amounts)},{sum(amounts)}")
+    files["control_totals.csv"] = "\n".join(control) + "\n"
+    return files
+
+
+def write_monthly_files(out_dir: str | Path) -> list[Path]:
+    out = Path(out_dir) / "monthly"
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, text in monthly_files().items():
+        (out / name).write_text(text, encoding="utf-8", newline="\n")
+        paths.append(out / name)
+    return paths
