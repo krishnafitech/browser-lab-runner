@@ -132,3 +132,13 @@ def test_headcount_lab_numbers(tmp_path):
     assert len(december) == 46 and sum(r["fte"] for r in december) == 44
     assert cost(0) == 53445 and cost(2) == 52185 and 46 * 105 * 12 == 57960
     assert round((57960 - 53445) / 53445 * 100, 1) == 8.4
+
+
+def test_first_lesson_numbers():
+    from labrunner.company import BASE
+
+    costs = [sum(BASE[cc]) for cc in COST_CENTERS]
+    assert costs == [5530, 4075, 4910, 4400, 2510] and sum(costs) == 21425
+    plan, test = 60000 - 36000 - 21425, 60000 - 36000 * 1.05 - 21425
+    assert plan == 2575 and round(test) == 775
+    assert round(plan / 60000 * 100, 1) == 4.3 and round((plan - test) / plan * 100) == 70

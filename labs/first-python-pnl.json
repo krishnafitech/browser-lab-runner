@@ -1,0 +1,50 @@
+{
+  "id": "first-python-pnl",
+  "title": "Your first Python: a one-month P&L",
+  "track": "Learn and Build",
+  "part": "Python for finance",
+  "topic": "Accounting & Financial Reporting",
+  "level": "Never coded before",
+  "minutes": 25,
+  "summary": "Start from zero. Give names to numbers, calculate, add up a list and write one small function. At the end you have a one-month P&L and a what-if test.",
+  "steps": [
+    {
+      "title": "Give names to numbers",
+      "text": "The first two lines store numbers under names. The last two lines show them. The amounts are one month of an invented retail company, in INR thousand.\n\nPress Run. Then change 60000 to another number and press Run again. Nothing can break, and Reset step brings the first version back.",
+      "code": "revenue = 60000\ncost_of_goods = 36000\n\nprint(\"Revenue:\", revenue)\nprint(\"Cost of goods sold:\", cost_of_goods)\n"
+    },
+    {
+      "title": "Calculate gross profit",
+      "text": "Gross profit is revenue minus cost of goods sold. Use the names, not the numbers, so the result follows when a number changes.\n\nReplace the `0`. Then press Check.",
+      "code": "revenue = 60000\ncost_of_goods = 36000\n\ngross_profit = 0\nprint(\"Gross profit:\", gross_profit)\n",
+      "check": "assert gross_profit == revenue - cost_of_goods and gross_profit != 0, \"Not yet. Gross profit is revenue minus cost_of_goods.\"\n",
+      "hint": "Change the line to: gross_profit = revenue - cost_of_goods",
+      "solution": "revenue = 60000\ncost_of_goods = 36000\n\ngross_profit = revenue - cost_of_goods\nprint(\"Gross profit:\", gross_profit)\n"
+    },
+    {
+      "title": "Add up a list of costs",
+      "text": "Square brackets hold a list. This one has the monthly operating costs of five cost centers: Sales, Marketing, Operations, IT and Finance. `sum(costs)` adds the whole list.\n\nReplace the first `0` with the sum of the list. Replace the second `0` with gross profit minus operating costs. Then press Check.",
+      "code": "gross_profit = 60000 - 36000\ncosts = [5530, 4075, 4910, 4400, 2510]\n\noperating_costs = 0\noperating_profit = 0\n\nprint(\"Operating costs:\", operating_costs)\nprint(\"Operating profit:\", operating_profit)\n",
+      "check": "assert operating_costs == 21425, \"Not yet. operating_costs should be sum(costs).\"\nassert operating_profit == 2575, \"The costs are right. Operating profit is gross_profit minus operating_costs.\"\n",
+      "hint": "operating_costs = sum(costs) and operating_profit = gross_profit - operating_costs",
+      "solution": "gross_profit = 60000 - 36000\ncosts = [5530, 4075, 4910, 4400, 2510]\n\noperating_costs = sum(costs)\noperating_profit = gross_profit - operating_costs\n\nprint(\"Operating costs:\", operating_costs)\nprint(\"Operating profit:\", operating_profit)\n"
+    },
+    {
+      "title": "Turn the profit into a margin",
+      "text": "The operating margin is operating profit divided by revenue, times 100. Python shows many decimals, so `round(margin, 1)` keeps one.\n\nReplace the `0` with the formula. Then press Check.",
+      "code": "revenue = 60000\noperating_profit = 2575\n\nmargin = 0\nprint(\"Operating margin:\", round(margin, 1), \"percent\")\n",
+      "check": "assert round(margin, 1) == 4.3, \"Not yet. Divide operating_profit by revenue, then multiply by 100.\"\n",
+      "hint": "Change the line to: margin = operating_profit / revenue * 100",
+      "solution": "revenue = 60000\noperating_profit = 2575\n\nmargin = operating_profit / revenue * 100\nprint(\"Operating margin:\", round(margin, 1), \"percent\")\n"
+    },
+    {
+      "title": "Write it once, use it twice",
+      "text": "A function is a calculation with a name. This one takes three numbers and returns the operating profit. The code calls it twice: once for the plan and once for a test.\n\nTest what happens when cost of goods sold goes up by 5 percent. In the `test` line, change `36000` to `36000 * 1.05`. Then press Check.",
+      "code": "def operating_profit(revenue, cost_of_goods, operating_costs):\n    gross_profit = revenue - cost_of_goods\n    return gross_profit - operating_costs\n\nplan = operating_profit(60000, 36000, 21425)\ntest = operating_profit(60000, 36000, 21425)\n\nprint(\"Plan:\", round(plan))\nprint(\"Test:\", round(test))\nprint(\"Change:\", round(test - plan))\n",
+      "check": "assert round(plan) == 2575, \"Keep the plan line as it was.\"\nassert round(test) == 775, \"Not yet. Only the second number in the test line changes: 36000 * 1.05.\"\n",
+      "hint": "test = operating_profit(60000, 36000 * 1.05, 21425)",
+      "solution": "def operating_profit(revenue, cost_of_goods, operating_costs):\n    gross_profit = revenue - cost_of_goods\n    return gross_profit - operating_costs\n\nplan = operating_profit(60000, 36000, 21425)\ntest = operating_profit(60000, 36000 * 1.05, 21425)\n\nprint(\"Plan:\", round(plan))\nprint(\"Test:\", round(test))\nprint(\"Change:\", round(test - plan))\n"
+    }
+  ],
+  "finish": "You built a one-month P&L: gross profit 24,000, operating profit 2,575, margin 4.3 percent. Then you tested one change. Cost of goods sold goes up 5 percent and operating profit falls from 2,575 to 775, which is 70 percent less. A thin margin does that, and now you can test it for any number."
+}
