@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install
-        run: python -m pip install -e . pytest numpy
+        run: python -m pip install -e ".[worksheets]" pytest numpy
       - name: Test
         run: pytest -q
       - name: Demo

@@ -7,6 +7,7 @@ import sys
 from .company import write_claims_and_balance, write_csv, write_daily_costs, write_forecast_data, write_invoices, write_language_data, write_later_files, write_ledgers, write_meaning_data, write_monthly_files, write_new_names, write_pipeline_files, write_positions
 from .labs import check_labs, data_root, is_step_lab, load_lab, load_manifest, run_lab, run_step
 from .notebooks import write_notebooks
+from .worksheets import write_worksheets
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -22,6 +23,9 @@ def main(argv: list[str] | None = None) -> int:
     n = sub.add_parser("notebooks", help="write every step lab as a Jupyter notebook")
     n.add_argument("labs_dir")
     n.add_argument("--out", default="notebooks")
+    w = sub.add_parser("worksheets", help="write the Excel worksheets (needs openpyxl and LibreOffice)")
+    w.add_argument("--data", default="data/company")
+    w.add_argument("--out", default="worksheets")
     a = p.parse_args(argv)
     if a.cmd == "data":
         print(write_csv(a.out))
@@ -32,6 +36,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "notebooks":
         print(len(write_notebooks(a.labs_dir, a.out)), "notebooks written")
+        return 0
+    if a.cmd == "worksheets":
+        for path in write_worksheets(a.out, a.data):
+            print(path)
         return 0
     labs = load_manifest(a.labs_dir)
 

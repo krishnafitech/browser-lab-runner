@@ -23,6 +23,8 @@ labrunner notebooks labs
 pytest -q
 ```
 
+   If the lab has a file in `worksheets/` and its data changed, run `labrunner worksheets` too. It needs `pip install -e ".[worksheets]"` and LibreOffice.
+
 5. Send a pull request. Say what the lab builds and how you checked the numbers.
 
 ## What makes a good lab
