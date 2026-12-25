@@ -52,6 +52,9 @@ The older one-file labs (`.py`, run top to bottom) still work and open on `web/f
 - `measure-the-prompt`: two prompts for variance comments are scored with the same checks, and a plain sentence replaces a comment that fails.
 - `an-agent-is-a-loop`: a model, three tools and a loop with a memory, a list of allowed tools and a stop. In the last step an assistant writes the calls.
 - `agent-that-investigates`: an agent looks at every cost line and month, is scored against a key of seven planted changes, and every sentence of its report has to name its evidence.
+- `regression-without-a-library`: the equations of a regression, elimination, three ways to go wrong, and a standard error. The first lab for people who write code.
+- `grow-a-decision-tree`: find the best cut, repeat it, stop in time, print the rules, and compare with a regression.
+- `many-small-trees`: a random forest and a boosted model from one small tree, with several seeds.
 
 ## Shared data
 

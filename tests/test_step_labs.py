@@ -727,3 +727,29 @@ assert [len({name(f) for f in investigate(p)} & key) for p in (1, 3, 5, 10)] == 
     assert "reason" in verdict(good.replace("in March.", "in March because of the audit."))
     assert "E7" in verdict("\n".join(good.splitlines()[:6]))
     assert "unknown evidence" in verdict(good + "\nRent is on plan. [E9]")
+
+
+def test_regression_from_scratch_agrees_with_random_systems():
+    _runs("regression-without-a-library", 0, """
+import random
+dice = random.Random(3)
+for _ in range(100):
+    n = dice.randint(1, 8)
+    a = [[dice.gauss(0, 1) for _ in range(n)] for _ in range(n)]
+    want = [dice.gauss(0, 1) for _ in range(n)]
+    got = solve(a, [times(want, row) for row in a])
+    assert max(abs(g - w) for g, w in zip(got, want)) < 1e-5
+assert solve([[1.0, 2.0], [2.0, 4.0]], [1.0, 2.0]) is None
+""")
+
+
+def test_tree_costs_on_the_pages_hold():
+    _runs("grow-a-decision-tree", 0, """
+got = {n: (leaves(t), cost(lambda r: ask(t, r) > LIMIT, past), cost(lambda r: ask(t, r) > LIMIT, check_set))
+       for n in (1, 10, 40) for t in [grow(past, 8, n)]}
+assert got == {1: (52, 180, 210), 10: (25, 219, 148), 40: (8, 308, 168)}, got
+""")
+    _runs("many-small-trees", 5, """
+assert (min(forests), max(forests)) == (99, 126)
+assert cost(lambda r: chance_after(many, r) > LIMIT, final) == cost(lambda r: chance(r) > 0.12, final) == 112
+""")

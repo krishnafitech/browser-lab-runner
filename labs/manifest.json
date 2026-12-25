@@ -129,6 +129,18 @@
       "file": "agent-that-investigates.json"
     },
     {
+      "id": "regression-without-a-library",
+      "file": "regression-without-a-library.json"
+    },
+    {
+      "id": "grow-a-decision-tree",
+      "file": "grow-a-decision-tree.json"
+    },
+    {
+      "id": "many-small-trees",
+      "file": "many-small-trees.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
