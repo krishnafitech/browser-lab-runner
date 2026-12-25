@@ -1,0 +1,54 @@
+{
+  "id": "ledger-to-pnl",
+  "title": "Turn the ledger into a P&L",
+  "track": "Learn and Build",
+  "part": "Python for finance",
+  "topic": "Accounting & Financial Reporting",
+  "level": "After lesson 2",
+  "minutes": 30,
+  "summary": "Add up 96 ledger lines by account, build the January P&L, and find the account that the report forgot.",
+  "data": [
+    "company/ledger_january.csv"
+  ],
+  "setup": "import csv\n\n\ndef show(name, amount):\n    print(f\"{name:<22}{amount:>10,.0f}\")\n\n\nwith open(\"company/ledger_january.csv\", newline=\"\") as f:\n    rows = list(csv.DictReader(f))\n",
+  "steps": [
+    {
+      "title": "Look at the corrected file",
+      "text": "This is the ledger after the owner has corrected it. The setup code stores it in `rows`, as in lesson 2.\n\nPress Run. Compare the two lines of J001 and the two lines of J002. Which accounts have the amount under debit, and which under credit?",
+      "code": "print(\"Lines in the file:\", len(rows))\n\nfor row in rows[:4]:\n    print(row[\"entry\"], row[\"account\"], \"| debit\", row[\"debit\"], \"| credit\", row[\"credit\"])\n"
+    },
+    {
+      "title": "Add up one account",
+      "text": "`total` starts at 0. Each line of the account adds its debit to it. `float` turns the text into a number.\n\nThe code adds up Salaries. Change it to add up `Travel`. Then press Check.",
+      "code": "total = 0\nfor row in rows:\n    if row[\"account\"] == \"Salaries\":\n        total = total + float(row[\"debit\"])\n\nprint(\"Total:\", total)\n",
+      "check": "assert total == 965, \"Not yet. Change Salaries to Travel, and keep the quotes and the capital letter.\"\n",
+      "hint": "if row[\"account\"] == \"Travel\":",
+      "solution": "total = 0\nfor row in rows:\n    if row[\"account\"] == \"Travel\":\n        total = total + float(row[\"debit\"])\n\nprint(\"Total:\", total)\n"
+    },
+    {
+      "title": "Add up every account at once",
+      "text": "`totals` keeps one total for each account name. `totals.get(account, 0)` reads the total so far, or 0 the first time an account comes up.\n\nThe code adds only the debit, so Revenue shows 0. Change the `amount` line to debit minus credit. Then press Check.",
+      "code": "totals = {}\nfor row in rows:\n    account = row[\"account\"]\n    amount = float(row[\"debit\"])\n    totals[account] = totals.get(account, 0) + amount\n\nfor account in totals:\n    show(account, totals[account])\nshow(\"All accounts\", sum(totals.values()))\n",
+      "check": "assert totals[\"Revenue\"] != 0, \"Not yet. Revenue is still 0, because its amounts are under credit. Subtract the credit.\"\nassert totals[\"Revenue\"] == -59400 and sum(totals.values()) == 0, \"Use debit minus credit, in this order.\"\n",
+      "hint": "amount = float(row[\"debit\"]) - float(row[\"credit\"])",
+      "solution": "totals = {}\nfor row in rows:\n    account = row[\"account\"]\n    amount = float(row[\"debit\"]) - float(row[\"credit\"])\n    totals[account] = totals.get(account, 0) + amount\n\nfor account in totals:\n    show(account, totals[account])\nshow(\"All accounts\", sum(totals.values()))\n"
+    },
+    {
+      "title": "Build the P&L",
+      "text": "Now the totals go into a report. `costs` is a list of the operating cost accounts, typed by hand.\n\nPress Run first. Revenue is negative, because it is a credit. A P&L shows it as a positive number. Put a minus sign in front of `totals[\"Revenue\"]`. Then press Check.",
+      "code": "totals = {}\nfor row in rows:\n    account = row[\"account\"]\n    amount = float(row[\"debit\"]) - float(row[\"credit\"])\n    totals[account] = totals.get(account, 0) + amount\n\ncosts = [\"Salaries\", \"Travel\", \"Software\", \"Marketing Programs\",\n         \"Rent\", \"Utilities\", \"Training\"]\n\nrevenue = totals[\"Revenue\"]\ncost_of_goods = totals[\"Cost of Goods Sold\"]\ngross_profit = revenue - cost_of_goods\noperating_costs = 0\nfor account in costs:\n    operating_costs = operating_costs + totals[account]\noperating_profit = gross_profit - operating_costs\n\nshow(\"Revenue\", revenue)\nshow(\"Cost of goods sold\", cost_of_goods)\nshow(\"Gross profit\", gross_profit)\nshow(\"Operating costs\", operating_costs)\nshow(\"Operating profit\", operating_profit)\n",
+      "check": "assert revenue == 59400, \"Not yet. Write a minus sign directly before totals, in the revenue line.\"\nassert operating_profit == 3092, \"Revenue is right. Put the other lines back as they were. Reset step helps.\"\n",
+      "hint": "revenue = -totals[\"Revenue\"]",
+      "solution": "totals = {}\nfor row in rows:\n    account = row[\"account\"]\n    amount = float(row[\"debit\"]) - float(row[\"credit\"])\n    totals[account] = totals.get(account, 0) + amount\n\ncosts = [\"Salaries\", \"Travel\", \"Software\", \"Marketing Programs\",\n         \"Rent\", \"Utilities\", \"Training\"]\n\nrevenue = -totals[\"Revenue\"]\ncost_of_goods = totals[\"Cost of Goods Sold\"]\ngross_profit = revenue - cost_of_goods\noperating_costs = 0\nfor account in costs:\n    operating_costs = operating_costs + totals[account]\noperating_profit = gross_profit - operating_costs\n\nshow(\"Revenue\", revenue)\nshow(\"Cost of goods sold\", cost_of_goods)\nshow(\"Gross profit\", gross_profit)\nshow(\"Operating costs\", operating_costs)\nshow(\"Operating profit\", operating_profit)\n"
+    },
+    {
+      "title": "Find what the report forgot",
+      "text": "The profit of 3,092 looks fine, but it is wrong. The list of costs was typed by hand, and one account is not in it.\n\nThe last part of the code goes through every account of the ledger and names the ones that the report does not use. Press Run, read the name, and add it to the `costs` list. Then press Check.",
+      "code": "totals = {}\nfor row in rows:\n    account = row[\"account\"]\n    amount = float(row[\"debit\"]) - float(row[\"credit\"])\n    totals[account] = totals.get(account, 0) + amount\n\ncosts = [\"Salaries\", \"Travel\", \"Software\", \"Marketing Programs\",\n         \"Rent\", \"Utilities\", \"Training\"]\n\nrevenue = -totals[\"Revenue\"]\ncost_of_goods = totals[\"Cost of Goods Sold\"]\ngross_profit = revenue - cost_of_goods\noperating_costs = 0\nfor account in costs:\n    operating_costs = operating_costs + totals[account]\noperating_profit = gross_profit - operating_costs\n\nshow(\"Revenue\", revenue)\nshow(\"Cost of goods sold\", cost_of_goods)\nshow(\"Gross profit\", gross_profit)\nshow(\"Operating costs\", operating_costs)\nshow(\"Operating profit\", operating_profit)\n\nused = [\"Revenue\", \"Cost of Goods Sold\"] + costs\nbalance_sheet = [\"Bank\", \"Inventory\"]\nmissing = []\nfor account in totals:\n    if account not in used and account not in balance_sheet:\n        missing.append(account)\n        show(\"NOT IN THE REPORT: \" + account, totals[account])\nprint(\"Accounts missing:\", len(missing))\n",
+      "check": "assert len(missing) == 0, \"Not yet. Add this name to the costs list, in quotes, with a comma before it: \" + missing[0]\nassert operating_profit == 2253, \"No account is missing, but the profit is not right. Each account must be in the list once.\"\n",
+      "hint": "\"Rent\", \"Utilities\", \"Training\", \"Professional Fees\"]",
+      "solution": "totals = {}\nfor row in rows:\n    account = row[\"account\"]\n    amount = float(row[\"debit\"]) - float(row[\"credit\"])\n    totals[account] = totals.get(account, 0) + amount\n\ncosts = [\"Salaries\", \"Travel\", \"Software\", \"Marketing Programs\",\n         \"Rent\", \"Utilities\", \"Training\", \"Professional Fees\"]\n\nrevenue = -totals[\"Revenue\"]\ncost_of_goods = totals[\"Cost of Goods Sold\"]\ngross_profit = revenue - cost_of_goods\noperating_costs = 0\nfor account in costs:\n    operating_costs = operating_costs + totals[account]\noperating_profit = gross_profit - operating_costs\n\nshow(\"Revenue\", revenue)\nshow(\"Cost of goods sold\", cost_of_goods)\nshow(\"Gross profit\", gross_profit)\nshow(\"Operating costs\", operating_costs)\nshow(\"Operating profit\", operating_profit)\n\nused = [\"Revenue\", \"Cost of Goods Sold\"] + costs\nbalance_sheet = [\"Bank\", \"Inventory\"]\nmissing = []\nfor account in totals:\n    if account not in used and account not in balance_sheet:\n        missing.append(account)\n        show(\"NOT IN THE REPORT: \" + account, totals[account])\nprint(\"Accounts missing:\", len(missing))\n"
+    }
+  ],
+  "finish": "96 ledger lines became a P&L: revenue 59,400, gross profit 23,400, operating costs 21,147, operating profit 2,253. The first version showed 3,092, because Professional Fees of 839 was not in the list. Python gave no error. The check for missing accounts found it, and that check stays in the code for next month."
+}
