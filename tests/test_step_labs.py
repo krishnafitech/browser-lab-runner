@@ -566,3 +566,27 @@ assert db.execute("SELECT MIN(p), MAX(p) FROM (SELECT SUM(percent) p FROM split 
 """
     ok, _, msg = run_step(lab, step, code, None, data_root(LABS))
     assert ok, msg
+
+
+def test_pipeline_holds_the_bad_files_and_ends_at_the_actuals(tmp_path):
+    from labrunner.company import write_pipeline_files
+
+    fresh = write_pipeline_files(tmp_path)
+    for path in fresh:
+        assert path.read_text(encoding="utf-8") == (DATA / "company" / "pipeline" / path.name).read_text(encoding="utf-8")
+    lab = _lab("files-to-report-table")
+    # Each bad file is found by one check only, or by the month check first.
+    ok, _, msg = run_step(lab, {}, """
+rows = {m: read_rows(first_day[m]) for m in months}
+assert [m for m in months if right_month(m, rows[m])] == ["2026-11"]
+assert [m for m in months if is_complete(m, rows[m])] == ["2026-05", "2026-11"]
+assert [m for m in months if known_names(m, rows[m])] == ["2026-08"]
+assert all(not first_problem(m, read_rows(second_day[m])) for m in months if m != "2026-08")
+""", None, data_root(LABS))
+    assert ok, msg
+    step = lab["steps"][3]
+    ok, _, msg = run_step(lab, step, step["solution"] + """
+table = {(m, c, a): n for m, c, a, n in db.execute("SELECT month, cost_center, account, SUM(amount) FROM costs GROUP BY 1, 2, 3")}
+assert table == {(r["month"], r["cost_center"], r["account"]): int(r["actual"]) for r in table_of("company/budget_vs_actual.csv")}
+""", None, data_root(LABS))
+    assert ok, msg

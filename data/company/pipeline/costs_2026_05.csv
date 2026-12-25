@@ -1,0 +1,26 @@
+period,department,account,amount
+2026-05,Sales,Salaries,4246
+2026-05,Sales,Travel,523
+2026-05,Sales,Software,190
+2026-05,Sales,Marketing Programs,149
+2026-05,Sales,Rent,257
+2026-05,Sales,Utilities,60
+2026-05,Sales,Training,83
+2026-05,Sales,Professional Fees,71
+2026-05,Marketing,Salaries,1890
+2026-05,Marketing,Travel,139
+2026-05,Marketing,Software,222
+2026-05,Marketing,Marketing Programs,1471
+2026-05,Marketing,Rent,152
+2026-05,Marketing,Utilities,35
+2026-05,Marketing,Training,61
+2026-05,Marketing,Professional Fees,121
+2026-05,Operations,Salaries,3570
+2026-05,Operations,Travel,160
+2026-05,Operations,Software,139
+2026-05,Operations,Marketing Programs,39
+2026-05,Operations,Rent,513
+2026-05,Operations,Utilities,345
+2026-05,Operations,Training,79
+2026-05,Operations,Professional Fees,60
+2026-05,IT,Salaries,2433

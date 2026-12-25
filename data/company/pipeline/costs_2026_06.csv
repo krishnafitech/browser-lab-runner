@@ -1,0 +1,42 @@
+period,department,account,amount
+2026-06,Sales,Salaries,4148
+2026-06,Sales,Travel,705
+2026-06,Sales,Software,193
+2026-06,Sales,Marketing Programs,151
+2026-06,Sales,Rent,262
+2026-06,Sales,Utilities,60
+2026-06,Sales,Training,82
+2026-06,Sales,Professional Fees,71
+2026-06,Marketing,Salaries,1890
+2026-06,Marketing,Travel,141
+2026-06,Marketing,Software,223
+2026-06,Marketing,Marketing Programs,1445
+2026-06,Marketing,Rent,150
+2026-06,Marketing,Utilities,35
+2026-06,Marketing,Training,60
+2026-06,Marketing,Professional Fees,119
+2026-06,Operations,Salaries,3560
+2026-06,Operations,Travel,158
+2026-06,Operations,Software,142
+2026-06,Operations,Marketing Programs,40
+2026-06,Operations,Rent,514
+2026-06,Operations,Utilities,350
+2026-06,Operations,Training,81
+2026-06,Operations,Professional Fees,60
+2026-06,IT,Salaries,2389
+2026-06,IT,Travel,90
+2026-06,IT,Software,1049
+2026-06,IT,Marketing Programs,20
+2026-06,IT,Rent,183
+2026-06,IT,Utilities,141
+2026-06,IT,Training,110
+2026-06,IT,Professional Fees,213
+2026-06,Finance,Salaries,1697
+2026-06,Finance,Travel,61
+2026-06,Finance,Software,162
+2026-06,Finance,Marketing Programs,10
+2026-06,Finance,Rent,119
+2026-06,Finance,Utilities,30
+2026-06,Finance,Training,50
+2026-06,Finance,Professional Fees,381
+2026-06,,Total,21345

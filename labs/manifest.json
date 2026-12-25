@@ -77,6 +77,10 @@
       "file": "when-names-change.json"
     },
     {
+      "id": "files-to-report-table",
+      "file": "files-to-report-table.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",
