@@ -109,6 +109,18 @@
       "file": "network-against-the-simple-model.json"
     },
     {
+      "id": "a-tiny-language-model",
+      "file": "a-tiny-language-model.json"
+    },
+    {
+      "id": "find-the-rule-first",
+      "file": "find-the-rule-first.json"
+    },
+    {
+      "id": "measure-the-prompt",
+      "file": "measure-the-prompt.json"
+    },
+    {
       "id": "lab01",
       "title": "Budget vs actual variance",
       "file": "lab01_variance.py",

@@ -1,0 +1,14 @@
+P1 | Travel booking | Trips are booked at least 14 days before the first day. Later bookings need the approval of the cost center owner.
+P2 | Trains and flights | Trains are used up to 500 km. Flights are booked in economy class.
+P3 | Accommodation | The limit for a night is INR 6,000, and INR 9,000 in Mumbai and Delhi. Breakfast is included in the limit.
+P4 | Daily allowance | The allowance is INR 1,200 for a full day and INR 600 for the first and the last day of a trip.
+P5 | Taxi | Taxis are paid between 22:00 and 06:00, and when there is no public transport.
+P6 | Receipts | Receipts are needed for every cost above INR 500. A photo of the receipt is enough.
+P7 | Expense report | The report is sent within 10 working days after the trip. Later reports are paid in the next month.
+P8 | Purchase approval | The cost center owner approves up to INR 50,000. The head of finance approves up to INR 5,00,000. Above that the managing director signs.
+P9 | Supplier invoices | Invoices are paid 30 days after the invoice date. An invoice without a purchase order goes back to the supplier.
+P10 | New suppliers | A new supplier needs a GST number and a bank letter before the first order.
+P11 | Month end | Entries for a month are accepted until the third working day of the next month. After that the month is closed.
+P12 | Corrections | A closed month is not opened again. Corrections go into the next open month, with a note.
+P13 | Software | Software is ordered by IT, also when another cost center pays for it.
+P14 | Gifts | Gifts to customers are allowed up to INR 2,000 for a person and a year.

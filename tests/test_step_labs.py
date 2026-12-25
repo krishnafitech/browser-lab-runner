@@ -645,3 +645,46 @@ assert round(miss(lambda t: 2400 + 210 * max(0, t - 24) + 160 * max(0, 16 - t), 
 assert round(sum(single) / 5, 2) == 2.09 and round(error(trend_and_season()), 2) == 1.41
 assert round(error(last_year_times_growth()), 1) == 1.8
 """)
+
+
+def test_generative_labs_report_what_the_code_shows():
+    _runs("a-tiny-language-model", 4, "assert (len(claims), len(wrong)) == (113, 55)")
+    _runs("find-the-rule-first", 3, "assert right == 9 and sum(rank(q)[0][0] == n for q, n in tests.items()) == 8")
+    _runs("find-the-rule-first", 0, "assert sum(max(bags, key=lambda n: len(set(words_of(q)) & bags[n])) == r for q, r in tests.items()) == 6")
+    _runs("measure-the-prompt", 3, "assert (a, b) == (1, 4) and all(not failed(n, template(n)) for n in table if gap(n))")
+
+
+def test_policy_answer_is_checked_against_its_source():
+    lab = _lab("find-the-rule-first")
+    step = lab["steps"][4]
+    good = step["paste"]["solution"]
+
+    def verdict(text):
+        ok, _, msg = run_step(lab, step, step["code"], text, data_root(LABS))
+        return ok or msg
+
+    assert verdict(good) is True
+    assert verdict("| number | answer | rules |\n|---|---|---|\n" + "\n".join(f"| {r} |" for r in good.splitlines())) is True
+    assert "9,500" in verdict(good.replace("9,000", "9,000 or 9,500"))
+    assert "P3 and P6" in verdict(good.replace("P3, P6", "P3"))
+    assert "question 2" in verdict(good.replace("2 | not in the rules | none", "2 | Yes, on Fridays. | P14"))
+    assert "two lines" in verdict("Up to INR 9,000.")
+
+
+def test_prompt_table_and_comment_checks():
+    lab = _lab("measure-the-prompt")
+    step = lab["steps"][4]
+    good = step["paste"]["solution"]
+    _runs("measure-the-prompt", 0, f"""
+prompt = {step["prompt"]!r}
+assert all(f"{{n:<30}}" in prompt and f"{{gap(n):>8,}}" in prompt for n in lines)
+""")
+
+    def verdict(text):
+        ok, _, msg = run_step(lab, step, step["code"], text, data_root(LABS))
+        return ok or msg
+
+    assert verdict(good) is True
+    assert verdict(good.replace("2,319 below", "2,319 above")) is True              # one plain sentence steps in
+    assert "3 of 5" in verdict(good.replace("2,319 below", "2,319 above").replace("721", "712"))
+    assert "4 of 5 lines" in verdict("\n".join(good.splitlines()[:4]))
