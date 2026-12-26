@@ -21,7 +21,7 @@ def _load(name):
 maker, methods = _load("make"), _load("methods")
 _before = sys.modules.get("make")
 sys.modules["make"] = maker
-score = _load("score")
+score, detectors = _load("score"), _load("detectors")
 if _before is None:
     del sys.modules["make"]
 else:
@@ -90,4 +90,23 @@ def test_table_in_the_readme():
     for name, shown in names.items():
         s = score.summary(score.score_method(methods.METHODS[name], score.TEST))
         row = f"| {shown} | {s['found']:.0%} | {s['worst']:.0%} to {s['best']:.0%} | {s['first']:.0%} |"
+        assert row in text, row
+
+
+def test_detectors_are_the_lab():
+    """The first test file is the one of step 5, so the numbers have to be the same."""
+    pytest.importorskip("numpy")
+    assert detectors.TEST == score.TEST and detectors.PRACTICE == score.PRACTICE
+    assert detectors.run(1001, [(5, 600)]) == {"checklist of the lab": (6, 50), "straight copy, 5": (12, 50),
+                                               "network, 5, 600 steps": (12, 50), "checklist and network, 5": (15, 78)}
+
+
+def test_detector_table_in_the_readme():
+    """Only the two rows without training. The networks take a minute."""
+    pytest.importorskip("numpy")
+    text = (HERE / "README.md").read_text(encoding="utf-8")
+    results = [detectors.run(seed, []) for seed in detectors.TEST]
+    for name, shown in {"checklist of the lab": "Checklist of the lab", "straight copy, 5": "Straight copy with 5 numbers, no training"}.items():
+        found = [r[name][0] / 33 for r in results]
+        row = f"| {shown} | {sum(found) / 20:.0%} | {min(found):.0%} to {max(found):.0%} |"
         assert row in text, row
