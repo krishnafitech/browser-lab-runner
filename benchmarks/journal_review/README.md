@@ -32,6 +32,25 @@ The share of the 33 risks in the first 50 journals, as an average of 20 test fil
 - The first draft of this benchmark had eight kinds of risk, and the new rules found all of them on the practice files. That says little, because I wrote both sides. So I hid some of the risks and added three new kinds while the rules were frozen. The queue then found 61%, and none of the new kinds.
 - Two of the new kinds got a rule after that. "The memo of another account" did not, on purpose. The queue finds 2% of them, and reading by chance finds 5%. This is what happens to a risk that nobody has thought of.
 
+## Detectors that know no rule
+
+The lab `journal-anomaly-detector` builds a small network that copies journals and puts first what it cannot copy. The lab shows one file. `python detectors.py` runs the code of the lab on all 20 test files. It needs numpy and about two minutes.
+
+| Method | Found in 50 | Worst to best file |
+|---|---|---|
+| Checklist of the lab | 21% | 18% to 27% |
+| Straight copy with 5 numbers, no training | 38% | 30% to 45% |
+| Network, 5 numbers in the middle, 600 steps | 37% | 27% to 45% |
+| Network, 20 numbers, 600 steps | 35% | 27% to 42% |
+| Network, 30 numbers, 600 steps | 48% | 36% to 58% |
+| Network, 60 numbers, 600 steps | 28% | 0% to 42% |
+| Network, 60 numbers, 1500 steps | 12% | 0% to 30% |
+
+- The checklist of the lab gives no point for a large amount. So its number is not the one in the table above.
+- The small network is no better than a straight copy, which is principal components and needs no training.
+- 30 numbers are the best size on these files, also with two other random starts (48%, 49% and 49%). The size was picked by looking at the answers. With 60 numbers the network learns the odd journals by heart, and on one file it finds none of them.
+- The checklist and the network with 5 numbers together find 48%, and somebody has to read 82 journals for it.
+
 ## Add your method
 
 1. Write a function in `methods.py` that takes the lines and returns all journals, the most important one first, and add it to `METHODS`.
